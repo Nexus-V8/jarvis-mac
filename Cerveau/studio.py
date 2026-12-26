@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Ce que JARVIS fait tourner dans Blender, sans fenêtre, enfermé dans une bulle (Sources/Studio.m). Jamais écrit par une IA.
-#   construire                          : lance main.py, le script du Cinéaste, et enregistre scene.blend. Seule étape où tourne un texte venu d'un modèle :
+#   construire                          : lance main.py, le script du Vidéaste, et enregistre scene.blend. Seule étape où tourne un texte venu d'un modèle :
 #                                         elle se passe dans la bulle la plus fermée (studio.sb), sans carte graphique.
 #   photos moteur                       : rouvre scene.blend, la mesure et la photographie
 #   filmer moteur de a pas largeur hauteur echantillons secondes : calcule les images, et s'arrête à l'heure dite

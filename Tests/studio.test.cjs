@@ -1,4 +1,4 @@
-/* Le studio des Cinéastes. D'abord avec un faux Mac : ce que JARVIS demande et ce qu'il conclut. Puis, si Blender est installé sur ce Mac,
+/* Le studio des Vidéastes. D'abord avec un faux Mac : ce que JARVIS demande et ce qu'il conclut. Puis, si Blender est installé sur ce Mac,
    avec le vrai Blender dans les vraies bulles fermées : une scène devient un film, et un script méchant ne peut rien toucher. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process');
 const S=require('../Cerveau/studio.js'),A=require('../Cerveau/atelier.js'),RACINE=path.join(__dirname,'..'),BLENDER='/Applications/Blender.app';

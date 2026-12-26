@@ -1,10 +1,10 @@
-/* Le studio des Cinéastes, côté cerveau. Une petite IA écrit la scène ; JARVIS la construit pour de vrai dans Blender (Sources/Studio.m, bulle fermée),
+/* Le studio des Vidéastes, côté cerveau. Une petite IA écrit la scène ; JARVIS la construit pour de vrai dans Blender (Sources/Studio.m, bulle fermée),
    lui montre les photos pour qu'elle corrige, puis tourne le film. Ce fichier décide quoi demander et comment lire la réponse.
    Il ne lance rien lui-même : tout passe par hote.agir({k:'studio…'}). Tourne dans l'application et dans Node pour les tests. */
 (function(root){
 'use strict';
 const BUDGET=420,MAX=1200,MORCEAU=45;   // secondes : ce qu'on vise pour tourner un film, ce qu'on ne dépasse jamais, et la durée d'un morceau
-/* Ce qu'un Cinéaste doit savoir avant d'écrire. */
+/* Ce qu'un Vidéaste doit savoir avant d'écrire. */
 const CONSIGNE=`Ton métier : faire de vrais petits films en 3D avec Blender 5, dans le style « figurines ». Rends un script de genre python. JARVIS le lance dans Blender, prend des photos de ton film et te les montre pour que tu corriges ; puis il calcule toutes les images et rend un film .mp4.
 Ton script construit SEULEMENT la scène et son animation. Il n'enregistre rien, ne rend aucune image, n'ouvre aucun fichier, n'installe rien : JARVIS s'en charge. Mets "" dans "tests" et "entree".
 Commence par « from figurines import * » : c'est ta boîte à outils (bpy, math et random y sont déjà). Les temps sont en SECONDES, z est le haut, une couleur s'écrit (rouge, vert, bleu) de 0 à 1. Une figurine mesure 1,8 et regarde vers -Y : place la caméra en y négatif.

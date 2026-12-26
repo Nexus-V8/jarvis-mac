@@ -215,12 +215,13 @@ NSString *plier(NSString *s);            /* minuscules, sans accent ni ponctuati
 @interface Photographe : NSObject
 +(NSArray *)actions;
 +(NSString *)garder:(NSArray *)photos;                                 /* des photos JPEG venues du studio : rend leur identifiant */
-+(NSArray *)images:(NSString *)identifiant;                            /* les photos gardées en mémoire, en JPEG */
++(NSArray *)images:(NSString *)identifiant;                            /* les photos gardées en mémoire, en JPEG (en PNG pour les images d’une publication) */
 +(void)agir:(NSString *)k valeur:(NSString *)a second:(NSString *)b reponse:(Reponse)r;
 @end
 
-/* Le studio des Cinéastes : le vrai Blender, sans fenêtre, dans une bulle fermée. Photos de la scène, images du film, montage. */
+/* Le studio des Vidéastes : le vrai Blender, sans fenêtre, dans une bulle fermée. Photos de la scène, images du film, montage. */
 @interface Studio : NSObject
++(BOOL)pret;                                                           /* Blender est-il sur ce Mac ? */
 +(NSArray *)actions;
 +(void)agir:(NSString *)k valeur:(NSString *)a second:(NSString *)b reponse:(Reponse)r;
 +(NSString *)profil:(NSString *)modele projet:(NSString *)d blender:(NSString *)b;   /* le modèle Cerveau/studio.sb, rempli */

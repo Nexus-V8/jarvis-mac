@@ -14,7 +14,7 @@ if ! /usr/bin/xcode-select -p >/dev/null 2>&1 || ! /usr/bin/xcrun --sdk macosx -
   exit 0
 fi
 sources=(main Oreille Oeil Bouche Bulle Esprit Mains Installeur Intendant Messagerie Videaste Imprimante Sante Atelier Lecteur Photographe Studio Appairage EtatReel Systeme Reglages)
-for f in Interface/{index.html,reglages.js,bureau.js,style.css} Cerveau/{lien,prenom,studio,promenade,cerveau,ecoute,installer,mblock,regard,veille,messagerie,imprimante,sante,atelier,recherche,courrier,memoire,etatreel,chef,equipe}.js Cerveau/logiciels.txt Cerveau/bulle.sb Cerveau/{studio.sb,studio-images.sb,studio.py,figurines.py} Sante/raccourci.plist Outils/signature.zsh Sources/{Jarvis.h,Detecteur.h,Detecteur.c,VoixIA.h,VoixIA.c,Echo.h,Echo.c,Boites.h,Boites.c,Film.h,Film.c,Reseau.h,Reseau.c,VoixIA/c-api.h,Info.plist,Jarvis.icns} Sources/${^sources}.m Sources/Speex/{mdf,preprocess,filterbank,fftwrap,smallft,resample}.c; do
+for f in Interface/{index.html,reglages.js,bureau.js,style.css} Cerveau/{lien,prenom,studio,promenade,cerveau,ecoute,installer,mblock,regard,veille,messagerie,imprimante,sante,atelier,recherche,courrier,memoire,etatreel,chef,outils,equipe}.js Cerveau/logiciels.txt Cerveau/bulle.sb Cerveau/{studio.sb,studio-images.sb,studio.py,figurines.py} Sante/raccourci.plist Outils/signature.zsh Sources/{Jarvis.h,Detecteur.h,Detecteur.c,VoixIA.h,VoixIA.c,Echo.h,Echo.c,Boites.h,Boites.c,Film.h,Film.c,Reseau.h,Reseau.c,VoixIA/c-api.h,Info.plist,Jarvis.icns} Sources/${^sources}.m Sources/Speex/{mdf,preprocess,filterbank,fftwrap,smallft,resample}.c; do
   [[ -f "$f" && ! -L "$f" ]] || arret "Fichier manquant · $f"
 done
 racine="$HOME/Applications"; cible="$racine/JARVIS.app"

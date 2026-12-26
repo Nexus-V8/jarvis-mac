@@ -1,4 +1,4 @@
-/* Le studio des Cinéastes : le vrai Blender de l’utilisateur, sans fenêtre, enfermé dans une bulle (Cerveau/studio.sb).
+/* Le studio des Vidéastes : le vrai Blender de l’utilisateur, sans fenêtre, enfermé dans une bulle (Cerveau/studio.sb).
    1. Le script écrit par une petite IA construit la scène, dans la bulle la plus fermée. 2. JARVIS la prend en photo, calcule les images du film et
    les assemble avec son propre programme (Cerveau/studio.py), dans une bulle qui a droit en plus à la carte graphique : aucun script d'IA n'y tourne.
    Dans les deux : pas d'Internet, pas d'accès à tes fichiers, un seul dossier où écrire, aucun autre programme. En plus : un temps limité, une
@@ -50,6 +50,7 @@ static NSString *album(NSString *d,NSUInteger n){
 }
 
 @implementation Studio
++(BOOL)pret{return blender()!=nil;}
 +(NSArray *)actions{return @[@"studioPret",@"studioPhotos",@"studioFilmer",@"studioMonter",@"studioLivrer"];}
 +(void)blender:(NSString *)app sources:(NSString *)dossier{blenderEssai=app;sourcesEssai=dossier;}
 /* Là où macOS range les dessins préparés pour Blender. */

@@ -71,10 +71,22 @@ static NSString *atelier(void){
     [NSFileManager.defaultManager createDirectoryAtPath:d withIntermediateDirectories:YES attributes:nil error:NULL];return d;
 }
 static BOOL nomSur(NSString *n){return [n rangeOfString:@"^[\\p{L}\\d][\\p{L}\\d _-]{0,75}\\.(html|py|txt|mblock|mp4|blend)$" options:NSRegularExpressionSearch].location!=NSNotFound;}
+/* Jamais par-dessus un fichier existant : « Affiche 2.png ». */
+static NSString *libre(NSString *n){
+    NSString *f=n;for(int i=2;[NSFileManager.defaultManager fileExistsAtPath:[atelier() stringByAppendingPathComponent:f]]&&i<500;i++)f=[NSString stringWithFormat:@"%@ %d.%@",n.stringByDeletingPathExtension,i,n.pathExtension];
+    return f;
+}
+static BOOL imageSure(NSString *n){return [n rangeOfString:@"^[\\p{L}\\d][\\p{L}\\d _-]{0,75}\\.png$" options:NSRegularExpressionSearch].location!=NSNotFound;}
+/* Une image de publication, prise par le photographe (Sources/Photographe.m) et rangée à côté de la page. */
+-(void)image:(NSString *)n album:(NSString *)b reponse:(Reponse)r{
+    NSArray *p=[b componentsSeparatedByString:@" "],*l=p.count==2?[Photographe images:p[0]]:nil;NSInteger i=[p.lastObject integerValue];
+    NSData *o=i>=0&&i<(NSInteger)l.count?l[(NSUInteger)i]:nil;
+    if(!imageSure(n)||o.length<8||memcmp(o.bytes,"\x89PNG",4)){r(nil,@"Cette image n’existe plus.");return;}
+    NSString *f=libre(n);if([o writeToFile:[atelier() stringByAppendingPathComponent:f] atomically:YES])r(f,nil);else r(nil,@"Je n’ai pas pu enregistrer l’image.");
+}
 -(void)creation:(NSString *)n contenu:(NSString *)c reponse:(Reponse)r{
     if(!nomSur(n)||[@[@"mp4",@"blend"] containsObject:n.pathExtension]||!c.length||c.length>400000){r(nil,@"Le nom de cette création ne convient pas.");return;}
-    NSString *base=n.stringByDeletingPathExtension,*ext=n.pathExtension,*f=n;
-    for(int i=2;[NSFileManager.defaultManager fileExistsAtPath:[atelier() stringByAppendingPathComponent:f]]&&i<500;i++)f=[NSString stringWithFormat:@"%@ %d.%@",base,i,ext];
+    NSString *ext=n.pathExtension,*f=libre(n);
     NSData *o=[ext isEqual:@"mblock"]?[[NSData alloc] initWithBase64EncodedString:c options:0]:[c dataUsingEncoding:NSUTF8StringEncoding];   // un projet mBlock est une archive
     if(o.length&&[o writeToFile:[atelier() stringByAppendingPathComponent:f] atomically:YES])r(f,nil);else r(nil,@"Je n’ai pas pu enregistrer la création.");
 }
@@ -213,7 +225,7 @@ static NSURL *auHasard(NSURL *actuel){
         else r(nil,[NSString stringWithFormat:@"Je n’ai pas trouvé de belle image pour %@. Essaie avec un autre mot.",a.length?a:@"ça"]);
     }];
 }
-+(NSArray *)actions{return @[@"lireMails",@"drapeau",@"ranger",@"rangerStop",@"etatMac",@"fond",@"creation",@"ouvrirCreation",@"agenda",@"evenement",@"envoyerMail",@"annonces",@"ouvrirMail",@"telephone",@"leboncoin",@"leboncoinOuvrir",@"lireCreation"];}
++(NSArray *)actions{return @[@"lireMails",@"drapeau",@"ranger",@"rangerStop",@"etatMac",@"fond",@"creation",@"ouvrirCreation",@"agenda",@"evenement",@"envoyerMail",@"annonces",@"ouvrirMail",@"telephone",@"leboncoin",@"leboncoinOuvrir",@"lireCreation",@"creationImage",@"montrerCreation",@"canvaOuvrir"];}
 /* La vraie page de recherche de Leboncoin, dans la région choisie dans les réglages (sinon toute la France), les plus récentes d'abord. Toujours leboncoin.fr, quoi que l’utilisateur demande. */
 +(NSDictionary *)regions{   // Leboncoin garde les anciennes régions, dans cet ordre
     NSArray *l=@[@"Alsace",@"Aquitaine",@"Auvergne",@"Basse-Normandie",@"Bourgogne",@"Bretagne",@"Centre",@"Champagne-Ardenne",@"Corse",@"Franche-Comté",@"Haute-Normandie",@"Île-de-France",@"Languedoc-Roussillon",@"Limousin",@"Lorraine",@"Midi-Pyrénées",@"Nord-Pas-de-Calais",@"Pays de la Loire",@"Picardie",@"Poitou-Charentes",@"Provence-Alpes-Côte d’Azur",@"Rhône-Alpes",@"Guadeloupe",@"Martinique",@"Guyane",@"La Réunion"];
@@ -258,6 +270,16 @@ static NSURL *auHasard(NSURL *actuel){
         NSString *s=nomSur(a)?[NSString stringWithContentsOfFile:p encoding:NSUTF8StringEncoding error:NULL]:nil;
         if(s.length)r(s,nil);else r(nil,@"Ce fichier n’existe plus.");
         return;
+    }
+    if([k isEqual:@"creationImage"]){[self image:a album:b reponse:r];return;}
+    if([k isEqual:@"montrerCreation"]){   // montrées dans le Finder, prêtes à glisser ailleurs
+        NSMutableArray *l=[NSMutableArray new];
+        for(NSString *n in [a componentsSeparatedByString:@"\n"]){NSString *p=[atelier() stringByAppendingPathComponent:n];if(imageSure(n)&&[NSFileManager.defaultManager fileExistsAtPath:p])[l addObject:[NSURL fileURLWithPath:p]];}
+        if(!l.count){r(nil,@"Ces images n’existent plus.");return;}
+        [NSWorkspace.sharedWorkspace activateFileViewerSelectingURLs:l];r(@"",nil);return;
+    }
+    if([k isEqual:@"canvaOuvrir"]){   // toujours cette adresse. JARVIS n’a pas accès au compte Canva : l’utilisateur se connecte lui-même
+        if([NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://www.canva.com/"]])r(@"",nil);else r(nil,@"Le navigateur ne répond pas.");return;
     }
     if([k isEqual:@"ouvrirCreation"]){[self ouvrir:a reponse:r];return;}
     if([k isEqual:@"agenda"]){[self agenda:MAX(1,MIN(240,a.doubleValue)) reponse:r];return;}

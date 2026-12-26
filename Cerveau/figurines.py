@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""La boîte à outils des Cinéastes de JARVIS : des figurines, des décors et des caméras pour Blender 5, tout en formes simples.
+"""La boîte à outils des Vidéastes de JARVIS : des figurines, des décors et des caméras pour Blender 5, tout en formes simples.
 Les temps sont en secondes, les couleurs en (rouge, vert, bleu) de 0 à 1, les places en (x, y, z) avec z vers le haut.
 Une figurine mesure 1,8 de haut et regarde vers -Y (vers une caméra placée en y négatif)."""
 import math, random

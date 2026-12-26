@@ -117,7 +117,7 @@ Il regarde tes derniers mots. Après « et je voudrais que… » ou « euh », i
 ## Le bureau des petites IA
 « Montre-moi l'équipe » ouvre le bureau : un petit étage en pixels, vu de biais, où travaillent **30 petites IA** et leur **grand chef**, JARVIS. Le travail et les paroles sont vrais : une IA tape à son bureau seulement si elle travaille, et les bulles montrent leurs vraies phrases.
 
-**Leur corps est à elles.** Où aller, comment (marcher, courir, flâner), pour faire quoi et combien de temps : chacune le décide elle-même, avec son petit cerveau (Ollama). Elle peut rester à son bureau, aller au jardin, faire le tour des couloirs, ou aller voir une autre. Le programme trace seulement le chemin, pour ne pas traverser les murs. Son choix et sa raison sont écrits dans sa fiche.
+**Leur corps est à elles.** Où aller, comment (marcher, courir, flâner), pour faire quoi et combien de temps : chacune le décide elle-même, avec son petit cerveau (Ollama). Elle peut rester à son bureau, aller au jardin, faire du sport, ou aller voir une autre. Le programme trace seulement le chemin, pour ne pas traverser les murs. Son choix et sa raison sont écrits dans sa fiche.
 - Elles décident seulement quand tu regardes le bureau : quatre à la fois, toutes les quinze secondes environ. À l'ouverture, compte deux minutes pour que tout le monde ait choisi.
 - Beaucoup choisissent de rester à leur bureau. C'est leur choix, on ne les force pas.
 - Si une mission arrive, elle rentre travailler, puis elle reprend ce qu'elle voulait faire.
@@ -125,7 +125,30 @@ Il regarde tes derniers mots. Après « et je voudrais que… » ou « euh », i
 
 Clique sur l'une d'elles, ou sur un groupe, pour voir ce qu'elle fait.
 
-**Les 10 groupes, trois IA chacun** : Chercheurs, Créateurs, Cinéastes Blender, Codeurs, Vidéastes, Testeurs, Robot et 3D, Courrier et agenda, Chineurs, Gardiens du Mac.
+**Les 10 groupes, trois IA chacun** : Chercheurs, Créateurs, Réseaux sociaux, Codeurs, Vidéastes, Testeurs, Robot et 3D, Courrier et agenda, Chineurs, Gardiens du Mac.
+
+**Le coin sport** : au jardin, il y a une vraie piste de course, des haltères, un tapis et une corde à sauter. Elles y vont si elles en ont envie. Si tu en vois deux tourner en rond, elles font des tours de piste : c'est leur choix, pas une panne.
+
+### Les réglages de chaque équipe
+Dans « Bureau », clique sur une équipe. Sous ses trois IA, tu trouves :
+1. **Comment les trois travaillent.**
+   - **Ensemble** : celle qui a le travail demande d'abord leur avis aux deux autres. Elles donnent chacune deux ou trois idées, puis une seule fabrique, avec ces idées. Ça coûte deux petites tâches de plus.
+   - **Séparément** : chacune travaille seule. Les trois peuvent faire trois choses différentes en même temps.
+   - **À leur choix** : celle qui reçoit le travail décide, avec Ollama (gratuit). Sans Ollama, elle travaille seule.
+   - Au départ : Réseaux sociaux « Ensemble », Testeurs « Séparément », les autres « À leur choix ».
+2. **Connecteurs** : ce que l'équipe peut utiliser pour de vrai (Blender, ses yeux, images en PNG, Canva…). Un interrupteur coupe l'outil. « Toujours » veut dire qu'il fait partie du métier.
+3. **Savoir-faire** : de petites règles de métier ajoutées à son travail. Coupe celles que tu ne veux pas.
+4. **Ta consigne** : une phrase à toi, suivie à chaque travail. Pas de mot de passe, pas de santé : JARVIS la refuse.
+
+À la voix : « mets les testeurs ensemble », « laisse les codeurs choisir », « tout le monde séparément ».
+Courrier, Chineurs et Gardiens n'ont pas ce choix : chacune y a déjà son propre poste.
+
+### L'équipe Réseaux sociaux
+Dis « demande aux réseaux sociaux de préparer un post pour mon robot ». Tu reçois une page avec :
+- des **images**, enregistrées en PNG à la bonne taille (Instagram, TikTok, YouTube) dans `~/JARVIS/Équipe` ;
+- des **textes**, un par réseau, avec un bouton « Copier ».
+
+**Elle ne publie rien** et n'a accès à aucun de tes comptes : c'est toi qui postes. Sous la création, « Images » les montre dans le Finder. « Canva » ouvre le site Canva à côté : tu te connectes toi-même et tu y glisses les images. JARVIS n'est **pas** relié à ton compte Canva.
 
 ### Leurs prénoms, et leur parler
 Chacune choisit **son prénom**. Le chef le demande tout seul la première fois, quand le bureau est calme (à peu près une minute). Le prénom est écrit sous ses pieds.
@@ -156,18 +179,19 @@ Celles qui travaillent pour toi ne sont pas dérangées. Une question sur ta san
 - **Un projet coûte plus cher** qu'une mission : compte 10 à 20 tâches, et un très gros projet peut prendre presque toute ta réserve du jour.
 
 ### Leurs yeux
-Quand une IA fait une **page** (un jeu, une appli, une histoire illustrée), JARVIS l'ouvre dans une fenêtre cachée, la prend en photo, et montre les photos aux IA : au testeur, à l'auteur pour qu'il corrige (Créateurs et Codeurs), et au grand chef à la fin d'un projet.
+Quand une IA fait une **page** (un jeu, une appli, une histoire illustrée), JARVIS l'ouvre dans une fenêtre cachée, la prend en photo, et montre les photos aux IA : au testeur, à l'auteur pour qu'il corrige, et au grand chef à la fin d'un projet.
 - Jusqu'à quatre photos : au début, deux secondes après, plus bas si la page est longue, et après un clic sur le bouton principal.
 - Une page qui plante ou qui tourne en rond est rendue à son auteur avec la vraie erreur.
 - **La fenêtre est fermée** : pas d'Internet, pas de micro, pas de son, aucun accès à tes fichiers. Ce n'est **jamais ton écran**. Les photos restent en mémoire et sont oubliées juste après.
 - Elles partent vers le cerveau qui regarde (Claude, ChatGPT ou Gemini). Ollama n'a pas d'yeux : s'il n'y a que lui, JARVIS te dit que personne n'a vu la page.
-- **Les Cinéastes** voient les photos de leur film, si Blender est installé (juste en dessous). Sinon, leur script est seulement relu, et JARVIS le dit.
+- **Les Vidéastes** voient les photos de leur film, si Blender est installé (juste en dessous). Sinon, leur script est seulement relu, et JARVIS le dit.
 - Les programmes Python avec une fenêtre ne sont pas photographiés.
+- **Une vraie panne réparée** : avant, l'application refusait les pages de plus de 1500 lettres. Presque aucune page n'était donc regardée. JARVIS le disait dans le résumé (« n'a pu voir »). Maintenant, elles passent.
 
 ### Le studio Blender
-Dis « lance le projet : un petit film dans Blender sur… ». Les Cinéastes ont une boîte à outils : figurines qui marchent, volent et se battent, villes, portails, explosions, caméras, titres.
-1. Le Cinéaste écrit la scène. JARVIS la **construit pour de vrai** dans Blender, sans ouvrir de fenêtre.
-2. Il la prend en photo à plusieurs moments. Le Cinéaste et les testeurs regardent, et corrigent : image noire, personnage coupé, plan vide.
+Dis « lance le projet : un petit film dans Blender sur… ». Les Vidéastes ont une boîte à outils : figurines qui marchent, volent et se battent, villes, portails, explosions, caméras, titres.
+1. Le Vidéaste écrit la scène. JARVIS la **construit pour de vrai** dans Blender, sans ouvrir de fenêtre.
+2. Il la prend en photo à plusieurs moments. Le Vidéaste et les testeurs regardent, et corrigent : image noire, personnage coupé, plan vide.
 3. Quand c'est bon, il **tourne le film**. Compte 3 à 7 minutes de calcul. Le bureau montre « image 120 sur 384 ». Le Mac reste utilisable.
 4. « Montre-moi » lance la **vidéo** (.mp4). La **scène** (.blend) est rangée à côté, dans `~/JARVIS/Équipe` : tu peux l'ouvrir dans Blender et la changer.
 
@@ -175,6 +199,7 @@ Dis « lance le projet : un petit film dans Blender sur… ». Les Cinéastes on
 - JARVIS mesure la vitesse de ton Mac et choisit la plus belle image qui tient dans le temps.
 - **Deux bulles fermées.** Le script de l'IA tourne dans la première : pas d'Internet, pas d'accès à tes fichiers, aucun autre programme. La carte graphique n'est ouverte que dans la deuxième, où aucun script d'IA ne tourne. Ton Blender à toi et ses réglages ne sont pas touchés.
 - « Arrête le projet » arrête aussi le tournage.
+- Les films sont en largeur, pas en hauteur comme sur TikTok. Pour une vidéo TikTok, demande au Vidéaste un **plan de tournage** : quoi filmer, seconde par seconde, avec une consigne prête à copier dans une IA qui fabrique des vidéos.
 
 ### Le compteur
 Sous le bureau : ce qui est déjà utilisé de **Claude** et de **ChatGPT**, sur cinq heures et sur la semaine, et l'heure où ça repart. Ce sont les vrais chiffres de tes abonnements. Tu peux demander « combien il me reste de Claude ? ». JARVIS prévient quand Claude approche de sa limite. À 85 %, il garde Opus de côté ; à 92 %, il passe à ChatGPT.

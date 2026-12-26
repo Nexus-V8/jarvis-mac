@@ -6,14 +6,16 @@
 (function(root){
 /* Le monde est fait de carreaux : u vers la droite et le bas, v vers la gauche et le bas. */
 const A=10,RU=7,RV=6,CO=2,NU=4*RU+3*CO,NV=3*RV+2*CO,BORD=1.3,JV=7,FOND=NV+CO+JV,HAUT=46,LARGE=(NU+FOND+BORD*2)*A+6;
-const CASES={chercheurs:[0,0,205],createurs:[1,0,320],cinema:[2,0,28],codeurs:[3,0,150],videastes:[0,1,275],testeurs:[3,1,55],robot3d:[0,2,8],courrier:[1,2,188],chineurs:[2,2,95],gardiens:[3,2,240]};
+const CASES={chercheurs:[0,0,205],createurs:[1,0,320],reseaux:[2,0,28],codeurs:[3,0,150],videastes:[0,1,275],testeurs:[3,1,55],robot3d:[0,2,8],courrier:[1,2,188],chineurs:[2,2,95],gardiens:[3,2,240]};
 const CHEF={id:'chef',nom:'Le grand chef',u:RU+CO,v:RV+CO,nu:RU*2+CO,nv:RV,h:172};
 /* Le jardin, devant le bureau. e : de quel côté on arrive, pour ne pas marcher sur le banc. */
 const JARDIN={id:'jardin',nom:'Le jardin',u:0,v:NV+CO,nu:NU,nv:JV};
-const PLACES=[['banc',3,1.7,1,'assis',-1.3],['banc',4.4,1.7,1,'assis',1.3],['hamac',8,2.3,1,'dort',1],['hamac',10.2,2.3,1,'dort',1],['hamac',12.4,2.3,1,'dort',-1],['etang',15,1.2,1,''],['etang',16.5,1.2,1,''],['etang',18,1.2,1,''],['cafe',20.6,1.7,1,''],['cafe',23.9,1.1,1,''],['pingpong',25.3,2.6,0,'joue'],['pingpong',29.7,2.6,2,'joue'],['musique',31,4,1,'danse'],['musique',32.5,3.7,1,'danse'],['musique',31.4,2.2,1,'danse'],['herbe',6.4,1.4,1,''],['herbe',6.7,4.1,1,''],['herbe',21.6,4,1,''],['herbe',23.9,4.3,1,''],['herbe',30.3,5,1,'']].map(([id,u,v,dir,pose,e=0],n)=>({id,n,u:JARDIN.u+u,v:JARDIN.v+v,dir,pose,e}));
+const PLACES=[['banc',3,1.7,1,'assis',-1.3],['banc',4.4,1.7,1,'assis',1.3],['hamac',8,2.3,1,'dort',1],['hamac',10.2,2.3,1,'dort',1],['hamac',12.4,2.3,1,'dort',-1],['etang',15,1.2,1,''],['etang',16.5,1.2,1,''],['etang',18,1.2,1,''],['cafe',20.6,1.7,1,''],['cafe',23.9,1.1,1,''],['pingpong',25.3,2.6,0,'joue'],['pingpong',29.7,2.6,2,'joue'],['musique',31,4,1,'danse'],['musique',32.5,3.7,1,'danse'],['musique',31.4,2.2,1,'danse'],['herbe',6.4,1.4,1,''],['herbe',6.7,4.1,1,''],['herbe',21.6,4,1,''],['herbe',23.9,4.3,1,''],['herbe',30.3,5,1,''],['piste',5.7,3.5,0,''],['piste',8.4,3.5,0,'',-2.7],['piste',3,3.5,0,'',2.7],['piste',11.1,3.5,0,'',-5.4],['halteres',13.6,5.3,1,'muscle'],['tapis',16.4,5.3,1,'etire',-2.8],['corde',19.2,5.3,1,'saute',.6]].map(([id,u,v,dir,pose,e=0],n)=>({id,n,u:JARDIN.u+u,v:JARDIN.v+v,dir,pose,e}));
 /* Là où le grand chef fait poser ce qu'elles demandent : au bord de l'herbe, sur le chemin de personne. */
+/* La piste : un anneau de terre rouge dans l'herbe. entree : par où on y monte, entre le banc et les transats. */
+const PISTE={u0:JARDIN.u+1.5,u1:JARDIN.u+12.5,v0:JARDIN.v+3.5,v1:JARDIN.v+5.5,entree:JARDIN.u+5.7};
 const EMPLACEMENTS=[[2,6.2],[4.8,6.4],[7.6,6.2],[10.4,6.4],[13.2,6.2],[16,6.4],[18.8,6.2],[21.6,6.4],[24.4,6.2],[27.2,6.4],[32.8,6.2],[9.2,4.9]].map(([u,v])=>[JARDIN.u+u,JARDIN.v+v]);
-const ALLURES={marche:1,court:1.9,flane:.55},GESTES={dormir:['dort',''],lire:['assis','livre'],asseoir:['assis',''],danser:['danse',''],boire:['','tasse'],regarder:['','']};
+const TOUR=.42,SPORT=['muscle','etire','saute'],ALLURES={marche:1,court:1.9,flane:.55},GESTES={dormir:['dort',''],lire:['assis','livre'],asseoir:['assis',''],danser:['danse',''],boire:['','tasse'],regarder:['','']};
 const CERVEAUX={opus:['Opus 5.6','#ff9e6d','le plus difficile'],sonnet:['Sonnet 5.6','#c9a6ff','le travail courant'],haiku:['Haiku 5.5','#8fe388','le simple et rapide'],ollama:['Ollama','#f1f5f8','reste sur ton Mac'],chatgpt:['ChatGPT','#63d8c5','un autre regard, et le relais']};
 const PROJETS=['#ffd873','#8fb8ff','#ff9ed2','#9be28f'];
 const COULEURS={'.':'',n:'#1b2430',b:'#ffffff',r:'#ff6b6b',o:'#ffa94d',j:'#ffd873',v:'#6fd08c',c:'#6dedda',u:'#6ea8ff',m:'#c9a6ff',p:'#ff9ed2'};
@@ -25,7 +27,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false;
   const chef={id:'chef',chef:true,k:3,nom:CHEF.nom,h:CHEF.h,salle:CHEF,su:CHEF.u+8,sv:CHEF.v+4};poser(chef);gens.push(chef);
   const qui=id=>gens.find(x=>x.id===id);
-  function poser(q){Object.assign(q,{u:q.su,v:q.sv,dir:1,chemin:[],ici:q.salle,dehors:false,chez:'',bulle:'',fin:0,occupe:null,libreA:0,tient:'',pas:0,etat:'',quoi:'',cerveau:'',couleur:'',look:null,couple:'',place:null,visite:null,tour:0,pose:'',e:0,nomme:'',voeu:null,cleV:'',fait:true,arrivee:false,vite:1})}
+  function poser(q){Object.assign(q,{u:q.su,v:q.sv,dir:1,chemin:[],ici:q.salle,dehors:false,chez:'',bulle:'',fin:0,occupe:null,libreA:0,tient:'',pas:0,etat:'',quoi:'',cerveau:'',couleur:'',look:null,couple:'',place:null,visite:null,tour:0,pose:'',e:0,quitte:false,nomme:'',voeu:null,cleV:'',fait:true,arrivee:false,vite:1})}
   function installer(groupes){
     for(const g of groupes){
       const c=CASES[g.id];if(!c||salles.some(s=>s.id===g.id))continue;
@@ -56,7 +58,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   const autour=q=>[...salles,CHEF,JARDIN].find(x=>q.u>x.u-.02&&q.u<x.u+x.nu+.02&&q.v>x.v-.02&&q.v<x.v+x.nv+.02);
   function sortie(q,la=autour(q)){
     const l=[];let u=q.u,f=LIGNES.find(x=>pres(x,q.v));
-    if(la){if(la===JARDIN&&q.e&&!q.chemin.length){u+=q.e;l.push([u,q.v])}f=devant(la);l.push([u,f])}
+    if(la){if(la===JARDIN&&q.quitte){u=PISTE.entree;l.push([u,q.v])}else if(la===JARDIN&&q.e&&!q.chemin.length){u+=q.e;l.push([u,q.v])}f=devant(la);l.push([u,f])}
     else if(f===undefined){if(COULOIRS.some(x=>pres(x,u)))return {u,f:q.v,l,couloir:true};f=LIGNES.find(x=>x>=q.v)??LIGNES[2];l.push([u,f])}
     return {u,f,l,couloir:false};
   }
@@ -67,21 +69,22 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
     if(f===f2)return [...l,...fin];
     const cu=COULOIRS.reduce((m,x)=>Math.abs(u-x)+Math.abs(U-x)<Math.abs(u-m)+Math.abs(U-m)?x:m);return [...l,[cu,f],[cu,f2],...fin];
   }
-  const aller=(q,U,V,s,e=0)=>{if(calme||saute){q.u=U;q.v=V;q.chemin=[]}else q.chemin=route(q,U,V,s,e);q.ici=s;q.e=e};
-  const debout=q=>{q.place=null;q.visite=null;q.tour=0;q.pose='';q.tient='';q.arrivee=false};
+  const aller=(q,U,V,s,e=0)=>{if(calme||saute){q.u=U;q.v=V;q.chemin=[]}else q.chemin=route(q,U,V,s,e);q.ici=s;q.e=e;q.quitte=false};
+  const enPiste=q=>q.place?.id==='piste',coureuse=q=>enPiste(q)&&q.arrivee;
+  const debout=q=>{if(coureuse(q)&&q.chemin.length)q.quitte=true;q.place=null;q.visite=null;q.tour=0;q.pose='';q.tient='';q.arrivee=false};
   const rentrer=q=>{q.chez='';q.dehors=false;debout(q);aller(q,q.su,q.sv,q.salle)};
   /* Après une discussion ou une mission, elle reprend ce qu'elle avait décidé. */
   const reprendre=q=>{q.chez='';q.dehors=false;if(repos&&q.voeu&&!q.chef&&q.etat!=='travaille')q.fait=false;else rentrer(q)};
   /* À côté de qui ? Là où ce collègue se trouve vraiment, sans se mettre sur quelqu'un d'autre. */
   function pres_de(q,a){
-    const dehors=a.place&&!a.chemin.length,u=dehors?a.u:a.su,v=dehors?a.v:a.sv,s=dehors?JARDIN:a.salle,l=a.chef?[[2.9,0],[-2.5,.6],[4.1,.5],[-3.7,.2]]:[[1.1,.75],[-1.1,.85],[2.2,1.2],[0,1.5]];
+    const dehors=a.place&&(!a.chemin.length||coureuse(a)),u=!dehors?a.su:coureuse(a)?a.place.u:a.u,v=!dehors?a.sv:coureuse(a)?a.place.v:a.v,s=dehors?JARDIN:a.salle,l=a.chef?[[2.9,0],[-2.5,.6],[4.1,.5],[-3.7,.2]]:[[1.1,.75],[-1.1,.85],[2.2,1.2],[0,1.5]];
     const [x,y]=l.find(([x,y])=>!gens.some(g=>g!==q&&g.visite&&Math.hypot(g.visite[0]-u-x,g.visite[1]-v-y)<.8))||l[0];return [Math.max(.3,Math.min(NU-.4,u+x)),Math.min(dehors?FOND-.4:s.v+s.nv-.1,v+y),s];
   }
   /* Elle a décidé. Le programme trace le chemin, c'est tout. */
   function suivre(q){
-    const c=q.voeu,meme=q.place&&q.place.id===c.lieu&&!q.chemin.length?q.place:null;q.fait=true;q.vite=ALLURES[c.allure]||1;
-    if(meme){debout(q);q.place=meme;return}
-    if(c.lieu==='couloirs'&&!calme&&!saute){const {u,f,l,couloir}=sortie(q);debout(q);q.e=0;q.tour=1;q.ici=null;q.chemin=couloir?[]:[...l,[COULOIRS[0],f]];return}
+    const c=q.voeu,meme=q.place&&q.place.id===c.lieu&&(!q.chemin.length||coureuse(q))?q.place:null;q.fait=true;q.vite=ALLURES[c.allure]||1;
+    if(meme){const court=coureuse(q);debout(q);q.place=meme;q.arrivee=court;q.quitte=false;if(court)q.vite*=TOUR;return}
+    if(c.lieu==='couloirs'&&!calme&&!saute){debout(q);const {u,f,l,couloir}=sortie(q);q.quitte=false;q.e=0;q.tour=1;q.ici=null;q.chemin=couloir?[[u,LIGNES[0]],[COULOIRS[0],LIGNES[0]]]:[...l,[COULOIRS[0],f]];return}
     const a=c.lieu==='collegue'&&qui(c.qui),p=PLACES.find(p=>p.id===c.lieu&&!gens.some(x=>x!==q&&x.place===p));
     if(a&&a!==q){const [u,v,s]=pres_de(q,a);debout(q);q.visite=[u,v];return void aller(q,u,v,s)}
     if(!p)return void rentrer(q);
@@ -89,7 +92,9 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   }
   /* Elle est arrivée : le geste qu'elle a choisi. */
   function installee(q){
-    q.arrivee=true;const g=GESTES[q.voeu?.geste]||GESTES.regarder;q.pose=g[0]||(q.place?.pose&&q.place.pose!=='danse'?q.place.pose:'');q.tient=g[1]||(q.place?.id==='cafe'?'tasse':'');q.dir=q.place?q.place.dir:1;
+    q.arrivee=true;// Au sport, le lieu dit déjà ce qu'on y fait : courir, soulever, s'étirer, sauter.
+    if(enPiste(q)||SPORT.includes(q.place?.pose)){q.pose=q.place.pose;q.tient='';q.dir=q.place.dir;return}
+    const g=GESTES[q.voeu?.geste]||GESTES.regarder;q.pose=g[0]||(q.place?.pose&&q.place.pose!=='danse'?q.place.pose:'');q.tient=g[1]||(q.place?.id==='cafe'?'tasse':'');q.dir=q.place?q.place.dir:1;
   }
   const poserToutes=()=>{saute=true;for(const q of gens)if(q.voeu&&!q.chef&&q.etat!=='travaille'){suivre(q);installee(q)}saute=false};
   function vivre(q){
@@ -100,6 +105,8 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
     if(q.chemin.length)return;
     if(q.tour){q.chemin=[[COULOIRS[0],LIGNES[0]],[COULOIRS[3],LIGNES[0]],[COULOIRS[3],LIGNES[2]],[COULOIRS[0],LIGNES[2]]];return}
     if(q.voeu&&!q.arrivee)installee(q);
+    // Sur la piste, elle court, tour après tour. Si quelqu'un vient lui parler, elle finit son tour et l'attend.
+    if(coureuse(q)&&!calme&&!file.some(p=>p.de===q.id||p.a===q.id)){const {u0,u1,v0,v1}=PISTE;q.vite=(ALLURES[q.voeu?.allure]||1)*TOUR;q.chemin=[[u1,v0],[u1,v1],[u0,v1],[u0,v0],[q.place.u,q.place.v]]}
   }
   const ensemble=(a,b)=>a.chez===b.id||b.chez===a.id;
   const duree=t=>Math.max(2400,Math.min(12000,t.length*72))*(file.length>4?.6:1);
@@ -140,7 +147,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
     }
   }
   /* La fenêtre était cachée : on ne rejoue pas le passé, tout le monde est à sa place. */
-  function sauter(){while(file.length)dit(file.shift());for(const q of gens){if(q.occupe&&q.occupe.phase==='marche'&&q.occupe.de===q.id)dit(q.occupe);q.occupe=null;q.bulle='';debout(q);q.e=0;q.dehors=false;q.chez='';q.chemin=[];q.u=q.su;q.v=q.sv;q.ici=q.salle}if(repos)poserToutes()}
+  function sauter(){while(file.length)dit(file.shift());for(const q of gens){if(q.occupe&&q.occupe.phase==='marche'&&q.occupe.de===q.id)dit(q.occupe);q.occupe=null;q.bulle='';debout(q);q.e=0;q.dehors=false;q.chez='';q.chemin=[];q.quitte=false;q.u=q.su;q.v=q.sv;q.ici=q.salle}if(repos)poserToutes()}
   return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
 }
 
@@ -167,7 +174,7 @@ function creerDessin(toile,scene){
   function image2(cle,w,h,f){let i=images.get(cle);if(!i){if(images.size>1500)images.clear();i=document.createElement('canvas');i.width=w;i.height=h;f(i.getContext('2d'));images.set(cle,i)}return i}
   /* Un petit personnage carré. dir : 0 vers u, 1 vers v, 2 et 3 de dos. */
   function perso(q,marche){
-    const t=scene.temps(),pas=marche?(q.pas*2.6|0)%2+1:0,cligne=(t+q.su*911+q.sv*370)%4300<140,l=q.look||{},coiffe=l.chapeau||'',bas=!marche&&(q.pose==='assis'||q.pose==='dort')&&q.dir===1,yeux=cligne||bas&&q.pose==='dort'&&!q.occupe,cle=[q.h,q.k,q.dir,pas,yeux,q.tient,q.etat==='travaille',coiffe,bas,l.coiffure,l.cheveux,l.tenue,l.habit,l.accessoire].join();
+    const t=scene.temps(),pas=marche?(q.pas*2.6|0)%2+1:0,cligne=(t+q.su*911+q.sv*370)%4300<140,l=q.look||{},coiffe=l.chapeau||'',leve2=!marche&&!q.occupe&&q.pose==='muscle'?1+((t/750+q.su|0)%2):0,bas=!marche&&(q.pose==='assis'||q.pose==='dort'||q.pose==='etire'&&!q.occupe&&(t/1300+q.su|0)%2===0)&&q.dir===1,yeux=cligne||bas&&q.pose==='dort'&&!q.occupe,cle=[q.h,q.k,q.dir,pas,yeux,q.tient,q.etat==='travaille',coiffe,bas,l.coiffure,l.cheveux,l.tenue,l.habit,l.accessoire,leve2].join();
     return image2(cle,44,48,g=>{
       const x=22,y=40,face=q.dir,vers=face===0||face===2,h=q.h,c1=tons(l.habit)||[T(h,58,60),T(h,56,47),T(h,55,38)],c2=[T(h,62,86),T(h,52,76),T(h,46,65)],n=[T(h,28,34),T(h,30,26),T(h,30,21)],or=['#ffe58f','#ffcf4d','#d99f22'],noir=['#46525f','#2b3641','#1f2831'];
       g.fillStyle='rgba(5,8,14,.34)';for(let i=-3;i<=3;i++)g.fillRect(x-9+Math.abs(i),y-3+i,18-Math.abs(i)*2,1);
@@ -224,6 +231,8 @@ function creerDessin(toile,scene){
       else if(q.k===0){g.fillStyle=T(h,40,45);g.fillRect(x,haut-5,1,6);g.fillStyle=q.etat==='travaille'?'#6dedda':T(h,80,70);g.fillRect(x-1,haut-7,3,3)}
       else if(q.k===1){boite(g,x-8,y-14,3,3,5,...n);boite(g,x+9,y-14,3,3,5,...n)}
       else boite(g,x,y-17,10,10,3,...c1);
+      // Les haltères : à la poitrine, puis au-dessus de la tête.
+      if(leve2){const z=leve2===1?y-7:y-31;g.fillStyle='#c3cdd7';for(let i=-13;i<=11;i++)g.fillRect(x-1+i,z+(i>>1),1,2);boite(g,x-11,z-1,3,6,7,'#53606e','#2b3641','#1f2831');boite(g,x+13,z+10,3,6,7,'#53606e','#2b3641','#1f2831')}
       if(q.tient==='tasse'){const m=face===0||face===3?1:-1;boite(g,x+m*8+2,y-3,3,3,4,'#6b4a35','#ffffff','#cfd9e2')}
       if(q.tient==='livre'){boite(g,x-6,y-1,2,7,5,'#fff','#ff9ed2','#d9739f')}
       if(q.tient==='page'){const m=face===0||face===3?1:-1;boite(g,x+m*9+2,y-2,2,6,8,'#fff','#e9eef3','#cfd9e2');g.fillStyle='#7f93a5';for(let i=0;i<3;i++)g.fillRect(x+m*9+3,y-8+i*2,4,1)}
@@ -248,6 +257,7 @@ function creerDessin(toile,scene){
     ['cafe',22.6,1.3,(g,x,y)=>{boite(g,x,y,14,10,20,'#ff8a7a','#c9463f','#97312d');g.fillStyle='#1a222b';g.fillRect(x-11,y-13,7,7);g.fillStyle='#6dedda';g.fillRect(x-10,y-16,2,1);g.fillStyle='#fff';g.fillRect(x-9,y-9,3,3)}],
     ['table',28.6,3.2,(g,x,y)=>{boite(g,x,y,30,14,7,'#4f9ed6','#2f6d9c','#255678');g.fillStyle='#e9f3fa';for(let j=0;j<14;j++)g.fillRect(x-15+j,y-7-(j>>1)-9,1,3);for(let i=0;i<30;i+=1)g.fillRect(x-30+i+7,y-((29-i)>>1)-7-4,1,1)}],
     ['radio',33.7,1.6,(g,x,y)=>{boite(g,x,y,13,6,11,'#53606e','#2f3a46','#232c36');g.fillStyle='#ffcf4d';g.fillRect(x-10,y-8,3,3);g.fillRect(x-5,y-6,3,3);g.fillStyle='#6dedda';g.fillRect(x-10,y-12,8,1)}],
+    ['halteres',15,5,(g,x,y)=>{boite(g,x,y,10,4,3,...bois);for(const i of [0,4,8]){boite(g,x-i,y-3-(i>>1),2,5,4,'#53606e','#2b3641','#1f2831')}}],
     ['arbre2',24.4,.9,(g,x,y)=>{boite(g,x,y,3,3,8,...bois);boite(g,x+4,y-7,11,11,8,T(100,40,54),T(105,40,37),T(112,42,29));boite(g,x+2,y-13,7,7,6,T(100,42,60),T(105,40,41),T(112,42,32))}]];
   /* Ce qu'elles ont demandé, et que le grand chef a accepté. (x,y) : le coin de devant. */
   const vert=(h,l)=>[T(h,40,l),T(h+6,42,l-16),T(h+12,44,l-24)],OBJETS_JARDIN={
@@ -276,6 +286,8 @@ function creerDessin(toile,scene){
     for(const q of scene.gens){
       if(q.chemin.length||q.occupe)continue;const x=X(q.u,q.v),y=Y(q.u,q.v);
       if(q.pose==='dort')ajoute(q.u+q.v+3,()=>{const k=t/1400%2;pixels(d,x+7+Math.round(k*3),y-26-Math.round(k*7),DORT)});
+      // La corde passe sous les pieds pendant le saut, puis au-dessus de la tête.
+      if(q.pose==='saute')ajoute(q.u+q.v+.2,()=>{const r=-Math.cos((t/460+q.su)%1*Math.PI*2)*20;d.fillStyle='#ffd873';let avant=y-13;for(let i=-13;i<=13;i++){const z=Math.round(y-13+r*Math.sqrt(1-i*i/169));d.fillRect(x+i,Math.min(z,avant),1,Math.max(1,Math.abs(z-avant)));avant=z}});
       if(q.pose==='danse')ajoute(q.u+q.v+3,()=>{const k=(t/1100+q.su)%2;pixels(d,x+9,y-24-Math.round(k*7),NOTE.map(l=>l.replace(/n/g,'j')))});
     }
   }
@@ -285,7 +297,12 @@ function creerDessin(toile,scene){
     boite(g,X(NU+BORD,FOND+BORD),Y(NU+BORD,FOND+BORD)+8,Math.round((NU+BORD*2)*A),Math.round((FOND+BORD*2)*A),8,'#3b4252','#262c38','#1d222c');
     for(let u=-1;u<NU+1;u++)for(let v=-1;v<NV+2;v++)carreau(g,u,v,(u+v)%2?'#434b5c':'#3e4656');
     for(let u=-1;u<NU+1;u++)for(let v=0;v<JV+1;v++){const eau=u>=14&&u<19&&v>=2&&v<4&&!(v===3&&u===18)&&!(v===2&&u===14),bord=!eau&&u>=13&&u<20&&v>=2&&v<5&&(u===13||u===19||v===4||v===3&&u===18||v===2&&u===14);carreau(g,u,JARDIN.v+v,eau?(u+v)%2?'#3d86b8':'#357aaa':bord?'#8a97a5':T(112,30,(u*7+v*3)%5<2?33:30))}
-    for(let i=0;i<60;i++){const u=i*37%340/10,v=.3+i*53%50/10;if(u>12.8&&u<20&&v>1.8)continue;const x=X(u,JARDIN.v+v),y=Y(u,JARDIN.v+v);g.fillStyle=i%5?T(112,34,44):['#ffd873','#ff9ed2','#ffffff'][i%3];g.fillRect(x,y,1,2);g.fillRect(x+2,y+1,1,1)}
+    // La piste, avec sa ligne blanche, et le tapis du coin sport.
+    for(let u=1;u<13;u++)for(let v=3;v<6;v++)if(v!==4||u===1||u===12)carreau(g,JARDIN.u+u,JARDIN.v+v,(u+v)%2?'#b5583f':'#ad523a');
+    const trait=(u,v,U,V)=>{const n=Math.round(Math.max(Math.abs(U-u),Math.abs(V-v))*A);g.fillStyle='rgba(255,255,255,.62)';for(let i=0;i<=n;i++)g.fillRect(X(JARDIN.u+u+(U-u)*i/n,JARDIN.v+v+(V-v)*i/n),Y(JARDIN.u+u+(U-u)*i/n,JARDIN.v+v+(V-v)*i/n),1,1)};
+    for(const [u,v,U,V] of [[1,3,13,3],[13,3,13,6],[13,6,1,6],[1,6,1,3],[2,4,12,4],[12,4,12,5],[12,5,2,5],[2,5,2,4],[5.2,3,5.2,4]])trait(u,v,U,V);
+    boite(g,X(JARDIN.u+17.2,JARDIN.v+5.9),Y(JARDIN.u+17.2,JARDIN.v+5.9),17,11,1,'#6ea8ff','#4a7fd1','#3d6cb5');
+    for(let i=0;i<60;i++){const u=i*37%340/10,v=.3+i*53%50/10;if(u>12.8&&u<20&&v>1.8||u<13&&v>2.8)continue;const x=X(u,JARDIN.v+v),y=Y(u,JARDIN.v+v);g.fillStyle=i%5?T(112,34,44):['#ffd873','#ff9ed2','#ffffff'][i%3];g.fillRect(x,y,1,2);g.fillRect(x+2,y+1,1,1)}
     for(const s of toutes())for(let u=0;u<s.nu;u++)for(let v=0;v<s.nv;v++)carreau(g,s.u+u,s.v+v,T(teinte(s),30,(u+v)%2?39:35));
   }
   function placer(large){
@@ -318,7 +335,7 @@ function creerDessin(toile,scene){
       const act=q.chef||q.etat&&!q.dehors,u=q.su+(q.chef?.9:.7),v=q.sv-1.55,objet=q.look?.objet||'';
       ajoute(u+v-.3,()=>{const x=X(u,v),y=Y(u,v);d.drawImage(bureau(q.chef?'#6dedda':act?q.couleur:'',!!q.chef,objet),x-40,y-47);if(act&&q.etat==='travaille'&&!q.chef){d.fillStyle='rgba(10,20,30,.62)';for(let i=0;i<3;i++){const n=2+((t/240+i*3+q.su)|0)%5;for(let k=0;k<n;k++)d.fillRect(x-8+k,y-17-((8-k)>>1)+i*2,1,1)}}});
       if(q.look?.dessin)ajoute(q.su+q.sv+1.2,()=>d.drawImage(fanion(q.look.dessin),X(q.su-.35,q.sv+1.5)-4,Y(q.su-.35,q.sv+1.5)-20));
-      const x=X(q.u,q.v),y=Y(q.u,q.v),m=q.chemin.length>0,b=m?0:q.etat==='travaille'&&!q.dehors?(t/190+q.su|0)%2:q.pose==='danse'?(t/260+q.su|0)%2*2:q.pose==='dort'?(t/1500+q.su|0)%2:(t/800+q.su*3|0)%2;
+      const x=X(q.u,q.v),y=Y(q.u,q.v),m=q.chemin.length>0,b=m?0:q.etat==='travaille'&&!q.dehors?(t/190+q.su|0)%2:q.pose==='danse'?(t/260+q.su|0)%2*2:q.pose==='saute'&&!q.occupe?Math.round(Math.sin((t/460+q.su)%1*Math.PI)*6):q.pose==='muscle'||q.pose==='etire'?0:q.pose==='dort'?(t/1500+q.su|0)%2:(t/800+q.su*3|0)%2;
       ajoute(q.u+q.v+.1,()=>{d.drawImage(perso(q,m),x-22,y-37-b);if(q.couple&&!q.bulle)pixels(d,x+9,y-31-((t/420|0)%2),COEUR)});
     }
     jardin(ajoute,t);
@@ -355,6 +372,6 @@ function creerBureau(toile,{calme=false,choisir=()=>{},dit=()=>{},visible=()=>tr
   requestAnimationFrame(image);
   return {recevoir:e=>scene.recevoir(e),choisir:s=>{choisi=s},portrait:dessin.portrait,scene};
 }
-const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,EMPLACEMENTS,GESTES,taille:{RU,RV,CO,NU,NV,FOND}};
+const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,EMPLACEMENTS,GESTES,taille:{RU,RV,CO,NU,NV,FOND}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Bureau=api;
 })(globalThis);

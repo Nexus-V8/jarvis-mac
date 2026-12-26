@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Br+UWDOUPhWbqBW94O5q8bDTtJ0ck5Sk/Fu0zcN5P8=' 'sha256-/H84nT0oSIbUKAo477Pl7cevVt6qUk4YL0cf0YkkzBI='; style-src 'sha256-Bu0HWtypO7Ujc1gfG8H8zyhR6lQUrgjmlCkjCMzL7bU='; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V2AxA9roNSxGtnme3C9NaODsIS5HE8CAQ8zR2rTgBbk=' 'sha256-5UIKF0YXsWlTaImG4RkhRHzD9qEWO/eBZBcsvy/94GQ=' 'sha256-3Ya2Dx2TEu3iFGDslhRZ8qP/lLyOxF+P3N4Eyf2bgWc='; style-src 'sha256-vGUll7eEM7Yg14Zyt5wr5urp6j6WoLq/psjrPKAIk38='; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réglages de JARVIS</title>
 <style>/* Le style suit les règles d'Apple : le verre est réservé à ce qui flotte (barre latérale, onglets, barre de commande, messages).
@@ -99,6 +99,9 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
 #groupes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#groupes button{padding:4px 12px;min-height:28px;font-size:13px}#groupes button[aria-pressed=true]{background:var(--a);color:#fff}#groupes .vif:before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#ff9f0a}
 .membre{display:flex;gap:12px;align-items:center;padding:11px 16px;position:relative}.membre>span{flex:1;min-width:0;overflow-wrap:anywhere}.membre small.vif{color:var(--a-texte)}
 .portrait{width:55px;height:60px;flex:none;image-rendering:pixelated;border-radius:14px;background:linear-gradient(#4f9fe0,#a7d3f3)}.dessin{width:40px;height:40px;flex:none;image-rendering:pixelated;border-radius:8px;background:#0f1820;border:3px solid #0f1820}
+#reglagesGroupe h3{font-size:14px;font-weight:650;margin:18px 0 8px}#reglagesGroupe .groupe{margin:0}#reglagesGroupe .fixe{flex:none;color:var(--sub);font-size:12.5px}
+.segments{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--champ)}.segments button{flex:1;background:none;padding:5px 8px;min-height:30px}.segments button[aria-checked=true]{background:var(--a);color:#fff;font-weight:650}#facon{padding:14px 16px}#facon p{margin:10px 4px 0;font-size:13px}
+.consigne{padding:14px 16px}.consigne textarea{display:block;width:100%;min-height:74px;resize:vertical;font:inherit;color:inherit;background:var(--champ);border:0;border-radius:10px;padding:9px 12px}.consigne textarea::placeholder{color:var(--sub);opacity:.85}.consigne .row{justify-content:space-between;margin-top:10px;flex-wrap:nowrap}.consigne small{flex:1}
 #sondage{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 22px}#blocSondage .groupe{padding:16px 18px}#sondage li{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}#sondage b{font-weight:650}#sondageQuestion{color:var(--text);font-weight:650;font-size:15px;margin:0 0 4px}#sondageCompte{margin:0 0 10px}
 #mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.mot{padding:14px 16px;min-width:0}.mot p{color:var(--text);margin:0 0 6px;overflow-wrap:anywhere}.mot.mariage{background:color-mix(in srgb,#ff4f83 14%,var(--carte))}.mot.creation,.mot.style{background:color-mix(in srgb,#1fb6a4 14%,var(--carte))}
 .valider{background:color-mix(in srgb,var(--a) 9%,var(--carte));padding:16px 18px;margin:12px 0}.valider p{color:var(--text);margin:6px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
@@ -158,7 +161,7 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
  <div id="compteurs"></div>
  <div class="deux">
   <div class="groupe"><h2>Ce qu’ils se disent</h2><ol id="dires" aria-live="polite"></ol></div>
-  <div><div id="groupes" role="group" aria-label="Choisir un groupe"></div><div id="fiche" class="groupe"></div></div>
+  <div><div id="groupes" role="group" aria-label="Choisir un groupe"></div><div id="fiche" class="groupe"></div><div id="reglagesGroupe" hidden></div></div>
  </div>
  </div>
  <div data-panneau="oeuvres" hidden>
@@ -359,14 +362,16 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
 (function(root){
 /* Le monde est fait de carreaux : u vers la droite et le bas, v vers la gauche et le bas. */
 const A=10,RU=7,RV=6,CO=2,NU=4*RU+3*CO,NV=3*RV+2*CO,BORD=1.3,JV=7,FOND=NV+CO+JV,HAUT=46,LARGE=(NU+FOND+BORD*2)*A+6;
-const CASES={chercheurs:[0,0,205],createurs:[1,0,320],cinema:[2,0,28],codeurs:[3,0,150],videastes:[0,1,275],testeurs:[3,1,55],robot3d:[0,2,8],courrier:[1,2,188],chineurs:[2,2,95],gardiens:[3,2,240]};
+const CASES={chercheurs:[0,0,205],createurs:[1,0,320],reseaux:[2,0,28],codeurs:[3,0,150],videastes:[0,1,275],testeurs:[3,1,55],robot3d:[0,2,8],courrier:[1,2,188],chineurs:[2,2,95],gardiens:[3,2,240]};
 const CHEF={id:'chef',nom:'Le grand chef',u:RU+CO,v:RV+CO,nu:RU*2+CO,nv:RV,h:172};
 /* Le jardin, devant le bureau. e : de quel côté on arrive, pour ne pas marcher sur le banc. */
 const JARDIN={id:'jardin',nom:'Le jardin',u:0,v:NV+CO,nu:NU,nv:JV};
-const PLACES=[['banc',3,1.7,1,'assis',-1.3],['banc',4.4,1.7,1,'assis',1.3],['hamac',8,2.3,1,'dort',1],['hamac',10.2,2.3,1,'dort',1],['hamac',12.4,2.3,1,'dort',-1],['etang',15,1.2,1,''],['etang',16.5,1.2,1,''],['etang',18,1.2,1,''],['cafe',20.6,1.7,1,''],['cafe',23.9,1.1,1,''],['pingpong',25.3,2.6,0,'joue'],['pingpong',29.7,2.6,2,'joue'],['musique',31,4,1,'danse'],['musique',32.5,3.7,1,'danse'],['musique',31.4,2.2,1,'danse'],['herbe',6.4,1.4,1,''],['herbe',6.7,4.1,1,''],['herbe',21.6,4,1,''],['herbe',23.9,4.3,1,''],['herbe',30.3,5,1,'']].map(([id,u,v,dir,pose,e=0],n)=>({id,n,u:JARDIN.u+u,v:JARDIN.v+v,dir,pose,e}));
+const PLACES=[['banc',3,1.7,1,'assis',-1.3],['banc',4.4,1.7,1,'assis',1.3],['hamac',8,2.3,1,'dort',1],['hamac',10.2,2.3,1,'dort',1],['hamac',12.4,2.3,1,'dort',-1],['etang',15,1.2,1,''],['etang',16.5,1.2,1,''],['etang',18,1.2,1,''],['cafe',20.6,1.7,1,''],['cafe',23.9,1.1,1,''],['pingpong',25.3,2.6,0,'joue'],['pingpong',29.7,2.6,2,'joue'],['musique',31,4,1,'danse'],['musique',32.5,3.7,1,'danse'],['musique',31.4,2.2,1,'danse'],['herbe',6.4,1.4,1,''],['herbe',6.7,4.1,1,''],['herbe',21.6,4,1,''],['herbe',23.9,4.3,1,''],['herbe',30.3,5,1,''],['piste',5.7,3.5,0,''],['piste',8.4,3.5,0,'',-2.7],['piste',3,3.5,0,'',2.7],['piste',11.1,3.5,0,'',-5.4],['halteres',13.6,5.3,1,'muscle'],['tapis',16.4,5.3,1,'etire',-2.8],['corde',19.2,5.3,1,'saute',.6]].map(([id,u,v,dir,pose,e=0],n)=>({id,n,u:JARDIN.u+u,v:JARDIN.v+v,dir,pose,e}));
 /* Là où le grand chef fait poser ce qu'elles demandent : au bord de l'herbe, sur le chemin de personne. */
+/* La piste : un anneau de terre rouge dans l'herbe. entree : par où on y monte, entre le banc et les transats. */
+const PISTE={u0:JARDIN.u+1.5,u1:JARDIN.u+12.5,v0:JARDIN.v+3.5,v1:JARDIN.v+5.5,entree:JARDIN.u+5.7};
 const EMPLACEMENTS=[[2,6.2],[4.8,6.4],[7.6,6.2],[10.4,6.4],[13.2,6.2],[16,6.4],[18.8,6.2],[21.6,6.4],[24.4,6.2],[27.2,6.4],[32.8,6.2],[9.2,4.9]].map(([u,v])=>[JARDIN.u+u,JARDIN.v+v]);
-const ALLURES={marche:1,court:1.9,flane:.55},GESTES={dormir:['dort',''],lire:['assis','livre'],asseoir:['assis',''],danser:['danse',''],boire:['','tasse'],regarder:['','']};
+const TOUR=.42,SPORT=['muscle','etire','saute'],ALLURES={marche:1,court:1.9,flane:.55},GESTES={dormir:['dort',''],lire:['assis','livre'],asseoir:['assis',''],danser:['danse',''],boire:['','tasse'],regarder:['','']};
 const CERVEAUX={opus:['Opus 5.6','#ff9e6d','le plus difficile'],sonnet:['Sonnet 5.6','#c9a6ff','le travail courant'],haiku:['Haiku 5.5','#8fe388','le simple et rapide'],ollama:['Ollama','#f1f5f8','reste sur ton Mac'],chatgpt:['ChatGPT','#63d8c5','un autre regard, et le relais']};
 const PROJETS=['#ffd873','#8fb8ff','#ff9ed2','#9be28f'];
 const COULEURS={'.':'',n:'#1b2430',b:'#ffffff',r:'#ff6b6b',o:'#ffa94d',j:'#ffd873',v:'#6fd08c',c:'#6dedda',u:'#6ea8ff',m:'#c9a6ff',p:'#ff9ed2'};
@@ -378,7 +383,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false;
   const chef={id:'chef',chef:true,k:3,nom:CHEF.nom,h:CHEF.h,salle:CHEF,su:CHEF.u+8,sv:CHEF.v+4};poser(chef);gens.push(chef);
   const qui=id=>gens.find(x=>x.id===id);
-  function poser(q){Object.assign(q,{u:q.su,v:q.sv,dir:1,chemin:[],ici:q.salle,dehors:false,chez:'',bulle:'',fin:0,occupe:null,libreA:0,tient:'',pas:0,etat:'',quoi:'',cerveau:'',couleur:'',look:null,couple:'',place:null,visite:null,tour:0,pose:'',e:0,nomme:'',voeu:null,cleV:'',fait:true,arrivee:false,vite:1})}
+  function poser(q){Object.assign(q,{u:q.su,v:q.sv,dir:1,chemin:[],ici:q.salle,dehors:false,chez:'',bulle:'',fin:0,occupe:null,libreA:0,tient:'',pas:0,etat:'',quoi:'',cerveau:'',couleur:'',look:null,couple:'',place:null,visite:null,tour:0,pose:'',e:0,quitte:false,nomme:'',voeu:null,cleV:'',fait:true,arrivee:false,vite:1})}
   function installer(groupes){
     for(const g of groupes){
       const c=CASES[g.id];if(!c||salles.some(s=>s.id===g.id))continue;
@@ -409,7 +414,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   const autour=q=>[...salles,CHEF,JARDIN].find(x=>q.u>x.u-.02&&q.u<x.u+x.nu+.02&&q.v>x.v-.02&&q.v<x.v+x.nv+.02);
   function sortie(q,la=autour(q)){
     const l=[];let u=q.u,f=LIGNES.find(x=>pres(x,q.v));
-    if(la){if(la===JARDIN&&q.e&&!q.chemin.length){u+=q.e;l.push([u,q.v])}f=devant(la);l.push([u,f])}
+    if(la){if(la===JARDIN&&q.quitte){u=PISTE.entree;l.push([u,q.v])}else if(la===JARDIN&&q.e&&!q.chemin.length){u+=q.e;l.push([u,q.v])}f=devant(la);l.push([u,f])}
     else if(f===undefined){if(COULOIRS.some(x=>pres(x,u)))return {u,f:q.v,l,couloir:true};f=LIGNES.find(x=>x>=q.v)??LIGNES[2];l.push([u,f])}
     return {u,f,l,couloir:false};
   }
@@ -420,21 +425,22 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
     if(f===f2)return [...l,...fin];
     const cu=COULOIRS.reduce((m,x)=>Math.abs(u-x)+Math.abs(U-x)<Math.abs(u-m)+Math.abs(U-m)?x:m);return [...l,[cu,f],[cu,f2],...fin];
   }
-  const aller=(q,U,V,s,e=0)=>{if(calme||saute){q.u=U;q.v=V;q.chemin=[]}else q.chemin=route(q,U,V,s,e);q.ici=s;q.e=e};
-  const debout=q=>{q.place=null;q.visite=null;q.tour=0;q.pose='';q.tient='';q.arrivee=false};
+  const aller=(q,U,V,s,e=0)=>{if(calme||saute){q.u=U;q.v=V;q.chemin=[]}else q.chemin=route(q,U,V,s,e);q.ici=s;q.e=e;q.quitte=false};
+  const enPiste=q=>q.place?.id==='piste',coureuse=q=>enPiste(q)&&q.arrivee;
+  const debout=q=>{if(coureuse(q)&&q.chemin.length)q.quitte=true;q.place=null;q.visite=null;q.tour=0;q.pose='';q.tient='';q.arrivee=false};
   const rentrer=q=>{q.chez='';q.dehors=false;debout(q);aller(q,q.su,q.sv,q.salle)};
   /* Après une discussion ou une mission, elle reprend ce qu'elle avait décidé. */
   const reprendre=q=>{q.chez='';q.dehors=false;if(repos&&q.voeu&&!q.chef&&q.etat!=='travaille')q.fait=false;else rentrer(q)};
   /* À côté de qui ? Là où ce collègue se trouve vraiment, sans se mettre sur quelqu'un d'autre. */
   function pres_de(q,a){
-    const dehors=a.place&&!a.chemin.length,u=dehors?a.u:a.su,v=dehors?a.v:a.sv,s=dehors?JARDIN:a.salle,l=a.chef?[[2.9,0],[-2.5,.6],[4.1,.5],[-3.7,.2]]:[[1.1,.75],[-1.1,.85],[2.2,1.2],[0,1.5]];
+    const dehors=a.place&&(!a.chemin.length||coureuse(a)),u=!dehors?a.su:coureuse(a)?a.place.u:a.u,v=!dehors?a.sv:coureuse(a)?a.place.v:a.v,s=dehors?JARDIN:a.salle,l=a.chef?[[2.9,0],[-2.5,.6],[4.1,.5],[-3.7,.2]]:[[1.1,.75],[-1.1,.85],[2.2,1.2],[0,1.5]];
     const [x,y]=l.find(([x,y])=>!gens.some(g=>g!==q&&g.visite&&Math.hypot(g.visite[0]-u-x,g.visite[1]-v-y)<.8))||l[0];return [Math.max(.3,Math.min(NU-.4,u+x)),Math.min(dehors?FOND-.4:s.v+s.nv-.1,v+y),s];
   }
   /* Elle a décidé. Le programme trace le chemin, c'est tout. */
   function suivre(q){
-    const c=q.voeu,meme=q.place&&q.place.id===c.lieu&&!q.chemin.length?q.place:null;q.fait=true;q.vite=ALLURES[c.allure]||1;
-    if(meme){debout(q);q.place=meme;return}
-    if(c.lieu==='couloirs'&&!calme&&!saute){const {u,f,l,couloir}=sortie(q);debout(q);q.e=0;q.tour=1;q.ici=null;q.chemin=couloir?[]:[...l,[COULOIRS[0],f]];return}
+    const c=q.voeu,meme=q.place&&q.place.id===c.lieu&&(!q.chemin.length||coureuse(q))?q.place:null;q.fait=true;q.vite=ALLURES[c.allure]||1;
+    if(meme){const court=coureuse(q);debout(q);q.place=meme;q.arrivee=court;q.quitte=false;if(court)q.vite*=TOUR;return}
+    if(c.lieu==='couloirs'&&!calme&&!saute){debout(q);const {u,f,l,couloir}=sortie(q);q.quitte=false;q.e=0;q.tour=1;q.ici=null;q.chemin=couloir?[[u,LIGNES[0]],[COULOIRS[0],LIGNES[0]]]:[...l,[COULOIRS[0],f]];return}
     const a=c.lieu==='collegue'&&qui(c.qui),p=PLACES.find(p=>p.id===c.lieu&&!gens.some(x=>x!==q&&x.place===p));
     if(a&&a!==q){const [u,v,s]=pres_de(q,a);debout(q);q.visite=[u,v];return void aller(q,u,v,s)}
     if(!p)return void rentrer(q);
@@ -442,7 +448,9 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   }
   /* Elle est arrivée : le geste qu'elle a choisi. */
   function installee(q){
-    q.arrivee=true;const g=GESTES[q.voeu?.geste]||GESTES.regarder;q.pose=g[0]||(q.place?.pose&&q.place.pose!=='danse'?q.place.pose:'');q.tient=g[1]||(q.place?.id==='cafe'?'tasse':'');q.dir=q.place?q.place.dir:1;
+    q.arrivee=true;// Au sport, le lieu dit déjà ce qu'on y fait : courir, soulever, s'étirer, sauter.
+    if(enPiste(q)||SPORT.includes(q.place?.pose)){q.pose=q.place.pose;q.tient='';q.dir=q.place.dir;return}
+    const g=GESTES[q.voeu?.geste]||GESTES.regarder;q.pose=g[0]||(q.place?.pose&&q.place.pose!=='danse'?q.place.pose:'');q.tient=g[1]||(q.place?.id==='cafe'?'tasse':'');q.dir=q.place?q.place.dir:1;
   }
   const poserToutes=()=>{saute=true;for(const q of gens)if(q.voeu&&!q.chef&&q.etat!=='travaille'){suivre(q);installee(q)}saute=false};
   function vivre(q){
@@ -453,6 +461,8 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
     if(q.chemin.length)return;
     if(q.tour){q.chemin=[[COULOIRS[0],LIGNES[0]],[COULOIRS[3],LIGNES[0]],[COULOIRS[3],LIGNES[2]],[COULOIRS[0],LIGNES[2]]];return}
     if(q.voeu&&!q.arrivee)installee(q);
+    // Sur la piste, elle court, tour après tour. Si quelqu'un vient lui parler, elle finit son tour et l'attend.
+    if(coureuse(q)&&!calme&&!file.some(p=>p.de===q.id||p.a===q.id)){const {u0,u1,v0,v1}=PISTE;q.vite=(ALLURES[q.voeu?.allure]||1)*TOUR;q.chemin=[[u1,v0],[u1,v1],[u0,v1],[u0,v0],[q.place.u,q.place.v]]}
   }
   const ensemble=(a,b)=>a.chez===b.id||b.chez===a.id;
   const duree=t=>Math.max(2400,Math.min(12000,t.length*72))*(file.length>4?.6:1);
@@ -493,7 +503,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
     }
   }
   /* La fenêtre était cachée : on ne rejoue pas le passé, tout le monde est à sa place. */
-  function sauter(){while(file.length)dit(file.shift());for(const q of gens){if(q.occupe&&q.occupe.phase==='marche'&&q.occupe.de===q.id)dit(q.occupe);q.occupe=null;q.bulle='';debout(q);q.e=0;q.dehors=false;q.chez='';q.chemin=[];q.u=q.su;q.v=q.sv;q.ici=q.salle}if(repos)poserToutes()}
+  function sauter(){while(file.length)dit(file.shift());for(const q of gens){if(q.occupe&&q.occupe.phase==='marche'&&q.occupe.de===q.id)dit(q.occupe);q.occupe=null;q.bulle='';debout(q);q.e=0;q.dehors=false;q.chez='';q.chemin=[];q.quitte=false;q.u=q.su;q.v=q.sv;q.ici=q.salle}if(repos)poserToutes()}
   return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
 }
 
@@ -520,7 +530,7 @@ function creerDessin(toile,scene){
   function image2(cle,w,h,f){let i=images.get(cle);if(!i){if(images.size>1500)images.clear();i=document.createElement('canvas');i.width=w;i.height=h;f(i.getContext('2d'));images.set(cle,i)}return i}
   /* Un petit personnage carré. dir : 0 vers u, 1 vers v, 2 et 3 de dos. */
   function perso(q,marche){
-    const t=scene.temps(),pas=marche?(q.pas*2.6|0)%2+1:0,cligne=(t+q.su*911+q.sv*370)%4300<140,l=q.look||{},coiffe=l.chapeau||'',bas=!marche&&(q.pose==='assis'||q.pose==='dort')&&q.dir===1,yeux=cligne||bas&&q.pose==='dort'&&!q.occupe,cle=[q.h,q.k,q.dir,pas,yeux,q.tient,q.etat==='travaille',coiffe,bas,l.coiffure,l.cheveux,l.tenue,l.habit,l.accessoire].join();
+    const t=scene.temps(),pas=marche?(q.pas*2.6|0)%2+1:0,cligne=(t+q.su*911+q.sv*370)%4300<140,l=q.look||{},coiffe=l.chapeau||'',leve2=!marche&&!q.occupe&&q.pose==='muscle'?1+((t/750+q.su|0)%2):0,bas=!marche&&(q.pose==='assis'||q.pose==='dort'||q.pose==='etire'&&!q.occupe&&(t/1300+q.su|0)%2===0)&&q.dir===1,yeux=cligne||bas&&q.pose==='dort'&&!q.occupe,cle=[q.h,q.k,q.dir,pas,yeux,q.tient,q.etat==='travaille',coiffe,bas,l.coiffure,l.cheveux,l.tenue,l.habit,l.accessoire,leve2].join();
     return image2(cle,44,48,g=>{
       const x=22,y=40,face=q.dir,vers=face===0||face===2,h=q.h,c1=tons(l.habit)||[T(h,58,60),T(h,56,47),T(h,55,38)],c2=[T(h,62,86),T(h,52,76),T(h,46,65)],n=[T(h,28,34),T(h,30,26),T(h,30,21)],or=['#ffe58f','#ffcf4d','#d99f22'],noir=['#46525f','#2b3641','#1f2831'];
       g.fillStyle='rgba(5,8,14,.34)';for(let i=-3;i<=3;i++)g.fillRect(x-9+Math.abs(i),y-3+i,18-Math.abs(i)*2,1);
@@ -577,6 +587,8 @@ function creerDessin(toile,scene){
       else if(q.k===0){g.fillStyle=T(h,40,45);g.fillRect(x,haut-5,1,6);g.fillStyle=q.etat==='travaille'?'#6dedda':T(h,80,70);g.fillRect(x-1,haut-7,3,3)}
       else if(q.k===1){boite(g,x-8,y-14,3,3,5,...n);boite(g,x+9,y-14,3,3,5,...n)}
       else boite(g,x,y-17,10,10,3,...c1);
+      // Les haltères : à la poitrine, puis au-dessus de la tête.
+      if(leve2){const z=leve2===1?y-7:y-31;g.fillStyle='#c3cdd7';for(let i=-13;i<=11;i++)g.fillRect(x-1+i,z+(i>>1),1,2);boite(g,x-11,z-1,3,6,7,'#53606e','#2b3641','#1f2831');boite(g,x+13,z+10,3,6,7,'#53606e','#2b3641','#1f2831')}
       if(q.tient==='tasse'){const m=face===0||face===3?1:-1;boite(g,x+m*8+2,y-3,3,3,4,'#6b4a35','#ffffff','#cfd9e2')}
       if(q.tient==='livre'){boite(g,x-6,y-1,2,7,5,'#fff','#ff9ed2','#d9739f')}
       if(q.tient==='page'){const m=face===0||face===3?1:-1;boite(g,x+m*9+2,y-2,2,6,8,'#fff','#e9eef3','#cfd9e2');g.fillStyle='#7f93a5';for(let i=0;i<3;i++)g.fillRect(x+m*9+3,y-8+i*2,4,1)}
@@ -601,6 +613,7 @@ function creerDessin(toile,scene){
     ['cafe',22.6,1.3,(g,x,y)=>{boite(g,x,y,14,10,20,'#ff8a7a','#c9463f','#97312d');g.fillStyle='#1a222b';g.fillRect(x-11,y-13,7,7);g.fillStyle='#6dedda';g.fillRect(x-10,y-16,2,1);g.fillStyle='#fff';g.fillRect(x-9,y-9,3,3)}],
     ['table',28.6,3.2,(g,x,y)=>{boite(g,x,y,30,14,7,'#4f9ed6','#2f6d9c','#255678');g.fillStyle='#e9f3fa';for(let j=0;j<14;j++)g.fillRect(x-15+j,y-7-(j>>1)-9,1,3);for(let i=0;i<30;i+=1)g.fillRect(x-30+i+7,y-((29-i)>>1)-7-4,1,1)}],
     ['radio',33.7,1.6,(g,x,y)=>{boite(g,x,y,13,6,11,'#53606e','#2f3a46','#232c36');g.fillStyle='#ffcf4d';g.fillRect(x-10,y-8,3,3);g.fillRect(x-5,y-6,3,3);g.fillStyle='#6dedda';g.fillRect(x-10,y-12,8,1)}],
+    ['halteres',15,5,(g,x,y)=>{boite(g,x,y,10,4,3,...bois);for(const i of [0,4,8]){boite(g,x-i,y-3-(i>>1),2,5,4,'#53606e','#2b3641','#1f2831')}}],
     ['arbre2',24.4,.9,(g,x,y)=>{boite(g,x,y,3,3,8,...bois);boite(g,x+4,y-7,11,11,8,T(100,40,54),T(105,40,37),T(112,42,29));boite(g,x+2,y-13,7,7,6,T(100,42,60),T(105,40,41),T(112,42,32))}]];
   /* Ce qu'elles ont demandé, et que le grand chef a accepté. (x,y) : le coin de devant. */
   const vert=(h,l)=>[T(h,40,l),T(h+6,42,l-16),T(h+12,44,l-24)],OBJETS_JARDIN={
@@ -629,6 +642,8 @@ function creerDessin(toile,scene){
     for(const q of scene.gens){
       if(q.chemin.length||q.occupe)continue;const x=X(q.u,q.v),y=Y(q.u,q.v);
       if(q.pose==='dort')ajoute(q.u+q.v+3,()=>{const k=t/1400%2;pixels(d,x+7+Math.round(k*3),y-26-Math.round(k*7),DORT)});
+      // La corde passe sous les pieds pendant le saut, puis au-dessus de la tête.
+      if(q.pose==='saute')ajoute(q.u+q.v+.2,()=>{const r=-Math.cos((t/460+q.su)%1*Math.PI*2)*20;d.fillStyle='#ffd873';let avant=y-13;for(let i=-13;i<=13;i++){const z=Math.round(y-13+r*Math.sqrt(1-i*i/169));d.fillRect(x+i,Math.min(z,avant),1,Math.max(1,Math.abs(z-avant)));avant=z}});
       if(q.pose==='danse')ajoute(q.u+q.v+3,()=>{const k=(t/1100+q.su)%2;pixels(d,x+9,y-24-Math.round(k*7),NOTE.map(l=>l.replace(/n/g,'j')))});
     }
   }
@@ -638,7 +653,12 @@ function creerDessin(toile,scene){
     boite(g,X(NU+BORD,FOND+BORD),Y(NU+BORD,FOND+BORD)+8,Math.round((NU+BORD*2)*A),Math.round((FOND+BORD*2)*A),8,'#3b4252','#262c38','#1d222c');
     for(let u=-1;u<NU+1;u++)for(let v=-1;v<NV+2;v++)carreau(g,u,v,(u+v)%2?'#434b5c':'#3e4656');
     for(let u=-1;u<NU+1;u++)for(let v=0;v<JV+1;v++){const eau=u>=14&&u<19&&v>=2&&v<4&&!(v===3&&u===18)&&!(v===2&&u===14),bord=!eau&&u>=13&&u<20&&v>=2&&v<5&&(u===13||u===19||v===4||v===3&&u===18||v===2&&u===14);carreau(g,u,JARDIN.v+v,eau?(u+v)%2?'#3d86b8':'#357aaa':bord?'#8a97a5':T(112,30,(u*7+v*3)%5<2?33:30))}
-    for(let i=0;i<60;i++){const u=i*37%340/10,v=.3+i*53%50/10;if(u>12.8&&u<20&&v>1.8)continue;const x=X(u,JARDIN.v+v),y=Y(u,JARDIN.v+v);g.fillStyle=i%5?T(112,34,44):['#ffd873','#ff9ed2','#ffffff'][i%3];g.fillRect(x,y,1,2);g.fillRect(x+2,y+1,1,1)}
+    // La piste, avec sa ligne blanche, et le tapis du coin sport.
+    for(let u=1;u<13;u++)for(let v=3;v<6;v++)if(v!==4||u===1||u===12)carreau(g,JARDIN.u+u,JARDIN.v+v,(u+v)%2?'#b5583f':'#ad523a');
+    const trait=(u,v,U,V)=>{const n=Math.round(Math.max(Math.abs(U-u),Math.abs(V-v))*A);g.fillStyle='rgba(255,255,255,.62)';for(let i=0;i<=n;i++)g.fillRect(X(JARDIN.u+u+(U-u)*i/n,JARDIN.v+v+(V-v)*i/n),Y(JARDIN.u+u+(U-u)*i/n,JARDIN.v+v+(V-v)*i/n),1,1)};
+    for(const [u,v,U,V] of [[1,3,13,3],[13,3,13,6],[13,6,1,6],[1,6,1,3],[2,4,12,4],[12,4,12,5],[12,5,2,5],[2,5,2,4],[5.2,3,5.2,4]])trait(u,v,U,V);
+    boite(g,X(JARDIN.u+17.2,JARDIN.v+5.9),Y(JARDIN.u+17.2,JARDIN.v+5.9),17,11,1,'#6ea8ff','#4a7fd1','#3d6cb5');
+    for(let i=0;i<60;i++){const u=i*37%340/10,v=.3+i*53%50/10;if(u>12.8&&u<20&&v>1.8||u<13&&v>2.8)continue;const x=X(u,JARDIN.v+v),y=Y(u,JARDIN.v+v);g.fillStyle=i%5?T(112,34,44):['#ffd873','#ff9ed2','#ffffff'][i%3];g.fillRect(x,y,1,2);g.fillRect(x+2,y+1,1,1)}
     for(const s of toutes())for(let u=0;u<s.nu;u++)for(let v=0;v<s.nv;v++)carreau(g,s.u+u,s.v+v,T(teinte(s),30,(u+v)%2?39:35));
   }
   function placer(large){
@@ -671,7 +691,7 @@ function creerDessin(toile,scene){
       const act=q.chef||q.etat&&!q.dehors,u=q.su+(q.chef?.9:.7),v=q.sv-1.55,objet=q.look?.objet||'';
       ajoute(u+v-.3,()=>{const x=X(u,v),y=Y(u,v);d.drawImage(bureau(q.chef?'#6dedda':act?q.couleur:'',!!q.chef,objet),x-40,y-47);if(act&&q.etat==='travaille'&&!q.chef){d.fillStyle='rgba(10,20,30,.62)';for(let i=0;i<3;i++){const n=2+((t/240+i*3+q.su)|0)%5;for(let k=0;k<n;k++)d.fillRect(x-8+k,y-17-((8-k)>>1)+i*2,1,1)}}});
       if(q.look?.dessin)ajoute(q.su+q.sv+1.2,()=>d.drawImage(fanion(q.look.dessin),X(q.su-.35,q.sv+1.5)-4,Y(q.su-.35,q.sv+1.5)-20));
-      const x=X(q.u,q.v),y=Y(q.u,q.v),m=q.chemin.length>0,b=m?0:q.etat==='travaille'&&!q.dehors?(t/190+q.su|0)%2:q.pose==='danse'?(t/260+q.su|0)%2*2:q.pose==='dort'?(t/1500+q.su|0)%2:(t/800+q.su*3|0)%2;
+      const x=X(q.u,q.v),y=Y(q.u,q.v),m=q.chemin.length>0,b=m?0:q.etat==='travaille'&&!q.dehors?(t/190+q.su|0)%2:q.pose==='danse'?(t/260+q.su|0)%2*2:q.pose==='saute'&&!q.occupe?Math.round(Math.sin((t/460+q.su)%1*Math.PI)*6):q.pose==='muscle'||q.pose==='etire'?0:q.pose==='dort'?(t/1500+q.su|0)%2:(t/800+q.su*3|0)%2;
       ajoute(q.u+q.v+.1,()=>{d.drawImage(perso(q,m),x-22,y-37-b);if(q.couple&&!q.bulle)pixels(d,x+9,y-31-((t/420|0)%2),COEUR)});
     }
     jardin(ajoute,t);
@@ -708,10 +728,11 @@ function creerBureau(toile,{calme=false,choisir=()=>{},dit=()=>{},visible=()=>tr
   requestAnimationFrame(image);
   return {recevoir:e=>scene.recevoir(e),choisir:s=>{choisi=s},portrait:dessin.portrait,scene};
 }
-const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,EMPLACEMENTS,GESTES,taille:{RU,RV,CO,NU,NV,FOND}};
+const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,EMPLACEMENTS,GESTES,taille:{RU,RV,CO,NU,NV,FOND}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Bureau=api;
 })(globalThis);
 </script>
+<script>globalThis.REGLAGES_EXEMPLE={"chercheurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"internet","nom":"Internet","dit":"Trouve des pages, les ouvre et les lit. Sans ton navigateur ni tes comptes","oui":true,"fixe":true}],"savoirs":[{"id":"sources","nom":"Choisir ses sources","dit":"Le site officiel d’abord","oui":true},{"id":"dates","nom":"Vérifier les dates","dit":"Dit de quand date chaque information","oui":true}],"consigne":""},"createurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"recit","nom":"Raconter une histoire","dit":"Un héros, un obstacle, une vraie fin","oui":true},{"id":"page","nom":"Faire une belle page","dit":"Une idée par écran, beaucoup d’air","oui":true}],"consigne":""},"reseaux":{"travail":"ensemble","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"images","nom":"Images prêtes à poster","dit":"Enregistre chaque image en PNG, à la bonne taille","oui":true,"fixe":false},{"id":"canva","nom":"Canva","dit":"Un bouton ouvre Canva et te montre les images à glisser dedans. JARVIS n’entre pas dans ton compte Canva","oui":true,"fixe":false},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"accroche","nom":"Une première ligne qui arrête","dit":"Dix mots au plus","oui":true},{"id":"adapter","nom":"Un texte par réseau","dit":"TikTok, Instagram et YouTube ne se lisent pas pareil","oui":true},{"id":"honnete","nom":"Rien d’inventé","dit":"Pas de faux chiffre ni de fausse promesse","oui":true}],"consigne":""},"codeurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"python","nom":"Atelier Python","dit":"Lance vraiment ses programmes, dans une bulle fermée","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"jeu","nom":"Un jeu amusant","dit":"On comprend en trois secondes","oui":true},{"id":"solide","nom":"Un programme solide","dit":"Ne plante pas et explique ses erreurs","oui":true}],"consigne":""},"videastes":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"blender","nom":"Blender","dit":"Construit et tourne de vrais petits films en 3D","oui":true,"fixe":false},{"id":"regarder","nom":"Regarder une vidéo","dit":"Quand tu dis « analyse cette vidéo »","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"accroche","nom":"Accrocher tout de suite","dit":"La première seconde compte le plus","oui":true},{"id":"diriger","nom":"Diriger chaque plan","dit":"Qui bouge, d’où à où, à quelle seconde","oui":true},{"id":"lisible","nom":"Des textes qu’on a le temps de lire","dit":"Sept mots au plus à l’écran","oui":true}],"consigne":""},"testeurs":{"travail":"separe","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"yeux","nom":"Leurs yeux","dit":"Regardent les photos de la page ou du film","oui":true,"fixe":true},{"id":"python","nom":"Atelier Python","dit":"Essaient vraiment les programmes","oui":true,"fixe":true}],"savoirs":[{"id":"debutant","nom":"Tester comme un débutant","dit":"Où cliquer en premier ? Et si on se trompe ?","oui":true}],"consigne":""},"robot3d":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"mblock","nom":"mBlock","dit":"Fabrique de vrais blocs pour ton mBot2","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"prudent","nom":"Un robot prudent","dit":"Commence lentement, s’arrête tout seul","oui":true},{"id":"imprimable","nom":"Un objet facile à imprimer","dit":"Une face plate, pas de grande pente","oui":true}],"consigne":""},"courrier":{"travail":"","modes":[],"outils":[{"id":"mail","nom":"Mail","dit":"Trie les mails non lus et prépare des réponses","oui":true,"fixe":true},{"id":"calendrier","nom":"Calendrier","dit":"Lit ton emploi du temps et te prévient avant","oui":true,"fixe":true},{"id":"messages","nom":"Messages et WhatsApp","dit":"Prépare des réponses. Rien ne part sans ton oui","oui":true,"fixe":true}],"savoirs":[],"consigne":null},"chineurs":{"travail":"","modes":[],"outils":[{"id":"leboncoin","nom":"Leboncoin","dit":"Lit tes alertes reçues par mail. N’achète rien, n’écrit à personne","oui":true,"fixe":true}],"savoirs":[],"consigne":null},"gardiens":{"travail":"","modes":[],"outils":[{"id":"dossiers","nom":"Téléchargements","dit":"Range par type, et sait revenir en arrière","oui":true,"fixe":true},{"id":"mac","nom":"État du Mac","dit":"La place et la batterie","oui":true,"fixe":true},{"id":"creality","nom":"Imprimante 3D","dit":"Suit l’impression en cours","oui":true,"fixe":true}],"savoirs":[],"consigne":null}}</script>
 <script>'use strict';
 const $=id=>document.getElementById(id),tous=s=>document.querySelectorAll(s);
 const natif=window.webkit?.messageHandlers?.mac;
@@ -720,26 +741,27 @@ const exemple={reglages:{prenom:'Camille',region:'',compteClaude:true,questions:
  ecran:false,machine:{cpu:'Apple Silicon',ram:16,os:'(aperçu)',ax:false,nomAx:'Ignorer les protections du système et des apps',micro:true,dictee:true,brew:false,ollama:false},souci:'',demarrage:true,demarrageAttente:false,cleGemini:false,claudeCode:false,compte:false,codex:false,relaisPret:false,petitPret:false,qualiteVoix:1,cleClaude:false,cleMaison:false,voix:[],journal:[]};
 const ILYA=m=>Date.now()-m*6e4;
 exemple.equipe={actif:true,appels:40,max:40,relais:{n:6,max:40},affaires:[{id:'z',t:Date.now()-22*6e4,titre:'PS4 Slim avec deux manettes',prix:80,revente:130,lieu:'Quimper',raison:'Prix bas pour une console complète.'}],agents:[['facteur','Facteur','Lit tes mails et tes messages, et prépare les réponses','toutes les 5 à 10 minutes','',['J’ai préparé une réponse pour Léa.','J’ai trié 6 mails.']],['agenda','Agenda','Suit ton emploi du temps et te prévient avant','toutes les 5 minutes','',['Dans 15 minutes : Cours de robotique.']],['codeur','Codeur','Écrit des petits programmes pour toi et ton robot','deux fois par jour','un jeu de voiture avec des virages',['Terminé : Robot qui longe un mur. Il suit le mur à 15 centimètres.']],['createur','Créateur','Invente des pages, des histoires et des idées','deux fois par jour','',['Terminé : Plan de ton film en dix scènes.']],['chercheur','Chercheur','Cherche sur Internet ce qui t’intéresse','une fois par jour','des tutos Blender pour animer un personnage',['Terminé : Régler une Porsche pour le drift.']],['chineur','Chineur','Repère les bonnes affaires à revendre dans tes alertes Leboncoin','toutes les 10 minutes','',['J’ai regardé 3 alertes : 1 bonne affaire.']],['videaste','Vidéaste','Regarde une vidéo avec toi, l’explique et en refait une version à ta façon','quand tu dis « analyse cette vidéo »','',['Terminé : Vidéo Robot suiveur de ligne.']],['rangeur','Rangeur','Range tes téléchargements par type','toutes les heures','',['J’ai rangé 7 fichier(s) dans tes téléchargements.']],['gardien','Gardien','Surveille ton imprimante 3D, la place et la batterie du Mac','toutes les 1 à 5 minutes','',['L’impression « support manette » est finie !']]].map(([id,nom,role,rythme,quoi,j])=>({id,nom,role,rythme,quoi,actif:true,travaille:!!quoi,journal:j.map((texte,i)=>({t:ILYA(14+i*95),texte}))})),
- avalider:[{id:'2',de:'Maman',app:'WhatsApp',sujet:'WhatsApp',texte:'Coucou, je regarde ça et je te dis vite.'},{id:'1',de:'Léa',sujet:'Exposé de jeudi',texte:'Salut Léa,\nMerci pour ton message. Je regarde ça et je te confirme bientôt.\nCamille'}],creations:[{id:'a',t:ILYA(40),agent:'codeur',titre:'Robot qui longe un mur',resume:'Il suit le mur à 15 centimètres.'},{id:'b',t:ILYA(300),agent:'createur',titre:'Plan de ton film',resume:'Dix scènes, avec les décors à modéliser.'}],missions:[]};
+ avalider:[{id:'2',de:'Maman',app:'WhatsApp',sujet:'WhatsApp',texte:'Coucou, je regarde ça et je te dis vite.'},{id:'1',de:'Léa',sujet:'Exposé de jeudi',texte:'Salut Léa,\nMerci pour ton message. Je regarde ça et je te confirme bientôt.\nCamille'}],creations:[{id:'a',t:ILYA(40),agent:'codeur',titre:'Robot qui longe un mur',resume:'Il suit le mur à 15 centimètres.'},{id:'p',t:ILYA(90),agent:'reseau',titre:'Publications pour ton robot',resume:'Trois images et deux textes. Rien n’est publié : c’est toi qui postes.',images:['a.png']},{id:'b',t:ILYA(300),agent:'createur',titre:'Plan de ton film',resume:'Dix scènes, avec les décors à modéliser.'}],missions:[]};
 // L’aperçu montre un exemple figé : deux projets en cours, comme dans l’application.
 {const M=(cle,nom,role,plus)=>({cle,nom,role,etat:'',quoi:'',cerveau:'',projet:'',couple:'',look:null,parle:'',...plus}),G=(id,agent,nom,role,...membres)=>({id,agent,nom,role,membres:membres.map(x=>M(...x))}),au=(quoi,cerveau,projet)=>({etat:'travaille',quoi,cerveau,projet});
 Object.assign(exemple.equipe,{ensemble:3,ensembleMax:4,libre:true,chef:{quoi:'',cerveau:'',journal:[{t:ILYA(3),texte:'Projet « Film de l’espace » : 3 étapes.'}]},groupes:[
  G('chercheurs','chercheur','Chercheurs','Cherchent sur Internet et vérifient.',['chercheur','Fouineuse','trouve les pages'],['chercheur2','Lecteur','lit et résume'],['chercheur3','Vérificateur','compare les sources']),
  G('createurs','createur','Créateurs','Inventent les histoires, les pages et les idées.',['createur','Scénariste','écrit les scènes'],['createur2','Dialoguiste','fait parler les héros',{look:{teinte:350,coiffure:'courts',cheveux:'noir',tenue:'costume',habit:'violet',chapeau:'haut-de-forme',accessoire:'noeud-papillon',objet:'tasse',dessin:['........','.rr..rr.','rrrrrrrr','rrrrrrrr','.rrrrrr.','..rrrr..','...rr...','........']},parle:'toujours en rimes',couple:'Dessinatrice'}],['createur3','Dessinatrice','imagine les décors',{look:{teinte:45,coiffure:'longs',cheveux:'roux',tenue:'robe',habit:'vert',chapeau:'fleur',accessoire:'aucun',objet:'cactus'},couple:'Dialoguiste'}]),
- G('cinema','cineaste','Cinéastes Blender','Fabriquent les films en 3D.',['cineaste','Décoratrice','construit les lieux',au('Écrit le script Blender de la station','opus','f')],['cineaste2','Animateur','fait bouger les héros'],['cineaste3','Cadreuse','place la caméra et la lumière']),
+ G('reseaux','reseau','Réseaux sociaux','Préparent tes publications : les images et les textes. C’est toi qui publies.',['reseau','Graphiste','fait les images'],['reseau2','Rédacteur','écrit les textes'],['reseau3','Stratège','choisit le format et le moment']),
  G('codeurs','codeur','Codeurs','Écrivent les programmes et réparent.',['codeur','Architecte','prépare et code'],['codeur2','Programmeuse','écrit le code',au('Code l’appli de quiz','sonnet','q')],['codeur3','Réparateur','corrige les erreurs']),
- G('videastes','videaste','Vidéastes','Regardent les vidéos et préparent les montages.',['videaste','Spectateur','regarde avec toi'],['videaste2','Monteuse','prépare le montage'],['videaste3','Preneur de son','s’occupe des voix']),
+ G('videastes','videaste','Vidéastes','Regardent les vidéos, préparent les montages et tournent les films en 3D avec Blender.',['videaste','Spectateur','regarde avec toi',au('Écrit le script Blender de la station','opus','f')],['videaste2','Monteuse','prépare le montage'],['videaste3','Preneur de son','s’occupe des voix']),
  G('testeurs','testeur','Testeurs','Essaient tout avant toi. Rien n’est donné sans leur avis.',['testeur','Essayeur','lance le travail',au('Relit le scénario','chatgpt','f')],['testeur2','Critique','dit ce qui cloche'],['testeur3','Contrôleuse','donne le feu vert']),
  G('robot3d','roboticien','Robot et 3D','S’occupent du mBot2 et des objets à imprimer.',['roboticien','Pilote','programme le robot'],['roboticien2','Assembleuse','fait les blocs mBlock'],['roboticien3','Imprimeur','prépare les objets 3D']),
  G('courrier','facteur','Courrier et agenda','Trient les mails et suivent ton emploi du temps.',['facteur','Facteur','trie les mails'],['agenda','Secrétaire','suit ton emploi du temps'],['messages','Messager','surveille tes messages']),
  G('chineurs','chineur','Chineurs','Repèrent les bonnes affaires.',['chineur','Dénicheuse','lit tes alertes'],['chineur2','Expert','connaît les prix'],['chineur3','Méfiant','repère les arnaques']),
  G('gardiens','gardien','Gardiens du Mac','Rangent et surveillent.',['rangeur','Rangeur','trie les téléchargements'],['gardien','Veilleur','surveille la place et la batterie'],['imprimante','Vigile','surveille ton imprimante 3D'])],
- projets:[{id:'f',nom:'Film de l’espace',demande:'Un film sur une station spatiale dans Blender',etat:'travail',t:ILYA(12),appels:6,etapes:[{n:1,groupe:'Chercheurs',quoi:'Cherche l’histoire',cerveau:'opus',etat:'fini',membre:'Fouineuse'},{n:2,groupe:'Créateurs',quoi:'Écris le scénario',cerveau:'sonnet',etat:'fini',membre:'Scénariste'},{n:3,groupe:'Cinéastes Blender',quoi:'Écris le script Blender',cerveau:'opus',etat:'travaille',membre:'Décoratrice'}]},{id:'q',nom:'Appli de quiz',demande:'Une appli de quiz sur l’espace',etat:'travail',t:ILYA(4),appels:2,etapes:[{n:1,groupe:'Codeurs',quoi:'Code l’appli',cerveau:'sonnet',etat:'travaille',membre:'Programmeuse'},{n:2,groupe:'Créateurs',quoi:'Écris les questions',cerveau:'haiku',etat:'attente',membre:''}]}],
- paroles:[{id:'1',t:ILYA(9),de:'chef',a:'chercheur',texte:'Chercheurs, trouvez l’histoire !',projet:'f'},{id:'2',t:ILYA(5),de:'createur',a:'cineaste',texte:'Voici mon scénario : douze scènes. Il pleut dans la septième.',projet:'f',porte:true},{id:'3',t:ILYA(2),de:'cineaste',a:'createur',texte:'De quelle couleur est la combinaison du capitaine ?',projet:'f'},{id:'4',t:ILYA(1),de:'createur',a:'cineaste',texte:'Verte et argent, avec une cape.',projet:'f'}],
+ projets:[{id:'f',nom:'Film de l’espace',demande:'Un film sur une station spatiale dans Blender',etat:'travail',t:ILYA(12),appels:6,etapes:[{n:1,groupe:'Chercheurs',quoi:'Cherche l’histoire',cerveau:'opus',etat:'fini',membre:'Fouineuse'},{n:2,groupe:'Créateurs',quoi:'Écris le scénario',cerveau:'sonnet',etat:'fini',membre:'Scénariste'},{n:3,groupe:'Vidéastes',quoi:'Écris le script Blender',cerveau:'opus',etat:'travaille',membre:'Spectateur'}]},{id:'q',nom:'Appli de quiz',demande:'Une appli de quiz sur l’espace',etat:'travail',t:ILYA(4),appels:2,etapes:[{n:1,groupe:'Codeurs',quoi:'Code l’appli',cerveau:'sonnet',etat:'travaille',membre:'Programmeuse'},{n:2,groupe:'Créateurs',quoi:'Écris les questions',cerveau:'haiku',etat:'attente',membre:''}]}],
+ paroles:[{id:'1',t:ILYA(9),de:'chef',a:'chercheur',texte:'Chercheurs, trouvez l’histoire !',projet:'f'},{id:'2',t:ILYA(5),de:'createur',a:'videaste',texte:'Voici mon scénario : douze scènes. Il pleut dans la septième.',projet:'f',porte:true},{id:'3',t:ILYA(2),de:'videaste',a:'createur',texte:'De quelle couleur est la combinaison du capitaine ?',projet:'f'},{id:'4',t:ILYA(1),de:'createur',a:'videaste',texte:'Verte et argent, avec une cape.',projet:'f'}],
  mur:[{id:'m0',t:ILYA(40),qui:'chercheur',nom:'Fouineuse',texte:'Les loutres se tiennent la patte pour dormir. J’ai fondu.',sorte:'lu',site:'wikipedia.org',titre:'Loutre de mer'},{id:'m1',t:ILYA(200),qui:'createur2',nom:'Dialoguiste',texte:'Un café, un crayon, et voilà ma chanson.',sorte:'mot'},{id:'m2',t:ILYA(260),qui:'createur2',nom:'Dialoguiste',texte:'Dialoguiste et Dessinatrice se sont mariés. Tout le bureau applaudit !',sorte:'mariage'}],
  niveaux:{claude:{cinq:.37,cinqRetour:Date.now()+2*36e5,semaine:.59,semaineRetour:Date.now()+50*36e5},chatgpt:{cinq:.02,cinqRetour:Date.now()+3*36e5,semaine:0,semaineRetour:0}}});exemple.reglages.tempsLibre=exemple.reglages.tempsWeb=exemple.reglages.montrerFini=true;
- const noms='Oscar Lucienne Basile Olympe Simone Violette Marguerite Hector Ninon Gaston Roxane Barnabé Félix Colette Octave Max Edgar Perle Raoul Ulysse Achille Gustave Suzanne Arsène Rosalie Victor Firmin Anatole Igor Casimir'.split(' '),ou=[['etang','regarder','Je compte les poissons'],0,['bureau','lire','Un vieux livre m’attend'],['hamac','dormir','J’ai rêvé trop fort cette nuit'],['banc','lire','Pour relire mes répliques'],['herbe','regarder','La lumière est belle ici'],0,['pingpong','regarder','Je vais gagner'],['collegue','regarder','J’aime ses idées','createur3'],['couloirs','regarder','Je réfléchis en marchant'],0,['cafe','boire','Un café et ça repart'],['hamac','dormir','Le film était long'],['bureau','regarder','Je finis mon idée'],['musique','danser','Cette chanson !'],0,['pingpong','regarder','Je le bats toujours'],['etang','lire','Le calme'],['couloirs','regarder','Vroum'],['bureau','lire','Mes vis sont bien rangées'],['etang','regarder','Zen'],['cafe','boire','Entre deux lettres'],['bureau','regarder','Je suis bien ici'],['collegue','regarder','Pour lui dire bonjour','chef'],['herbe','danser','J’ai flairé le soleil'],['banc','asseoir','Mes jambes ont tout vu'],['bureau','regarder','Je me méfie du jardin'],['musique','danser','Ça se range en rythme'],['hamac','dormir','D’un œil seulement'],['herbe','regarder','Je veille d’ici']];
+ const noms='Oscar Lucienne Basile Olympe Simone Violette Marguerite Hector Ninon Gaston Roxane Barnabé Félix Colette Octave Max Edgar Perle Raoul Ulysse Achille Gustave Suzanne Arsène Rosalie Victor Firmin Anatole Igor Casimir'.split(' '),ou=[['etang','regarder','Je compte les poissons'],0,['bureau','lire','Un vieux livre m’attend'],['hamac','dormir','J’ai rêvé trop fort cette nuit'],['banc','lire','Pour relire mes répliques'],['herbe','regarder','La lumière est belle ici'],0,['pingpong','regarder','Je vais gagner'],['collegue','regarder','J’aime ses idées','createur3'],['piste','regarder','Trois tours, et je me sens léger'],0,['cafe','boire','Un café et ça repart'],['hamac','dormir','Le film était long'],['bureau','regarder','Je finis mon idée'],['musique','danser','Cette chanson !'],0,['pingpong','regarder','Je le bats toujours'],['etang','lire','Le calme'],['halteres','regarder','Je soulève plus lourd que mon robot'],['bureau','lire','Mes vis sont bien rangées'],['etang','regarder','Zen'],['cafe','boire','Entre deux lettres'],['bureau','regarder','Je suis bien ici'],['collegue','regarder','Pour lui dire bonjour','chef'],['herbe','danser','J’ai flairé le soleil'],['banc','asseoir','Mes jambes ont tout vu'],['bureau','regarder','Je me méfie du jardin'],['musique','danser','Ça se range en rythme'],['hamac','dormir','D’un œil seulement'],['herbe','regarder','Je veille d’ici']];
  exemple.equipe.groupes.flatMap(g=>g.membres).forEach((x,i)=>{x.prenom=noms[i];const o=ou[i];x.corps=o?{lieu:o[0],geste:o[1],pourquoi:o[2],...(o[3]?{qui:o[3],chez:o[3]==='chef'?'Le grand chef':'Violette'}:{}),allure:'flane',t:ILYA(3),fin:Date.now()+(4+i%9)*6e4}:null;if(x.couple)x.couple=x.couple==='Dessinatrice'?'Violette':'Simone';if(i%3===0)x.envie='J’ai envie de rire un peu avec quelqu’un qui parle lentement.'});
+ exemple.equipe.groupes.forEach(g=>{g.reglages=globalThis.REGLAGES_EXEMPLE?.[g.id]});   // Outils/assembler.cjs les prend dans le vrai Cerveau/outils.js
  exemple.equipe.mur.forEach(p=>{p.nom=noms[p.qui==='chercheur'?0:4];p.texte=p.texte.replace('Dialoguiste','Simone').replace('Dessinatrice','Violette')});
  exemple.equipe.espace={sols:{robot3d:170},objets:['fontaine','lampadaire','parasol','potager','feu','tente','statue','fleurs','sapin','trampoline','bibliotheque','cabane'].map((quoi,n)=>({quoi,n,par:'Oscar'}))};
  exemple.equipe.sondage={t:ILYA(6),question:'Est-ce que tu t’ennuies ?',fini:true,reponses:[['Gaston','non','Pas du tout, je range mes idées par taille.'],['Violette','peu','Un peu, il manque du bleu dans ma journée.'],['Achille','non','Non, je regarde les couches monter.'],['Félix','oui','Oui ! Donne-moi un film à regarder.']].map(([nom,avis,texte])=>({nom,avis,texte}))}}
@@ -858,7 +880,7 @@ function peindreDires(){
 }
 function portraitDe(cle){const c=el('canvas','portrait');c.width=44;c.height=48;c.setAttribute('aria-hidden','true');return salle?.portrait(cle,c)?c:''}
 function dessinDe(l){const c=el('canvas','dessin');c.width=c.height=8;c.setAttribute('aria-hidden','true');Bureau.pixels(c.getContext('2d'),0,0,l);return c}
-const LIEUX={bureau:'à son bureau',banc:'sur le banc',hamac:'sur un transat',cafe:'à la machine à café',etang:'au bord de l’étang',pingpong:'au ping-pong',musique:'devant la radio',herbe:'dans l’herbe',couloirs:'dans les couloirs'};
+const LIEUX={bureau:'à son bureau',banc:'sur le banc',hamac:'sur un transat',cafe:'à la machine à café',etang:'au bord de l’étang',pingpong:'au ping-pong',musique:'devant la radio',herbe:'dans l’herbe',piste:'sur la piste de course',halteres:'aux haltères',tapis:'sur le tapis de gym',corde:'à la corde à sauter',couloirs:'dans les couloirs'};
 /* Où elle a choisi d'être, pourquoi, et jusqu'à quand. Ce sont ses mots. */
 const corps=c=>!c?'Se repose':'A choisi d’être '+(c.lieu==='collegue'?'avec '+(c.chez||'un collègue'):LIEUX[c.lieu]||'là')+(c.pourquoi?' : « '+c.pourquoi.replace(/[\s.]+$/,'')+' »':'')+(c.fin>Date.now()?'. Jusqu’à '+new Date(c.fin).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'')+'.';
 function sondage(q){
@@ -891,6 +913,29 @@ function fiche(q){
   const file=q.missions.filter(x=>x.agent===g.agent&&x.etat==='attente').map(x=>{const l=el('div','note');l.append(el('time','','à faire'),el('span','',x.texte));return l});
   return [h,...membres,...regles,...file,...agents.flatMap(a=>a.journal).sort((a,b)=>b.t-a.t).slice(0,10).map(note)];
 }
+/* Les réglages de l'équipe choisie. Refaits seulement s'ils ont changé : ta consigne ne s'efface pas pendant que tu l'écris. */
+let reglagesVus='';
+function reglagesGroupe(q){
+  const g=q.groupes?.find(x=>x.id===choisi),r=g?.reglages,b=$('reglagesGroupe');b.hidden=!r;if(!r){reglagesVus='';return}
+  const vu=g.id+JSON.stringify(r);if(vu===reglagesVus)return;
+  const memeEquipe=reglagesVus.startsWith(g.id+'{'),ecrit=memeEquipe&&document.activeElement?.id==='saConsigne'?document.activeElement.value:null,foyer=memeEquipe?document.activeElement?.dataset?.reglage:'';reglagesVus=vu;
+  const garder=(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(bien=>{if(!bien){reglagesVus='';peindreEquipe()}}),l=[];
+  if(r.modes.length){
+    const c=el('div','groupe'),s=el('div','segments');c.id='facon';s.setAttribute('role','radiogroup');s.setAttribute('aria-label','Comment les trois travaillent');
+    s.append(...r.modes.map(m=>{const x=el('button','',m.nom);x.setAttribute('role','radio');x.dataset.reglage='mode-'+m.id;x.setAttribute('aria-checked',String(m.id===r.travail));x.onclick=()=>garder({travail:m.id},x);return x}));
+    c.append(s,el('p','',r.modes.find(m=>m.id===r.travail)?.dit||''));l.push(el('h3','','Comment les trois travaillent'),c);
+  }
+  const lignes=(titre,liste,champ)=>{if(!liste.length)return;const c=el('div','groupe');c.append(...liste.map(o=>{
+    const n=el(o.fixe?'div':'label','ligne'),t=el('span','',o.nom);t.append(el('small','',o.dit));n.append(t);
+    if(o.fixe){n.append(el('span','fixe','Toujours'));return n}
+    const i=el('input');i.type='checkbox';i.setAttribute('role','switch');i.dataset.reglage=champ+'-'+o.id;i.checked=o.oui;i.onchange=()=>garder({[champ]:[o.id,i.checked]},i);n.append(i);return n}));l.push(el('h3','',titre),c)};
+  lignes('Connecteurs',r.outils,'outil');lignes('Savoir-faire',r.savoirs,'savoir');
+  if(r.consigne!=null){
+    const c=el('div','groupe consigne'),z=el('textarea'),d=el('div','row'),x=el('button','primary','Garder');z.id='saConsigne';z.maxLength=400;z.value=ecrit??r.consigne;z.placeholder='Par exemple : toujours en bleu, et des phrases très courtes.';z.setAttribute('aria-label','Ta consigne pour cette équipe');
+    x.onclick=()=>garder({consigne:z.value},x);d.append(el('small','','Suivie à chaque travail. Vide la case pour l’enlever.'),x);c.append(z,d);l.push(el('h3','','Ta consigne'),c);
+  }
+  b.replaceChildren(...l);if(ecrit!=null)b.querySelector('textarea').focus();else if(foyer)b.querySelector('[data-reglage="'+foyer+'"]')?.focus();
+}
 function peindreEquipe(){
   const q=etat.equipe;if(!q||!q.agents)return;
   if(!salle)salle=Bureau.creerBureau($('salle'),{calme:matchMedia('(prefers-reduced-motion: reduce)').matches,choisir,visible:()=>!document.hidden&&!$('p-equipe').hidden,dit:p=>{dits.add(p.id);peindreDires()}});
@@ -912,11 +957,16 @@ function peindreEquipe(){
     oui.onclick=()=>ordre('equipeValider',{id:x.id,oui:true},oui);non.onclick=()=>ordre('equipeValider',{id:x.id,oui:false},non);
     r.append(oui,non);d.append(el('b','','Réponse prête pour '+x.de),el('small','',x.sujet+(x.part?' · part tout seul à '+new Date(x.part).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'')),el('p','',x.texte),r);return d;
   }));
-  $('fiche').replaceChildren(...fiche(q));
+  $('fiche').replaceChildren(...fiche(q));reglagesGroupe(q);
   $('blocMur').hidden=!q.mur?.length;
   $('mur').replaceChildren(...(q.mur||[]).map(p=>{const d=el('div','mot '+p.sorte);d.append(el('p','',p.texte),el('small','',(p.nom||'')+', '+quandT(p.t)+(p.sorte==='lu'&&p.site?', lu sur '+p.site+(p.titre?' : « '+p.titre+' »':''):'')));return d}));
   $('creations').replaceChildren(...(q.creations.length?q.creations.map(c=>{
-    const l=el('div','ligne'),x=el('span','',c.titre),b=el('button','','Ouvrir'),qui=(q.groupes||[]).flatMap(g=>g.membres).find(z=>z.cle===(c.membre||c.agent))?.nom||'';x.append(el('small','',(qui?qui+', ':'')+quandT(c.t)+'. '+c.resume));b.onclick=()=>ordre('equipeOuvrir',{id:c.id},b);l.append(x,b);return l;
+    const l=el('div','ligne'),x=el('span','',c.titre),b=el('button','','Ouvrir'),qui=(q.groupes||[]).flatMap(g=>g.membres).find(z=>z.cle===(c.membre||c.agent))?.nom||'';x.append(el('small','',(qui?qui+', ':'')+quandT(c.t)+'. '+c.resume));b.onclick=()=>ordre('equipeOuvrir',{id:c.id},b);l.append(x);
+    if(c.images?.length){   // une publication : ses images dans le Finder, et Canva à côté si le bouton est allumé
+      const i=el('button','','Images');i.setAttribute('aria-label','Montrer les images de '+c.titre);i.onclick=()=>ordre('equipeImages',{id:c.id},i);l.append(i);
+      if(q.groupes?.find(g=>g.id==='reseaux')?.reglages?.outils.some(o=>o.id==='canva'&&o.oui)){const k=el('button','','Canva');k.setAttribute('aria-label','Ouvrir Canva avec les images de '+c.titre);k.onclick=()=>ordre('equipeCanva',{id:c.id},k);l.append(k)}
+    }
+    l.append(b);return l;
   }):[el('div','vide','Rien pour l’instant. Dis : « Jarvis, demande au codeur de faire un jeu. »')]));
 }
 $('commande').onsubmit=e=>{e.preventDefault();const v=$('voeu').value.trim();if(v.length<3){dire('Dis-moi quel projet tu veux lancer.');return}ordre('equipeChantier',{id:v},$('lancer')).then(ok=>{if(ok)$('voeu').value=''})};

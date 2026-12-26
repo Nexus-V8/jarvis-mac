@@ -166,7 +166,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
 -(BOOL)chargerCerveau{
     self.js=[JSContext new];
     self.js.exceptionHandler=^(JSContext *c,JSValue *e){c.exception=e;NSLog(@"JARVIS cerveau : %@",e);};
-    for(NSString *f in @[@"lien",@"prenom",@"ecoute",@"mblock",@"regard",@"installer",@"etatreel",@"memoire",@"courrier",@"veille",@"messagerie",@"imprimante",@"sante",@"studio",@"atelier",@"recherche",@"promenade",@"chef",@"equipe",@"cerveau"]){
+    for(NSString *f in @[@"lien",@"prenom",@"ecoute",@"mblock",@"regard",@"installer",@"etatreel",@"memoire",@"courrier",@"veille",@"messagerie",@"imprimante",@"sante",@"studio",@"atelier",@"recherche",@"promenade",@"chef",@"outils",@"equipe",@"cerveau"]){
         NSURL *u=[NSBundle.mainBundle.resourceURL URLByAppendingPathComponent:[NSString stringWithFormat:@"Cerveau/%@.js",f]];
         NSString *s=[NSString stringWithContentsOfURL:u encoding:NSUTF8StringEncoding error:NULL];
         if(!s)return NO;
@@ -238,7 +238,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
             @"facteur":@([Reglages oui:@"veilleMails"]||[Reglages oui:@"veilleMessages"]),@"mails":[Reglages lire:@"veilleMails"],@"messages":[Reglages lire:@"veilleMessages"],@"rangeur":[Reglages lire:@"veilleFichiers"],@"gardien":[Reglages lire:@"veilleProblemes"],
             @"agenda":[Reglages lire:@"agentAgenda"],@"codeur":[Reglages lire:@"agentCodeur"],@"createur":[Reglages lire:@"agentCreateur"],@"chercheur":[Reglages lire:@"agentChercheur"],
             @"chineur":[Reglages lire:@"agentChineur"],@"quoi":[Reglages lire:@"chineurQuoi"],@"prix":[Reglages lire:@"chineurPrix"],@"telephone":[Reglages lire:@"telephone"],@"mailsSeul":[Reglages lire:@"mailsSeul"],@"matin":[Reglages lire:@"matin"],
-            @"imprimante":[Reglages lire:@"imprimante"],@"chatgpt":@([Esprit relaisPret]),@"petit":[Reglages lire:@"petit"],@"local":@([Esprit petitPret]),@"libre":[Reglages lire:@"tempsLibre"],@"libreWeb":[Reglages lire:@"tempsWeb"],@"montrer":[Reglages lire:@"montrerFini"],@"niveaux":[Esprit niveaux]};
+            @"imprimante":[Reglages lire:@"imprimante"],@"chatgpt":@([Esprit relaisPret]),@"petit":[Reglages lire:@"petit"],@"local":@([Esprit petitPret]),@"libre":[Reglages lire:@"tempsLibre"],@"libreWeb":[Reglages lire:@"tempsWeb"],@"montrer":[Reglages lire:@"montrerFini"],@"blender":@([Studio pret]),@"niveaux":[Esprit niveaux]};
     };
     self.js[@"hoteDelai"]=^(double ms,JSValue *f){dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(ms*NSEC_PER_MSEC)),dispatch_get_main_queue(),^{[f callWithArguments:@[@"trop long"]];});};
     self.js[@"hoteDire"]=^(NSString *s){dispatch_async(dispatch_get_main_queue(),^{
@@ -688,12 +688,13 @@ static BOOL pleinEcran(void){
         return;
     }
     if([op isEqual:@"equipeVue"]){r(@([[self.equipe invokeMethod:@"regarde" withArguments:@[@(round(NSDate.date.timeIntervalSince1970*1000))]] toBool]),nil);return;}   // le bureau est sous ses yeux
-    if([@[@"equipe",@"equipeOrdre",@"equipeValider",@"equipeOuvrir",@"equipeMission",@"equipeChantier",@"equipeArreter"] containsObject:op]){
+    if([@[@"equipe",@"equipeOrdre",@"equipeValider",@"equipeOuvrir",@"equipeMission",@"equipeChantier",@"equipeArreter",@"equipeGroupe",@"equipeImages",@"equipeCanva"] containsObject:op]){
         if([op isEqual:@"equipe"]){__weak App *w=self;[Esprit lireNiveauGPT:300 fin:^{[w.js[@"hoteChange"] callWithArguments:@[]];}];r([self.equipe invokeMethod:@"etat" withArguments:@[]].toDictionary?:@{},nil);return;}
-        NSString *f=@{@"equipeOrdre":@"ordre",@"equipeValider":@"valider",@"equipeOuvrir":@"ouvrir",@"equipeMission":@"mission",@"equipeChantier":@"chantier",@"equipeArreter":@"arreterProjet"}[op];
+        NSString *f=@{@"equipeOrdre":@"ordre",@"equipeValider":@"valider",@"equipeOuvrir":@"ouvrir",@"equipeMission":@"mission",@"equipeChantier":@"chantier",@"equipeArreter":@"arreterProjet",@"equipeGroupe":@"groupe",@"equipeImages":@"images",@"equipeCanva":@"canva"}[op];
+        id second=[op isEqual:@"equipeGroupe"]?(id)Texte(d[@"valeur"]):(id)@([d[@"oui"] boolValue]);   // les réglages d’une équipe arrivent en JSON, relus par Cerveau/outils.js
         void (^ok)(JSValue *)=^(JSValue *v){NSString *s=v.toString;dispatch_async(dispatch_get_main_queue(),^{r(s,nil);});};
         void (^ko)(JSValue *)=^(JSValue *v){NSString *s=v.toString;dispatch_async(dispatch_get_main_queue(),^{r(nil,s);});};
-        [self.js[@"ordreEquipe"] callWithArguments:@[f,Texte(d[@"id"]),@([d[@"oui"] boolValue]),ok,ko]];return;
+        [self.js[@"ordreEquipe"] callWithArguments:@[f,Texte(d[@"id"]),second,ok,ko]];return;
     }
     if([op isEqual:@"demarrage"]){
         NSError *e=nil;BOOL ok=[d[@"valeur"] boolValue]?[SMAppService.mainAppService registerAndReturnError:&e]:[SMAppService.mainAppService unregisterAndReturnError:&e];

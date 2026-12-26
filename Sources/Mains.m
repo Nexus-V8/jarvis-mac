@@ -574,7 +574,8 @@ static void basculerCentre(void){
 }
 -(void)agir:(NSDictionary *)d reponse:(Reponse)r{
     NSString *k=Texte(d[@"k"]),*a=Texte(d[@"a"]),*b=Texte(d[@"b"]),*e=nil;
-    if(a.length>1500||b.length>([@[@"projet",@"creation",@"atelierEcrire"] containsObject:k]?800000:30000)){r(nil,@"C’est trop long.");return;}
+    // Une page entière part vers le photographe : la limite d’une phrase ne lui convient pas.
+    if(a.length>([@[@"pagePhoto",@"pageImages"] containsObject:k]?2000000:1500)||b.length>([@[@"projet",@"creation",@"atelierEcrire"] containsObject:k]?800000:30000)){r(nil,@"C’est trop long.");return;}
     if([k isEqual:@"ouvrir"]){
         NSURL *u=[Mains application:a];
         if(!u){r(nil,[NSString stringWithFormat:@"Je ne trouve pas l’application %@.",a]);return;}

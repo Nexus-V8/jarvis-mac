@@ -64,7 +64,7 @@ test('Un programme pour Blender n’est jamais annoncé « ça marche » sans Bl
 /* ---------- 2. les groupes et les projets en même temps ---------- */
 const K=require('../Cerveau/chef.js');
 const plan=(nom,...e)=>JSON.stringify({nom,etapes:e.map(([groupe,quoi,apres=[],cerveau='sonnet',mot=''])=>({groupe,quoi,apres,cerveau,mot}))});
-const FILM=plan('Film Secret Wars',['chercheur','Cherche l’histoire de Secret Wars',[],'opus','Chercheurs, trouvez l’histoire !'],['createur','Écris le scénario en douze scènes',[1],'sonnet'],['cineaste','Fais le script Blender du film',[2],'opus','Cinéastes, prenez Opus, c’est difficile.']);
+const FILM=plan('Film Secret Wars',['chercheur','Cherche l’histoire de Secret Wars',[],'opus','Chercheurs, trouvez l’histoire !'],['createur','Écris le scénario en douze scènes',[1],'sonnet'],['videaste','Fais le script Blender du film',[2],'opus','Vidéastes, prenez Opus, c’est difficile.']);
 const etapes=b=>b.q.etat().projets[0].etapes;
 test('Dix groupes de trois petites IA, chacune avec sa clé, et les testeurs en font partie',()=>{
   assert.equal(K.GROUPES.length,10);const cles=K.GROUPES.flatMap(g=>{assert.equal(g.membres.length,3,g.nom);return g.membres.map(x=>x.cle)});assert.equal(new Set(cles).size,30,'chacune a son propre cerveau');
@@ -84,12 +84,12 @@ test('Le grand chef fait un plan, choisit les cerveaux, et le travail passe de g
   await b.jusque(()=>b.q.etat().projets[0].etat==='fini');
   assert.deepEqual(b.pense.map(d=>type(d)).filter(t=>t!=='teste'),['plan','cherche','compare','oeuvre','oeuvre'],'dans l’ordre');
   assert.equal(b.de('plan')[0].modele,'opus','le plan mérite le meilleur cerveau');assert.match(b.de('plan')[0].demande,/fais-moi un film de Secret Wars/);
-  const [sc,film]=b.de('oeuvre');assert.equal(sc.modele,'sonnet');assert.equal(film.modele,'opus');assert.match(film.agent,/^cineaste/);
-  assert.match(sc.demande,/Battleworld/,'le Créateur a reçu la recherche');assert.match(film.demande,/FIN DU FILM/,'le Cinéaste a reçu tout le scénario');assert.match(film.demande,/Il pleut dans la scène 7/,'et le mot de son collègue');assert.match(film.demande,/Projet de Camille : fais-moi un film/);
-  assert.deepEqual(etapes(b).map(x=>[x.groupe,x.etat]),[['Chercheurs','fini'],['Créateurs','fini'],['Cinéastes Blender','fini']]);
-  assert.match(b.dits[0],/Le plan de « Film Secret Wars » est prêt : 3 étapes, avec les Chercheurs, les Créateurs et les Cinéastes Blender/);assert.equal(b.dits.length,2,'il ne parle qu’au début et à la fin : '+b.dits.join(' | '));
+  const [sc,film]=b.de('oeuvre');assert.equal(sc.modele,'sonnet');assert.equal(film.modele,'opus');assert.match(film.agent,/^videaste/);
+  assert.match(sc.demande,/Battleworld/,'le Créateur a reçu la recherche');assert.match(film.demande,/FIN DU FILM/,'le Vidéaste a reçu tout le scénario');assert.match(film.demande,/Il pleut dans la scène 7/,'et le mot de son collègue');assert.match(film.demande,/Projet de Camille : fais-moi un film/);
+  assert.deepEqual(etapes(b).map(x=>[x.groupe,x.etat]),[['Chercheurs','fini'],['Créateurs','fini'],['Vidéastes','fini']]);
+  assert.match(b.dits[0],/Le plan de « Film Secret Wars » est prêt : 3 étapes, avec les Chercheurs, les Créateurs et les Vidéastes/);assert.equal(b.dits.length,2,'il ne parle qu’au début et à la fin : '+b.dits.join(' | '));
   assert.match(b.dits[1],/Le projet « Film Secret Wars » est fini\. Film de Doom.*pas encore essayé dans Blender/);
-  const p=b.q.etat().paroles.map(x=>x.de+'>'+x.a+' '+x.texte);assert.ok(p.includes('chef>chercheur Chercheurs, trouvez l’histoire !'));assert.ok(p.some(x=>/^createur>cineaste Il pleut dans la scène 7/.test(x)),p.join('\n'));
+  const p=b.q.etat().paroles.map(x=>x.de+'>'+x.a+' '+x.texte);assert.ok(p.includes('chef>chercheur Chercheurs, trouvez l’histoire !'));assert.ok(p.some(x=>/^createur>videaste Il pleut dans la scène 7/.test(x)),p.join('\n'));
   assert.ok(b.q.etat().projets[0].appels>=6);await b.q.ouvrir('');assert.equal(b.faits.at(-1).a,b.q.etat().creations[0].fichier);assert.match(b.q.etat().creations[0].titre,/Film/,'« montre-moi » ouvre le film');
 });
 test('Deux projets avancent en même temps, et deux étapes sans lien aussi',async()=>{
@@ -110,7 +110,7 @@ test('Un plan est relu par du code : ni boucle, ni groupe inconnu, ni plus de si
 });
 test('Plan illisible deux fois : le travail est confié au bon groupe, pas perdu ; une panne attend un peu',async()=>{
   const b=banc({penser:(d,t)=>t==='plan'?'pardon ?':undefined});b.q.chantier('fais un film Blender de mon robot');await attendre(20);assert.equal(b.de('plan').length,1,'il ne tourne pas en boucle');
-  await b.temps(1,2);await b.jusque(()=>b.q.etat().projets[0].etat==='fini');assert.equal(b.de('plan').length,2);assert.deepEqual(etapes(b).map(x=>x.groupe),['Cinéastes Blender']);
+  await b.temps(1,2);await b.jusque(()=>b.q.etat().projets[0].etat==='fini');assert.equal(b.de('plan').length,2);assert.deepEqual(etapes(b).map(x=>x.groupe),['Vidéastes']);
 });
 test('Une étape ratée arrête le projet et le dit ; une recherche ratée ne l’arrête pas',async()=>{
   const b=banc({penser:(d,t)=>t==='plan'?plan('Jeu',['createur','Écris les règles du jeu'],['codeur','Code le jeu avec les règles',[1]]):t==='oeuvre'?'illisible':undefined});b.q.chantier('un jeu avec ses règles');await b.jusque(()=>b.q.etat().projets[0].etat==='travail');await b.temps(1,4);
@@ -125,14 +125,14 @@ test('Arrêter un projet : plus personne ne travaille dessus, rien n’est livr�
 });
 test('JARVIS redémarre en plein projet : il reprend là où il en était',async()=>{
   const disque={s:''};const a=banc({disque,penser:(d,t)=>t==='plan'?FILM:t==='oeuvre'?new Promise(()=>{}):undefined});a.q.chantier('un film Secret Wars');await a.jusque(()=>a.de('oeuvre').length===1);
-  const b=banc({disque:{s:disque.s},penser:(d,t)=>t==='oeuvre'&&/^cineaste/.test(d.agent)?oeuvre('Film','import bpy\nprint("le film complet")\n','python'):undefined});await b.temps(1,3);await b.jusque(()=>b.q.etat().projets[0].etat==='fini');
+  const b=banc({disque:{s:disque.s},penser:(d,t)=>t==='oeuvre'&&/^videaste/.test(d.agent)?oeuvre('Film','import bpy\nprint("le film complet")\n','python'):undefined});await b.temps(1,3);await b.jusque(()=>b.q.etat().projets[0].etat==='fini');
   assert.equal(b.de('plan').length,0,'le plan est gardé');assert.equal(b.de('cherche').length,0,'la recherche n’est pas refaite');assert.match(b.de('oeuvre')[0].demande,/Battleworld/);
 });
 test('Une question à un collègue du projet reste dans l’équipe : elle ne va pas sur Internet',async()=>{
-  const b=banc({penser:(d,t,n)=>t==='plan'?plan('Film',['createur','Écris le scénario complet'],['cineaste','Fais le script du film',[1]]):t==='oeuvre'?/^createur/.test(d.agent)?oeuvre('Scénario de Doom',SCENARIO):/RÉPONDU/.test(d.demande)?oeuvre('Film','import bpy\nprint("le film complet")\n','python'):oeuvre('Film','','python',{besoin:'Il pleut dans la scène 7 ?',aQui:'createur'}):d.schema?.properties?.reponse?JSON.stringify({reponse:'Oui, une pluie rouge.'}):undefined});
+  const b=banc({penser:(d,t,n)=>t==='plan'?plan('Film',['createur','Écris le scénario complet'],['videaste','Fais le script du film',[1]]):t==='oeuvre'?/^createur/.test(d.agent)?oeuvre('Scénario de Doom',SCENARIO):/RÉPONDU/.test(d.demande)?oeuvre('Film','import bpy\nprint("le film complet")\n','python'):oeuvre('Film','','python',{besoin:'Il pleut dans la scène 7 ?',aQui:'createur'}):d.schema?.properties?.reponse?JSON.stringify({reponse:'Oui, une pluie rouge.'}):undefined});
   b.q.chantier('un film');await b.jusque(()=>b.q.etat().projets[0].etat==='fini');const r=b.pense.find(d=>d.schema?.properties?.reponse);
   assert.match(r.agent,/^createur/);assert.ok(!r.web);assert.match(r.demande,/Il pleut dans la scène 7/);assert.match(r.demande,/FIN DU FILM/);assert.equal(b.de('cherche').length,0);
-  assert.match(b.de('oeuvre').at(-1).demande,/LE CRÉATEUR A RÉPONDU[\s\S]*une pluie rouge/);const p=b.q.etat().paroles.map(x=>x.de+'>'+x.a+' '+x.texte);assert.ok(p.includes('cineaste>createur Il pleut dans la scène 7 ?'));assert.ok(p.includes('createur>cineaste Oui, une pluie rouge.'));
+  assert.match(b.de('oeuvre').at(-1).demande,/LE CRÉATEUR A RÉPONDU[\s\S]*une pluie rouge/);const p=b.q.etat().paroles.map(x=>x.de+'>'+x.a+' '+x.texte);assert.ok(p.includes('videaste>createur Il pleut dans la scène 7 ?'));assert.ok(p.includes('createur>videaste Oui, une pluie rouge.'));
 });
 
 /* ---------- 3. le choix du cerveau ---------- */
@@ -238,7 +238,8 @@ test('Une mission de Camille arrête la discussion tout de suite et passe devant
   assert.ok(b.de('oeuvre').length>=1);
 });
 test('Pendant qu’une mission tourne, personne n’est en temps libre',async()=>{
-  const b=pauses({vie:envie('poster','Bonjour.')},{avant:(d,t)=>t==='oeuvre'?new Promise(()=>{}):undefined});b.q.mission('écris une histoire','createur');await b.temps(1,130);assert.equal(b.vie.length,0);
+  const b=pauses({vie:envie('poster','Bonjour.')},{avant:(d,t)=>t==='oeuvre'?new Promise(()=>{}):undefined});b.q.mission('écris une histoire','createur');await b.temps(1,130);
+  const choix=b.vie.filter(d=>d.schema?.properties?.choix?.enum?.includes('seule'));assert.equal(choix.length,1,'elle a seulement choisi comment travailler');assert.equal(b.vie.length-choix.length,0);
 });
 test('Le grand chef dit oui ou non tout seul ; deux créations libres par jour au plus, jamais un programme',async()=>{
   const non=pauses({vie:envie('proposer','J’ai une idée.',{idee:'Écrire un poème sur la lune'}),oui:{oui:false,texte:'Pas aujourd’hui.'}});await non.temps(1,65);
@@ -334,7 +335,7 @@ test('Une parole : elle marche jusqu’à l’autre, dit le vrai texte, puis ren
   assert.deepEqual([...bulles],['J’ai besoin d’une image.']);assert.ok(page,'elle porte son fichier');assert.equal(c.tient,'');assert.deepEqual(dit,['vieux','a']);assert.deepEqual([c.u,c.v],[c.su,c.sv]);assert.ok(!c.dehors);
 });
 test('Personne ne traverse la pièce d’un autre groupe, d’où qu’elle parte',()=>{
-  for(const [de,a] of [['chercheur','gardiens'],['gardien','chercheurs'],['videaste','testeurs'],['testeur3','robot3d'],['roboticien2','codeurs'],['chineur','createurs'],['cineaste2','courrier'],['codeur','chef']]){
+  for(const [de,a] of [['chercheur','gardiens'],['gardien','chercheurs'],['videaste','testeurs'],['testeur3','robot3d'],['roboticien2','codeurs'],['chineur','createurs'],['reseau2','courrier'],['codeur','chef']]){
     const {s,q,avance}=scene(),b=a==='chef'?'chef':K.groupeDe(a).membres[1].cle,x=q(de),but=q(b).salle;s.recevoir(etatDe([P('a',de,b,'Bonjour.')]));
     avance(40000,()=>{for(const r of [...s.salles,s.gens[0].salle])if(r!==x.salle&&r!==but)assert.ok(!(x.u>r.u+.05&&x.u<r.u+r.nu-.05&&x.v>r.v+.05&&x.v<r.v+r.nv-.05),de+' traverse '+r.nom)});assert.ok(!x.dehors,de+' est rentrée');
   }
@@ -347,10 +348,10 @@ test('Une vraie discussion se tient au même endroit, chacune son tour ; couper 
   assert.ok(x.fin-x.vu<1500,'coupée tout de suite : '+(x.fin-x.vu)+' ms');
 });
 test('Deux projets se parlent en même temps ; le chef parle depuis sa place',()=>{
-  const {s,q,avance}=scene();s.recevoir(etatDe([P('a','createur','codeur','Un.'),P('b','cineaste','testeur','Deux.'),P('c','chef','chercheur','Trois.')]));avance(100);assert.ok(q('createur').chemin.length&&q('cineaste').chemin.length&&q('chef').bulle==='Trois.');avance(40000);assert.equal(q('chef').u,q('chef').su);
+  const {s,q,avance}=scene();s.recevoir(etatDe([P('a','createur','codeur','Un.'),P('b','reseau','testeur','Deux.'),P('c','chef','chercheur','Trois.')]));avance(100);assert.ok(q('createur').chemin.length&&q('reseau').chemin.length&&q('chef').bulle==='Trois.');avance(40000);assert.equal(q('chef').u,q('chef').su);
 });
 test('Fenêtre cachée ou trop de paroles : rien n’est perdu dans le journal, et rien ne se bloque',()=>{
-  const l=Array.from({length:60},(_,i)=>P('p'+i,['codeur','createur','cineaste','testeur'][i%4],['createur','cineaste','testeur','chef'][i%4],'Phrase '+i)),a=scene();a.s.recevoir(etatDe(l));a.avance(1000);a.s.sauter();
+  const l=Array.from({length:60},(_,i)=>P('p'+i,['codeur','createur','reseau','testeur'][i%4],['createur','reseau','testeur','chef'][i%4],'Phrase '+i)),a=scene();a.s.recevoir(etatDe(l));a.avance(1000);a.s.sauter();
   assert.equal(new Set(a.dit).size,61);assert.equal(a.dit.length,61,'chaque parole une seule fois');assert.ok(a.s.gens.every(q=>!q.bulle&&!q.occupe&&!q.dehors));
   const b=scene();b.s.recevoir(etatDe(l));b.avance(240000);assert.equal(new Set(b.dit).size,61);assert.ok(b.s.gens.every(q=>!q.occupe&&!q.dehors),'tout le monde est rentré');
   const c=scene();c.s.recevoir(etatDe([P('x','inconnu','codeur','?'),P('y','codeur','inconnu','Je parle tout seul.')]));c.avance(9000);assert.equal(c.dit.length,3);c.s.recevoir(null);c.s.recevoir({});
@@ -384,7 +385,7 @@ test('Leur corps : elles suivent les couloirs, même en changeant d’avis, et n
   const {s,q,libre,avance}=jardin(),pieces=[...s.salles,s.gens[0].salle],lieux=Object.keys(K.LIEUX),plus={};let n=0,l=[],vus=new Map(),suivis=0;
   const dans=(u,v,r)=>u>r.u+.1&&u<r.u+r.nu-.1&&v>r.v+.1&&v<r.v+r.nv-.1;
   avance(500000,()=>{
-    if(++n%25===0){const c=CLES[n*7%30];plus[c]=va(lieux[(n*3/25|0)%lieux.length],{qui:CLES[(n*7+13)%30],allure:['marche','court','flane'][n%3]});
+    if(++n%25===0){const c=CLES[n*7%30];plus[c]=va(lieux[(n*5/25|0)%lieux.length],{qui:CLES[(n*7+13)%30],allure:['marche','court','flane'][n%3]});
       if(n%125===0){const a=CLES[n*11%30],b=CLES[(n*11+7)%30];l=[...l,P('p'+n,a,b,'Bonjour.')].slice(-20)}s.recevoir(libre(l,{...plus,[CLES[n%30]]:{...plus[CLES[n%30]],etat:n%50?'':'travaille',quoi:'x'}}))}
     for(const x of s.gens){if(vus.get(x)===x.chemin||!x.chemin.length)continue;vus.set(x,x.chemin);suivis++;
       // Chaque morceau du chemin entier : seulement la pièce d'où elle part et celle où elle va.
@@ -393,6 +394,13 @@ test('Leur corps : elles suivent les couloirs, même en changeant d’avis, et n
   });assert.ok(suivis>250,'assez de trajets regardés : '+suivis);
   avance(300000);assert.ok(s.gens.every(x=>!x.occupe&&!x.bulle),'personne ne reste bloqué');
 });
+test('Leur corps : elle décide de faire le tour des couloirs alors qu’elle est déjà dans un couloir : elle ne coupe pas à travers les murs',()=>{
+  const dans=(u,v,r)=>u>r.u+.1&&u<r.u+r.nu-.1&&v>r.v+.1&&v<r.v+r.nv-.1;let essais=0;
+  for(const c of CLES)for(const but of ['etang','musique'])for(let ms=300;ms<6000;ms+=300){
+    const {s,q,libre,avance}=jardin(),x=q(c),pieces=[...s.salles,s.gens[0].salle];s.recevoir(libre([],{[c]:va(but)}));avance(ms);if(!x.chemin.length||pieces.some(r=>dans(x.u,x.v,r)))continue;essais++;
+    s.recevoir(libre([],{[c]:va('couloirs')}));avance(9000,()=>assert.ok(!pieces.some(r=>dans(x.u,x.v,r)),c+' traverse un mur à '+x.u.toFixed(1)+','+x.v.toFixed(1)));
+  }assert.ok(essais>100,'assez d’essais : '+essais);
+});
 test('Leur corps : on va lui parler là où elle est ; une mission la fait rentrer, puis elle reprend ce qu’elle voulait faire',()=>{
   const plus={createur:va('etang'),codeur:va('musique')},{s,q,libre,avance}=jardin({plus}),a=q('createur'),b=q('testeur');s.recevoir(libre([P('z','testeur','createur','Il fait bon ici.')],plus));let ou=null;
   avance(60000,()=>{if(b.bulle&&!ou){ou=[b.u-a.u,b.v-a.v,a.v];assert.ok(a.place,'elle n’a pas été dérangée')}});assert.ok(ou&&Math.hypot(ou[0],ou[1])<2&&ou[2]>S.JARDIN.v,'la discussion a lieu au jardin');assert.ok(chezElle(b),'elle n’avait rien décidé : elle rentre');
@@ -400,8 +408,30 @@ test('Leur corps : on va lui parler là où elle est ; une mission la fait rentr
   s.recevoir(libre([],{...plus,codeur:{...plus.codeur,etat:'travaille',quoi:'Code un jeu'}}));avance(40000);assert.ok(chezElle(q('codeur')),'elle travaille à son bureau');
   s.recevoir(libre([],plus));avance(60000);assert.equal(q('codeur').place?.id,'musique');
 });
+test('La piste : elle court tour après tour, sans jamais quitter l’anneau ; quatre au plus, et chacune à son allure',()=>{
+  const plus=Object.fromEntries(CLES.slice(0,5).map((c,i)=>[c,va('piste',{allure:['court','flane','marche','court','court'][i],geste:'dormir'})])),{s,q,avance}=jardin();s.recevoir({...etatDe([],plus),actif:true,libre:true});avance(60000);
+  assert.equal(dehors(s).length,4,'quatre places');assert.ok(chezElle(q(CLES[4])),'la cinquième attend à son bureau');
+  const {u0,u1,v0,v1}=S.PISTE,pres=(a,b)=>Math.abs(a-b)<.02,tours={},cote={};
+  avance(60000,()=>{for(const c of CLES.slice(0,4)){const x=q(c);assert.ok((pres(x.v,v0)||pres(x.v,v1))&&x.u>u0-.02&&x.u<u1+.02||(pres(x.u,u0)||pres(x.u,u1))&&x.v>v0-.02&&x.v<v1+.02,c+' sort de la piste : '+x.u+','+x.v);assert.equal(x.pose,'','on ne dort pas en courant');const k=pres(x.v,v1);if(k&&!cote[c])tours[c]=(tours[c]||0)+1;cote[c]=k}});
+  const [a,b,c]=CLES.map(x=>tours[x]);assert.ok(a>c&&c>b&&b>=1,'courir, marcher, flâner : '+[a,c,b]);
+  const calme=jardin({calme:true,plus});calme.avance(20000,()=>assert.ok(calme.s.gens.every(x=>!x.chemin.length)));assert.equal(dehors(calme.s).length,4);
+});
+test('La piste : on lui parle à la fin de son tour, puis elle repart ; elle change d’avis ou travaille, elle sort par l’entrée',()=>{
+  const plus={codeur:va('piste',{allure:'court'})},{s,q,libre,avance}=jardin({plus}),x=q('codeur');avance(5000);assert.ok(x.chemin.length);
+  s.recevoir(libre([P('z','testeur','codeur','Tu cours vite !')],plus));let dit=false;avance(60000,()=>{if(q('testeur').bulle){dit=true;assert.ok(!x.chemin.length,'elle l’écoute');assert.ok(Math.hypot(x.u-q('testeur').u,x.v-q('testeur').v)<2)}});assert.ok(dit);assert.ok(x.chemin.length&&x.place.id==='piste','elle est repartie');
+  // Toujours la même envie, à une autre allure : elle ne quitte pas la piste.
+  s.recevoir(libre([],{codeur:va('piste',{allure:'flane'})}));let hors=0;avance(30000,()=>{if(x.v<S.PISTE.v0-.02)hors++});assert.equal(hors,0);
+  for(const suite of [{codeur:{...plus.codeur,etat:'travaille',quoi:'Code un jeu'}},{codeur:va('banc')},{codeur:va('couloirs')},{codeur:va('collegue',{qui:'chef'})}])for(const attente of [0,2300,4100]){
+    const b=jardin({plus}),y=b.q('codeur');b.avance(5000+attente);const n=y.v;b.s.recevoir(b.libre([],suite));let sorti=0;b.avance(60000,()=>{if(y.v<S.PISTE.v0-.05&&y.v>S.JARDIN.v+.05&&!sorti++)assert.ok(Math.abs(y.u-S.PISTE.entree)<.02,'elle coupe à travers le jardin : '+y.u)});assert.ok(sorti,'elle est partie de '+n);assert.ok(suite.codeur.etat?chezElle(y):y.place?.id!=='piste')}
+});
+test('Le coin sport : haltères, tapis ou corde à sauter, une place chacun, et le lieu décide du geste',()=>{
+  const plus={codeur:va('halteres',{geste:'lire'}),createur:va('tapis',{geste:'dormir'}),testeur:va('corde'),facteur:va('corde')},{s,q,avance}=jardin();s.recevoir({...etatDe([],plus),actif:true,libre:true});avance(90000);
+  assert.deepEqual(['codeur','createur','testeur'].map(c=>[q(c).pose,q(c).tient]),[['muscle',''],['etire',''],['saute','']]);assert.ok(chezElle(q('facteur')),'une seule corde');
+  // Personne ne marche sur l'eau pour y aller.
+  const b=jardin();b.s.recevoir({...etatDe([],plus),actif:true,libre:true});b.avance(90000,()=>{for(const x of b.s.gens){const u=x.u-S.JARDIN.u,v=x.v-S.JARDIN.v;assert.ok(!(u>14.05&&u<18.95&&v>2.05&&v<3.95),x.id+' marche sur l’étang')}});
+});
 test('Leur corps : sans temps libre personne ne sort ; fenêtre cachée ou animations réduites, chacune est à une vraie place',()=>{
-  const plus=Object.fromEntries(CLES.map((c,i)=>[c,va(Object.keys(K.LIEUX)[i%10],{qui:CLES[(i+9)%30]})])),{s,libre,avance}=jardin({plus});assert.ok(dehors(s).length>=8,'à l’ouverture, chacune est déjà où elle a choisi d’être');assert.ok(s.gens.every(q=>!q.chemin.length));avance(20000);
+  const plus=Object.fromEntries(CLES.map((c,i)=>[c,va(Object.keys(K.LIEUX)[i%14],{qui:CLES[(i+9)%30]})])),{s,libre,avance}=jardin({plus});assert.ok(dehors(s).length>=8,'à l’ouverture, chacune est déjà où elle a choisi d’être');assert.ok(s.gens.every(q=>!q.chemin.length));avance(20000);
   s.sauter();assert.ok(s.gens.every(q=>!q.chemin.length&&(q.place?q.u===q.place.u&&q.v===q.place.v:q.visite?q.u===q.visite[0]&&q.v===q.visite[1]:chezElle(q))));
   for(const non of [{libre:false},{actif:false}]){s.recevoir(libre([],plus,non));avance(90000);assert.ok(s.gens.every(chezElle),'tout le monde est rentré')}
   const c=jardin({calme:true,plus});c.avance(200000,()=>assert.ok(c.s.gens.every(q=>!q.chemin.length)));assert.ok(dehors(c.s).length);
@@ -446,7 +476,7 @@ test('Quand Camille regarde le bureau, elles vivent tout de suite et souvent ; s
   assert.ok(b.pense.every(d=>d.cerveau==='local'),'jamais son abonnement');
 });
 /* ---------- un gros projet : le chef autorise huit petites IA ---------- */
-const GROS=(gros,n=10,cerveau='sonnet')=>JSON.stringify({nom:'Grand film',gros,etapes:Array.from({length:n},(_,i)=>({groupe:['codeur','createur','cineaste','videaste'][i%4],quoi:'Fais le morceau numéro '+(i+1)+' du film',apres:[],cerveau,mot:''}))});
+const GROS=(gros,n=10,cerveau='sonnet')=>JSON.stringify({nom:'Grand film',gros,etapes:Array.from({length:n},(_,i)=>({groupe:['codeur','createur','roboticien','videaste'][i%4],quoi:'Fais le morceau numéro '+(i+1)+' du film',apres:[],cerveau,mot:''}))});
 const grosBanc=(p,r={},niv=NIV(.1,.1))=>banc({r:{chatgpt:true,niveaux:niv,...r},penser:(d,t)=>t==='plan'?p:t==='oeuvre'?new Promise(f=>setTimeout(()=>f(oeuvre('Morceau '+d.agent,'Un morceau complet et utile. '.repeat(4))),25)):undefined});
 const familles=b=>{const l=b.q.etat().groupes.flatMap(g=>g.membres).filter(x=>x.etat==='travaille');return [l.length,l.filter(x=>x.cerveau!=='chatgpt').length,l.filter(x=>x.cerveau==='chatgpt').length]};
 test('Gros projet : huit petites IA, quatre avec Claude et quatre avec ChatGPT, et tout finit',async()=>{
@@ -624,26 +654,26 @@ test('Temps libre sur Internet : seulement si Camille laisse l’interrupteur al
   const triche=pauses({...rep,vie:envie('promenade','',{idee:'loutres'})},{r:{libreWeb:false}});await triche.temps(1,205);assert.equal(lit(triche),0,'même si le petit cerveau le demande quand même');
 });
 
-/* ---------- le studio des Cinéastes : un vrai film, essayé avant, dit comme il est ---------- */
+/* ---------- le studio des Vidéastes : un vrai film, essayé avant, dit comme il est ---------- */
 const SCENE='from figurines import *\nscene(16)\np = Figurine("Nova")\np.marche(1, 4, (2, 0))\nplan(0, 16, (0, -8, 2), (0, 0, 1))\n';
 function studio(plus={}){let n=0;const vus=[];return Object.assign(async x=>{vus.push(x);const j=x.b&&x.k!=='studioPret'?JSON.parse(x.b):{};const r=plus[x.k]?.(j,++n);if(r)return r;
   if(x.k==='studioPret')return {pret:true};if(x.k==='studioPhotos')return {id:'photo-1',vues:['plan 1 à 2 s'],soucis:[],secondes:16,plans:3,de:1,a:384,ips:24,cout:.4,moteur:'rapide',objets:30};
   if(x.k==='studioFilmer')return {suivante:Math.min(j.a+1,j.de+200),faites:Math.min(200,j.a+1-j.de)};if(x.k==='studioMonter')return {id:'photo-2',vues:['le film']};if(x.k==='studioLivrer')return {film:'Équipe/'+j.titre+'.mp4',scene:'Équipe/'+j.titre+'.blend'}},{vus})}
-const cineaste=(st,o={})=>banc({studio:st,...o,penser:(d,t,n)=>o.penser?.(d,t,n)??(t==='plan'?plan('Film des mondes',['cineaste','Fais le film',[],'opus']):t==='oeuvre'?oeuvre('Les mondes cachés',SCENE,'python'):undefined)});
+const videaste=(st,o={})=>banc({studio:st,...o,penser:(d,t,n)=>o.penser?.(d,t,n)??(t==='plan'?plan('Film des mondes',['videaste','Fais le film',[],'opus']):t==='oeuvre'?oeuvre('Les mondes cachés',SCENE,'python'):undefined)});
 test('Un film : construit, montré aux testeurs, tourné en entier, puis « montre-moi » lance la vidéo',async()=>{
-  const st=studio(),quoi=new Set();const b=cineaste(st,{change:q=>{const x=q?.etat().groupes.flatMap(g=>g.membres).find(x=>/^Tourne/.test(x.quoi));if(x)quoi.add(x.quoi)}});b.q.chantier('un film sur les mondes');await b.jusque(()=>b.dits.some(x=>/est fini/.test(x)));
+  const st=studio(),quoi=new Set();const b=videaste(st,{change:q=>{const x=q?.etat().groupes.flatMap(g=>g.membres).find(x=>/^Tourne/.test(x.quoi));if(x)quoi.add(x.quoi)}});b.q.chantier('un film sur les mondes');await b.jusque(()=>b.dits.some(x=>/est fini/.test(x)));
   assert.deepEqual(st.vus.map(x=>x.k),['studioPret','studioPhotos','studioFilmer','studioFilmer','studioMonter','studioLivrer']);
   const t=b.de('teste')[0];assert.match(t.demande,/PHOTOS DU FILM/);assert.match(t.demande,/comme au cinéma/);assert.deepEqual(t.images,'photo-1','le testeur voit les images');assert.ok(!b.faits.some(x=>x.k==='atelierEssayer'),'pas d’essai Python pour un film');
   const c=b.q.etat().creations[0];assert.match(c.film,/Les mondes cachés\.mp4$/);assert.match(c.fichier,/\.py$/);assert.match(b.dits.join(' '),/Le film dure 16 secondes, sans le son/);assert.match(b.dits.join(' '),/en regardant les images/);assert.ok([...quoi].some(x=>/image 200 sur 384/.test(x)),[...quoi].join());
   assert.match(await b.q.ouvrir(),/Je lance le film/);assert.equal(b.faits.at(-1).a,c.film);
 });
-test('Un film raté revient au Cinéaste avec l’erreur et la photo ; il le corrige avant de tourner',async()=>{
-  let n=0;const st=studio({studioPhotos:()=>n++?null:{id:'photo-9',vues:['tout noir'],soucis:['L’image est toute noire à 2 s.'],secondes:16,plans:1,de:1,a:384,ips:24,cout:.4}}),b=cineaste(st);b.q.chantier('un film sur les mondes');await b.jusque(()=>b.dits.some(x=>/est fini/.test(x)));
+test('Un film raté revient au Vidéaste avec l’erreur et la photo ; il le corrige avant de tourner',async()=>{
+  let n=0;const st=studio({studioPhotos:()=>n++?null:{id:'photo-9',vues:['tout noir'],soucis:['L’image est toute noire à 2 s.'],secondes:16,plans:1,de:1,a:384,ips:24,cout:.4}}),b=videaste(st);b.q.chantier('un film sur les mondes');await b.jusque(()=>b.dits.some(x=>/est fini/.test(x)));
   const d=b.de('oeuvre')[1];assert.match(d.demande,/toute noire/);assert.equal(d.images,'photo-9');assert.ok(st.vus.findIndex(x=>x.k==='studioFilmer')>st.vus.map(x=>x.k).lastIndexOf('studioPhotos'),'on ne tourne que la bonne version');
-  const m=cineaste(studio({studioFilmer:()=>({suivante:1,faites:0})}));m.q.chantier('un film sur les mondes');await m.jusque(()=>m.dits.some(x=>/est fini/.test(x)));assert.match(m.dits.join(' '),/pas pu tourner le film : blender s’est arrêté/i);assert.equal(m.q.etat().creations[0].film,undefined);assert.doesNotMatch(m.dits.join(' '),/Le film dure/);
+  const m=videaste(studio({studioFilmer:()=>({suivante:1,faites:0})}));m.q.chantier('un film sur les mondes');await m.jusque(()=>m.dits.some(x=>/est fini/.test(x)));assert.match(m.dits.join(' '),/pas pu tourner le film : blender s’est arrêté/i);assert.equal(m.q.etat().creations[0].film,undefined);assert.doesNotMatch(m.dits.join(' '),/Le film dure/);
 });
 test('Arrêter le projet arrête le tournage, et rien n’est livré',async()=>{
-  let b;const st=studio({studioFilmer:()=>{b.q.arreterProjet(b.q.etat().projets[0].nom);return {suivante:50,faites:49}}});b=cineaste(st);b.q.chantier('un film sur les mondes');await b.jusque(()=>st.vus.some(x=>x.k==='studioFilmer'));await attendre(40);
+  let b;const st=studio({studioFilmer:()=>{b.q.arreterProjet(b.q.etat().projets[0].nom);return {suivante:50,faites:49}}});b=videaste(st);b.q.chantier('un film sur les mondes');await b.jusque(()=>st.vus.some(x=>x.k==='studioFilmer'));await attendre(40);
   assert.equal(st.vus.filter(x=>x.k==='studioFilmer').length,1);assert.ok(!st.vus.some(x=>x.k==='studioLivrer'));assert.equal(b.q.etat().creations.length,0);
 });
 test('Vie privée : dans un projet, le chercheur sur Internet ne reçoit pas les détails privés',async()=>{
