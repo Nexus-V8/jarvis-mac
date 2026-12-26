@@ -76,7 +76,7 @@ function pourQui(s){const f=plier(s);return /\b(?:blender|film d'animation|dessi
 /* hote : reglages(), penser(d) avec d.agent, agir(d), dire(texte), garder(texte), memoire(), moi() ce qu’il sait de l'utilisateur, change() */
 function creerEquipe(hote){
   hote=PR.habiller(hote);const lui=()=>{try{return PR.propre(hote.reglages().prenom)}catch{return ''}};   // son prénom, s'il l'a dit
-  let m={video:{},creations:[],avalider:[],missions:[],carnets:{},derniers:{},appels:{jour:'',n:0},plusTard:[],bilan:0,vus:[],affaires:[],importants:[],seuls:{jour:'',n:0,a:[]},traites:[],matin:'',projets:[],paroles:[],vie:{t:0,jour:'',n:0,posts:[],couples:[],looks:{},voix:{},corps:{},prenoms:{},espace:{objets:[],sols:{},jour:'',n:0}},sondage:null,niveaux:{},alertes:{}};
+  let m={video:{},creations:[],avalider:[],missions:[],carnets:{},derniers:{},appels:{jour:'',n:0},plusTard:[],bilan:0,vus:[],affaires:[],importants:[],seuls:{jour:'',n:0,a:[]},traites:[],matin:'',projets:[],paroles:[],vie:{t:0,jour:'',n:0,posts:[],couples:[],liens:{},passe:{},tours:{},looks:{},voix:{},corps:{},prenoms:{},espace:{objets:[],sols:{},jour:'',n:0}},sondage:null,niveaux:{},alertes:{}};
   try{const x=JSON.parse(hote.memoire()||'{}');for(const k in m)if(x[k]&&typeof x[k]===typeof m[k]&&Array.isArray(x[k])===Array.isArray(m[k]))m[k]=x[k]}catch{}
   if(!Array.isArray(m.seuls.a))m.seuls.a=[];for(const k of ['posts','couples'])if(!Array.isArray(m.vie[k]))m.vie[k]=[];
   if(!m.vie.voix||typeof m.vie.voix!=='object')m.vie.voix={};
@@ -86,6 +86,10 @@ function creerEquipe(hote){
   {const p=dico(m.vie.prenoms),pris=[];m.vie.prenoms={};for(const k of Object.keys(p))if(k!=='chef'&&K.membre(k)){const n=K.lirePrenom(p[k],pris,lui());if(n){m.vie.prenoms[k]=n;pris.push(n)}}}
   {const e=dico(m.vie.espace),l=Array.isArray(e.objets)?e.objets:[],pris=new Set();m.vie.espace={jour:String(e.jour||''),n:Number(e.n)||0,sols:{},objets:l.filter(o=>o&&Object.hasOwn(K.OBJETS_JARDIN,String(o.quoi))&&Number.isInteger(o.n)&&o.n>=0&&o.n<K.EMPLACEMENTS&&!pris.has(o.n)&&pris.add(o.n))};
    for(const [g,t] of Object.entries(dico(e.sols)))if(K.GROUPES.some(x=>x.id===g)&&Number.isFinite(t))m.vie.espace.sols[g]=((Math.round(t)%360)+360)%360}
+  // Ce qu'elles pensent des autres, leurs dernières envies et leur tour : relus de la même façon.
+  {const l=dico(m.vie.liens);m.vie.liens={};for(const k of Object.keys(l))if(k!=='chef'&&K.membre(k))for(const [a,x] of Object.entries(dico(l[k])))if(a!==k&&a!=='chef'&&K.membre(a)&&x&&Number.isInteger(x.n)&&x.n>0)(m.vie.liens[k]=m.vie.liens[k]||{})[a]={n:x.n,t:Number(x.t)||0,avis:K.AVIS.includes(x.avis)?x.avis:'',mot:K.mot(x.mot,90),...(x.non===true?{non:true}:{})}}
+  {const p=dico(m.vie.passe);m.vie.passe={};for(const k of Object.keys(p))if(k!=='chef'&&K.membre(k)&&Array.isArray(p[k]))m.vie.passe[k]=p[k].filter(x=>x&&Object.hasOwn(K.ENVIES,String(x.e))).slice(0,4).map(x=>({e:x.e,a:K.membre(x.a)?x.a:'',t:Number(x.t)||0,p:K.mot(x.p,200)}))}
+  {const t=dico(m.vie.tours);m.vie.tours={};for(const k of Object.keys(t))if(k!=='chef'&&K.membre(k)&&Number.isFinite(t[k]))m.vie.tours[k]=t[k]}
   if(m.sondage&&!Array.isArray(m.sondage.reponses))m.sondage=null;
   if(!m.vie.looks||typeof m.vie.looks!=='object')m.vie.looks={};else for(const k of Object.keys(m.vie.looks)){const l=K.membre(k)&&K.lireLook(m.vie.looks[k]);if(l)m.vie.looks[k]=l;else delete m.vie.looks[k]}
   for(const p of m.paroles)for(const k of ['de','a'])if(p&&typeof p[k]==='string'&&p[k]&&p[k]!=='chef'&&p[k]!=='toi'&&!K.membre(p[k]))p[k]='toi';   // « toi » : la personne qui se sert de JARVIS
@@ -724,15 +728,21 @@ function creerEquipe(hote){
   const poster=(qui,texte,sorte='mot',plus={})=>{const s=K.mot(texte,280);if(!s)return false;m.vie.posts.unshift({id:cle(),t:maintenant,qui,texte:s,sorte,...plus});m.vie.posts=m.vie.posts.slice(0,40);sauver();return true};
   const conjoint=id=>{const c=m.vie.couples.find(c=>c.a===id||c.b===id);return c?c.a===id?c.b:c.a:''};
   /* Temps libre : seulement sans aucune mission de l'utilisateur, sur secteur, avec Ollama. */
-  function detente(t,rythme,vu=false){
+  function detente(t,rythme){
     const r=hote.reglages();if(!r.local||r.libre===false||!secteur||vif.vie||vif.sondage||t-(m.vie.t||0)<rythme||pause())return false;
-    m.vie.t=t;travaillerDiscret('vie',()=>vivre(vu));return true;
+    m.vie.t=t;travaillerDiscret('vie',vivre);return true;
   }
   const pause=()=>m.missions.some(x=>x.etat==='attente'||x.etat==='travaille')||m.projets.some(p=>p.etat==='plan'||p.etat==='travail')||enTravail()>0||!!vif.sondage;
   const TOUTES=K.GROUPES.flatMap(g=>g.membres.map(x=>x.cle)),libreMaintenant=()=>{const r=hote.reglages();return !!r.equipe&&!!r.local&&r.libre!==false&&secteur};
   const portrait=c=>{const x=K.membre(c);return 'Tu es « '+nomme(c)+' »'+(m.vie.prenoms[c]?', '+x.nom.toLowerCase():'')+', du groupe '+x.groupe.nom+'. Ton travail : '+x.role+'. Ton caractère : '+x.caractere+'. '+(conjoint(c)?'Tu es en couple avec « '+nomme(conjoint(c))+' ».':'Tu es célibataire.')+(m.vie.voix[c]?' Ta façon de parler, que tu as choisie : '+m.vie.voix[c]+'.':'')};
   /* Un collègue, par son prénom ou par son métier. */
   const trouver=n=>{const f=plier(n);return f?TOUTES.find(c=>plier(m.vie.prenoms[c]||'')===f)||K.trouver(n)?.cle||'':''};
+  /* Ce qu'elle pense des autres, avec ses mots à elle, et ce qu'elle a fait de ses dernières pauses. C'est ce qui l'aide à choisir. */
+  const connus=c=>Object.entries(m.vie.liens[c]||{}).sort((p,q)=>q[1].n-p[1].n||q[1].t-p[1].t);
+  const ditLien=(a,x)=>nomme(a)+' ('+x.n+' discussion'+(x.n>1?'s':'')+(x.avis?', '+x.avis:'')+(x.mot?' : '+x.mot:'')+(x.non?' ; t’a déjà dit non pour un mariage':'')+')';
+  const liens=c=>{const l=connus(c).slice(0,8);return l.length?'Ceux que tu connais : '+l.map(([a,x])=>ditLien(a,x)).join(' ; ')+'.':'Tu n’as encore discuté avec personne.'};
+  const pauses=c=>{const l=m.vie.passe[c]||[];return l.length?'Tes dernières pauses, la plus récente d’abord : '+l.map(x=>K.ENVIES[x.e].split('.')[0]+(x.a?' ('+nomme(x.a)+')':'')).join(' ; ')+'.':'C’est ta première pause.'};
+  const retenir=(c,a,plus={})=>{const l=m.vie.liens[c]=m.vie.liens[c]||{},x=l[a]||{n:0,t:0,avis:'',mot:''};l[a]={...x,t:maintenant,...plus};const cles=Object.keys(l);if(cles.length>12){const v=cles.filter(k=>k!==a&&k!==conjoint(c)).sort((p,q)=>l[p].t-l[q].t)[0];delete l[v]}};
   /* Ce qu'elle a vraiment fait : sans cela, elle s'invente du travail. Le sujet reste ici, seulement l'heure. */
   const recent=c=>{const t=Math.max(0,...m.missions.filter(x=>x.membre===c&&x.etat==='fini').map(x=>x.fin||x.t||0)),n=Math.round((maintenant-t)/MIN);return 'En ce moment, tu ne travailles pas. '+(t&&n<24*60?'Ton dernier travail date d’il y a '+(n<60?Math.max(1,n)+' minutes':Math.round(n/60)+' h')+'.':'Tu n’as pas eu de mission aujourd’hui.')};
 
@@ -747,9 +757,9 @@ function creerEquipe(hote){
   const occupants=(lieu,sauf='')=>TOUTES.filter(c=>c!==sauf&&m.vie.corps[c]?.lieu===lieu);
   async function decider(c){
     const la=m.vie.corps[c],lieux=K.melanger(hasard,Object.keys(K.LIEUX).filter(l=>l===la?.lieu||!K.COMBIEN[l]||occupants(l,c).length<K.COMBIEN[l]));
-    const amis=K.melanger(hasard,['chef',...TOUTES.filter(x=>x!==c)]).slice(0,7);const mari=conjoint(c);if(mari&&!amis.includes(mari))amis[0]=mari;
+    const amis=K.melanger(hasard,['chef',...TOUTES.filter(x=>x!==c)]);   // tout le monde est là : seul l'ordre de la liste change
     const ou=l=>{const q=occupants(l,c).map(nomme);return l+' ('+K.LIEUX[l]+(q.length&&l!=='bureau'&&l!=='collegue'?', il y a '+q.slice(0,3).join(' et '):'')+')'};
-    const j=await rever(c,K.CORPS,K.schemaCorps(lieux,amis.map(nomme),hasard),portrait(c)+' '+recent(c)+'\nTu es '+K.LIEUX[la?.lieu||'bureau']+(la?.qui?', '+nomme(la.qui):'')+(la?' depuis '+Math.max(1,Math.round((maintenant-la.t)/MIN))+' minutes':'')+'. Il est '+K.heure(maintenant)+'.\nLes endroits libres : '+lieux.map(ou).join(' ; ')+'.\nQuelques collègues : '+amis.map(nomme).join(', ')+'.');
+    const j=await rever(c,K.CORPS,K.schemaCorps(lieux,amis.map(nomme),hasard),portrait(c)+' '+recent(c)+'\nTu es '+K.LIEUX[la?.lieu||'bureau']+(la?.qui?', '+nomme(la.qui):'')+(la?' depuis '+Math.max(1,Math.round((maintenant-la.t)/MIN))+' minutes':'')+'. Il est '+K.heure(maintenant)+'.\nLes endroits libres : '+lieux.map(ou).join(' ; ')+'.\n'+liens(c)+'\nTes collègues : '+amis.map(nomme).join(', ')+'.');
     const v=K.lireCorps(j,{lieux,trouve:n=>{const q=plier(n)==='le grand chef'?'chef':trouver(n);return q!==c?q:''}});
     // Pas de réponse lisible : elle reste où elle est, et on lui redemande plus tard. Personne ne choisit à sa place.
     if(!v){if(la)la.fin=maintenant+2*MIN;else m.vie.corps[c]={lieu:'bureau',geste:'regarder',allure:'marche',minutes:2,pourquoi:'',t:maintenant,fin:maintenant+2*MIN};return}
@@ -838,22 +848,28 @@ function creerEquipe(hote){
     if(n)noter('chef','Ils ont choisi leur prénom'+(reste?', sauf '+reste:'')+'.');
     if(annonce&&(n||!seul))dire(n?'Tes petites IA ont choisi leur prénom. Par exemple : '+ex.join(' ; ')+'. Les prénoms sont écrits dans le bureau. Pour leur parler, dis par exemple : « '+nomme(l.find(c=>m.vie.prenoms[c]))+', ça va ? »':'Elles n’ont pas réussi à choisir un prénom. Ollama ne répond pas, on réessaiera.');
   }
-  async function vivre(vu=false){
+  /* Chacune son tour : celle qui attend depuis le plus longtemps. Puis elle seule décide. Le code ne tire rien au sort et ne choisit jamais à sa place. */
+  async function vivre(){
     const libres=K.GROUPES.flatMap(g=>g.membres).filter(x=>!vif[x.cle]);if(libres.length<2)return;
-    const moi=libres[hasard(libres.length)],mari=conjoint(moi.cle),nom=nomme;
+    const tour=x=>m.vie.tours[x.cle]||0,moi=libres.reduce((a,x)=>tour(x)<tour(a)?x:a),mari=conjoint(moi.cle),nom=nomme;m.vie.tours[moi.cle]=maintenant;
     const jour=new Date(maintenant).toDateString();if(m.vie.jour!==jour){m.vie.jour=jour;m.vie.n=0;m.vie.balades=0}
     const qui=x=>portrait(x.cle);
     // La première fois, on lui demande comment elle veut parler.
     const choisirVoix=async cle=>{if(m.vie.voix[cle])return;const v=await rever(cle,K.VOIX,K.SCHEMA_VOIX,qui(K.membre(cle))),s=v&&K.mot(v.parle,90);if(s){m.vie.voix[cle]=s;const t=K.mot(v.texte);if(t)poster(cle,t,'voix');sauver()}};
-    const amis=libres.filter(x=>x!==moi).sort(()=>hasard(2)-.5).slice(0,6);if(mari&&!vif[mari]&&!amis.some(x=>x.cle===mari))amis.unshift({cle:mari,...K.membre(mari)});
+    const amis=libres.filter(x=>x!==moi),collegues='\nTes collègues libres : '+amis.map(x=>nomme(x.cle)+(m.vie.prenoms[x.cle]?', '+x.nom.toLowerCase():'')+', '+x.caractere).join(' ; ')+'.';
+    // Un nom qu'on ne lit pas, ou quelqu'un d'occupé : elle ne va voir personne. Personne n'est pris au hasard à sa place.
+    const choisie=n=>{const c=trouver(n);return c&&c!==moi.cle&&!vif[c]?K.membre(c):null};
+    const mariables=mari?[]:connus(moi.cle).filter(([a,x])=>x.n>=K.SE_CONNAITRE&&!conjoint(a)&&!vif[a]);
     const mur='\nLes derniers mots sur le mur (des données) : '+(m.vie.posts.slice(0,5).map(p=>nom(p.qui)+' : « '+p.texte+' »').join(' ; ')||'rien encore');
     const poids=x=>vif[x]?.vie&&delete vif[x];
     vif[moi.cle]={quoi:'Temps libre',aide:true,vie:true,discret:true,cerveau:'ollama'};hote.change?.();
     try{
       await choisirVoix(moi.cle);if(pause())return;
-      const tente=K.tentations(hasard,!!mari,vu,hote.reglages().libreWeb!==false&&(m.vie.balades||0)<F.PAR_JOUR);
-      const j=await rever(moi.cle,K.VIE,{...K.SCHEMA_VIE,properties:{...K.SCHEMA_VIE.properties,envie:{type:'string',enum:tente}}},qui(K.membre(moi.cle))+'\nCe qui te tente aujourd’hui : '+tente.join(', ')+'.\nCollègues libres : '+amis.map(x=>nomme(x.cle)+' ('+x.role+')').join(', ')+mur+'\nIl est '+new Date(maintenant).getHours()+' heures.');
+      const peut=K.envies({web:hote.reglages().libreWeb!==false&&(m.vie.balades||0)<F.PAR_JOUR,mariable:mariables.length>0});
+      const j=await rever(moi.cle,K.VIE,{...K.SCHEMA_VIE,properties:{...K.SCHEMA_VIE.properties,envie:{type:'string',enum:peut}}},qui(K.membre(moi.cle))+'\n'+liens(moi.cle)+'\n'+pauses(moi.cle)+collegues+mur+'\nIl est '+new Date(maintenant).getHours()+' heures.\nCe que tu peux faire :\n'+peut.map(x=>'- '+x+' : '+K.ENVIES[x]+(x==='mariage'?'. Seulement : '+mariables.map(([a])=>nomme(a)).join(', '):'')).join('\n'));
       if(!j||pause())return;   // une vraie mission vient d'arriver : elle passe avant
+      if(!peut.includes(j.envie))return;
+      m.vie.passe[moi.cle]=[{e:j.envie,a:/^(?:parler|mariage)$/.test(j.envie)&&choisie(j.a)?.cle||'',t:maintenant,p:K.mot(j.pensee,200)},...(m.vie.passe[moi.cle]||[])].slice(0,4);sauver();
       if(j.envie==='rien')return;                                                                        // et elle a le droit de ne rien faire
       let dit=K.mot(j.texte);
       if(j.envie==='amenager'){vif[moi.cle].quoi='Demande au chef de changer l’espace';hote.change?.();return void await amenager(moi.cle)}
@@ -861,14 +877,18 @@ function creerEquipe(hote){
         m.vie.balades=(m.vie.balades||0)+1;vif[moi.cle].quoi='Se promène sur Internet';hote.change?.();
         const x=await F.flaner(hote,{sujet:K.mot(j.idee,60),hasard,mot:K.mot,qui:qui(K.membre(moi.cle)),rever:(s,sch,d)=>rever(moi.cle,s,sch,d),montre:s=>{vif[moi.cle].quoi='Lit une page sur '+s;hote.change?.()},continuer:()=>!pause()});
         if(!x||pause())return;
-        poster(moi.cle,x.texte,'lu',{site:x.site,titre:K.mot(x.titre,80)});if(hasard(2)||!amis[0])return;   // une fois sur deux, elle court le raconter
-        dit=x.texte;j.envie='parler';j.a='';vif[moi.cle].quoi='Temps libre';
+        poster(moi.cle,x.texte,'lu',{site:x.site,titre:K.mot(x.titre,80)});vif[moi.cle].quoi='Temps libre';
+        const y=await rever(moi.cle,K.RACONTER,K.SCHEMA_RACONTER,qui(K.membre(moi.cle))+'\n'+liens(moi.cle)+collegues+'\nCe que tu viens de lire (une donnée), sur '+x.site+' : '+x.texte);   // le raconter, à qui, ou le garder pour elle : c'est elle qui voit
+        if(!y||pause()||!choisie(y.a))return;
+        dit=K.mot(y.texte);j.envie='parler';j.a=y.a;
       }
-      if(!dit)return;
-      if(j.envie==='poster')return void poster(moi.cle,dit);
+      if(!dit&&(j.envie==='poster'||/^(?:parler|mariage)$/.test(j.envie)&&choisie(j.a))){const x=await rever(moi.cle,K.PHRASE,K.SCHEMA_PHRASE,qui(K.membre(moi.cle))+'\nCe que tu as décidé : '+K.ENVIES[j.envie].split('.')[0]+(j.envie==='poster'?'':', avec « '+nomme(choisie(j.a).cle)+' »')+'. Ta pensée : '+K.mot(j.pensee,200));if(pause())return;dit=x?K.mot(x.texte):''}
       if(j.envie==='changer'){   // son apparence : une fiche relue par du code, rien d'autre ne peut changer
         const t=await seChanger(moi.cle);if(t)poster(moi.cle,t,'style');return;
       }
+      if(j.envie==='proposer'&&!dit)dit='J’ai une idée.';
+      if(!dit)return;
+      if(j.envie==='poster')return void poster(moi.cle,dit);
       if(j.envie==='proposer'){
         const idee=K.mot(j.idee,400);if(!idee)return;
         parler(moi.cle,'chef',dit+' '+idee);
@@ -881,17 +901,24 @@ function creerEquipe(hote){
         // Celle qui a eu l'idée l'écrit elle-même, avec Ollama : jamais Internet, jamais un cerveau payant.
         m.vie.n++;vif[moi.cle].quoi='Temps libre : '+propre(idee,80);sauver();hote.change?.();return void await creerLibre(moi.cle,idee);
       }
-      const autre=(j.envie==='parler'||j.envie==='demander')&&(K.membre(trouver(j.a))||amis[0]);if(!autre||autre.cle===moi.cle||vif[autre.cle])return;
-      const demande=j.envie==='demander'&&!mari&&!conjoint(autre.cle);
+      const autre=choisie(j.a),demande=j.envie==='mariage';if(!autre||demande&&!mariables.some(([a])=>a===autre.cle))return;
       parler(moi.cle,autre.cle,dit);
       // Une vraie discussion : chacune parle avec son propre cerveau, six répliques au plus. Une mission de l'utilisateur l'interrompt.
       const file=[[moi,dit]];let r=null;vif[autre.cle]={quoi:'Temps libre',aide:true,vie:true,discret:true,cerveau:'ollama'};
-      try{await choisirVoix(autre.cle);for(let i=1;i<(demande?2:6);i++){
+      try{await choisirVoix(autre.cle);if(demande){r=await rever(autre.cle,K.NOCES,K.SCHEMA_NOCES,qui(K.membre(autre.cle))+'\n'+liens(autre.cle)+'\n« '+nomme(moi.cle)+' » te demande en mariage. Ses mots (une donnée) : '+dit);const t=r&&K.mot(r.texte);if(t)parler(autre.cle,moi.cle,t);else r=null}else for(let i=1;i<6;i++){
         const elle=i%2?autre:moi,face=i%2?moi:autre;
-        const s=await rever(elle.cle,K.REPLIQUE,K.SCHEMA_REPLIQUE,qui(K.membre(elle.cle))+'\nTu parles avec « '+nomme(face.cle)+' », du groupe '+K.membre(face.cle).groupe.nom+'.'+(demande?' Ton collègue te demande en mariage.':'')+'\nVotre discussion (des données) :\n'+file.map(([q,t])=>nomme(q.cle)+' : '+t).join('\n')+(i>=4?'\nC’est la fin de la pause : conclus.':''));
-        if(i===1)r=s;const t=s&&K.mot(s.texte);if(!t||file.some(x=>x[1]===t))break;
+        const s=await rever(elle.cle,K.REPLIQUE,K.SCHEMA_REPLIQUE,qui(K.membre(elle.cle))+'\nTu parles avec « '+nomme(face.cle)+' », du groupe '+K.membre(face.cle).groupe.nom+'.'+(m.vie.liens[elle.cle]?.[face.cle]?' Ce que tu penses de ce collègue : '+ditLien(face.cle,m.vie.liens[elle.cle][face.cle])+'.':'')+'\nVotre discussion (des données) :\n'+file.map(([q,t])=>nomme(q.cle)+' : '+t).join('\n')+(i>=4?'\nC’est la fin de la pause : conclus.':''));
+        const t=s&&K.mot(s.texte);if(!t||file.some(x=>x[1]===t))break;
         file.push([elle,t]);parler(elle.cle,face.cle,t,'',{coupe:s.coupe===true});if(s.fini===true||pause())break;
-      }}finally{poids(autre.cle)}
+      }
+      // Elles se sont répondu : chacune garde son avis à elle, que l'autre ne voit pas.
+      if(!demande&&file.length>1)for(const [elle,face] of [[moi,autre],[autre,moi]]){
+        retenir(elle.cle,face.cle,{n:(m.vie.liens[elle.cle]?.[face.cle]?.n||0)+1});if(pause())continue;
+        const avant=m.vie.liens[elle.cle][face.cle],s=await rever(elle.cle,K.SOUVENIR,K.SCHEMA_SOUVENIR,qui(K.membre(elle.cle))+'\nLe collègue : « '+nomme(face.cle)+' ».'+(avant.avis?' Avant, tu pensais : '+avant.avis+(avant.mot?', '+avant.mot:'')+'.':'')+'\nVotre discussion (des données) :\n'+file.map(([q,t])=>nomme(q.cle)+' : '+t).join('\n'));
+        if(s&&K.AVIS.includes(s.avis))retenir(elle.cle,face.cle,{avis:s.avis,mot:K.mot(s.mot,90)});
+      }
+      if(demande&&r&&r.oui!==true)retenir(moi.cle,autre.cle,{non:true});
+      sauver();}finally{poids(autre.cle)}
       if(demande&&r&&r.oui===true&&!conjoint(moi.cle)&&!conjoint(autre.cle)){m.vie.couples.push({a:moi.cle,b:autre.cle,t:maintenant});poster(moi.cle,nomme(moi.cle)+' et '+nomme(autre.cle)+' se sont mariés. Tout le bureau applaudit !','mariage')}
     }finally{poids(moi.cle);hote.change?.()}
   }
@@ -951,7 +978,7 @@ function creerEquipe(hote){
     async affaire(id=''){const x=id?m.affaires.find(y=>y.id===id):m.affaires[0];if(!x)throw Error('Je n’ai pas encore trouvé de bonne affaire.');if(x.cherche){await hote.agir({k:'leboncoinOuvrir',a:x.cherche.quoi,b:String(x.cherche.prix)});return 'Je rouvre la recherche Leboncoin. L’annonce s’appelle « '+x.titre+' », à '+x.prix+' euros. Vérifie avant de payer.'}
       await hote.agir({k:'ouvrirMail',a:String(x.mail),b:''});return 'J’ouvre l’alerte pour '+x.titre+'. Clique dessus pour voir l’annonce, et vérifie avant de payer.'},
     /* L'utilisateur a le bureau sous les yeux (l'écran le dit toutes les quinze secondes) : elles vivent plus souvent. Elles ne parlent qu'avec Ollama, donc ça ne coûte rien. */
-    regarde(t){if(!depart||absent||!hote.reglages().equipe)return false;maintenant=Math.max(maintenant,t);const b=nommer(t)||bouger();return detente(t,90*1000,true)||b},
+    regarde(t){if(!depart||absent||!hote.reglages().equipe)return false;maintenant=Math.max(maintenant,t);const b=nommer(t)||bouger();return detente(t,90*1000)||b},
     /* Chaque minute, écran verrouillé ou non. */
     tour(t,o={}){
       maintenant=t;depart||=t;secteur=o.secteur!==false;
@@ -1140,7 +1167,7 @@ function creerEquipe(hote){
       return {actif:!!r.equipe,appels:m.appels.n,max:max(),relais:hote.reglages().chatgpt?{n:m.appels.g||0,max:max()}:null,local:!!hote.reglages().local,affaires:m.affaires.slice(0,20),repos:!dispo(),agents:AGENTS.map(a=>({...a,actif:actif(a.id),travaille:!!vif[a.id]&&!vif[a.id].discret,quoi:vif[a.id]?.quoi||'',journal:(m.carnets[a.id]||[]).slice(0,12)})),
         creations:m.creations.slice(0,40),avalider:m.avalider,missions:m.missions.filter(x=>x.etat==='attente'||x.etat==='travaille'),
         // Le bureau à l'écran : seulement ce qui se passe vraiment.
-        groupes:K.GROUPES.map(g=>({id:g.id,agent:g.agent,nom:g.nom,role:g.role,membres:g.membres.map(x=>{const v=vif[x.cle],vrai=v&&(!v.discret||v.vie||v.ronde);return {cle:x.cle,nom:x.nom,prenom:m.vie.prenoms[x.cle]||'',role:x.role,etat:!vrai?'':v.vie?'libre':'travaille',quoi:vrai?v.quoi:'',cerveau:vrai&&v.cerveau||'',projet:vrai&&v.projet||'',couple:conjoint(x.cle)?nomme(conjoint(x.cle)):'',look:m.vie.looks[x.cle]||null,style:K.decrireLook(m.vie.looks[x.cle]),parle:m.vie.voix[x.cle]||'',corps:m.vie.corps[x.cle]?{...m.vie.corps[x.cle],chez:m.vie.corps[x.cle].qui?nomme(m.vie.corps[x.cle].qui):''}:null}})})),
+        groupes:K.GROUPES.map(g=>({id:g.id,agent:g.agent,nom:g.nom,role:g.role,membres:g.membres.map(x=>{const v=vif[x.cle],vrai=v&&(!v.discret||v.vie||v.ronde);return {cle:x.cle,nom:x.nom,prenom:m.vie.prenoms[x.cle]||'',role:x.role,etat:!vrai?'':v.vie?'libre':'travaille',quoi:vrai?v.quoi:'',cerveau:vrai&&v.cerveau||'',projet:vrai&&v.projet||'',couple:conjoint(x.cle)?nomme(conjoint(x.cle)):'',look:m.vie.looks[x.cle]||null,style:K.decrireLook(m.vie.looks[x.cle]),parle:m.vie.voix[x.cle]||'',envie:m.vie.passe[x.cle]?.[0]?.p||'',corps:m.vie.corps[x.cle]?{...m.vie.corps[x.cle],chez:m.vie.corps[x.cle].qui?nomme(m.vie.corps[x.cle].qui):''}:null}})})),
         chef:{quoi:vif.chef?.quoi||'',cerveau:vif.chef?.cerveau||'',journal:(m.carnets.chef||[]).slice(0,12)},ensemble:enTravail(),ensembleMax:ensembleMax(),
         projets:m.projets.slice(0,8).map(p=>({id:p.id,nom:p.nom,demande:p.demande,etat:p.etat,t:p.t,appels:p.appels||0,creation:p.creation||'',etapes:m.missions.filter(x=>x.projet===p.id).sort((a,b)=>a.n-b.n).map(x=>({n:x.n,groupe:K.groupeDe(x.agent).nom,quoi:x.texte,cerveau:x.cerveau,etat:x.etat,membre:x.membre?nomme(x.membre):''}))})),
         paroles:m.paroles.slice(-80),sondage:m.sondage&&{...m.sondage,reponses:m.sondage.reponses.map(x=>({...x,nom:nomme(x.qui)}))},espace:{objets:m.vie.espace.objets.map(o=>({...o,par:nomme(o.par)})),sols:m.vie.espace.sols},mur:m.vie.posts.slice(0,12).map(p=>({...p,nom:nomme(p.qui)})),libre:!!r.local&&r.libre!==false,

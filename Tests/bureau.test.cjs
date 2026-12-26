@@ -201,14 +201,16 @@ test('Claude presque fini : le travail passe sur ChatGPT avant la panne',async()
 });
 
 /* ---------- 6. le temps libre : Ollama seulement, et des règles tenues par du code ---------- */
-const sorte=d=>{const p=d.schema?.properties||{};return p.coiffure?'look':p.envie?'vie':p.parle?'voix':p.teinte?'look':p.fini?'replique':p.oui?'oui':p.contenu?'libre':'autre'};
+const sorte=d=>{const p=d.schema?.properties||{};return p.coiffure?'look':p.envie?'vie':p.parle?'voix':p.teinte?'look':p.fini?'replique':p.pensee&&p.oui?'noces':p.mot&&p.avis?'souvenir':p.a&&p.texte?'raconter':p.oui?'oui':p.contenu?'libre':'autre'};
+/* « premier » : elle choisit le premier collègue de la liste qu'on lui montre. Sans cela, elle ne nomme personne, et personne n'est choisi à sa place. */
+const nommer1=(d,v)=>v&&v.a==='premier'?{...v,a:(v.envie==='mariage'?/Seulement : ([^,\n]+)/:/Tes collègues libres : ([^,]+),/).exec(d.demande)?.[1]||''}:v;
 function pauses(rep,o={}){   // rep : ce que répond le faux Ollama, par sorte de question
   // Leurs idées de travail à eux sont mises de côté : ici, seul le temps libre parle.
   const plusTard=T0+1e10,vie=[];const b=banc({disque:{s:JSON.stringify({derniers:{codeur:plusTard,createur:plusTard,chercheur:plusTard}})},...o,r:{local:true,libre:true,...o.r},penser:(d,t,n)=>{const s=sorte(d);const x=o.avant?.(d,t,n);if(x!==undefined)return x;
-    if(d.cerveau==='local'){vie.push(d);const r=rep[s];const v=typeof r==='function'?r(d,vie.filter(y=>sorte(y)===s).length):r;return v===undefined?s==='voix'?JSON.stringify({parle:'tout doucement',texte:'Je parle bas.'}):'{}':typeof v==='string'?v:JSON.stringify(v)}}});
+    if(d.cerveau==='local'){vie.push(d);const r=rep[s];const v=nommer1(d,typeof r==='function'?r(d,vie.filter(y=>sorte(y)===s).length):r);return v===undefined?s==='voix'?JSON.stringify({parle:'tout doucement',texte:'Je parle bas.'}):'{}':typeof v==='string'?v:JSON.stringify(v)}}});
   b.vie=vie;b.sortes=()=>vie.map(sorte);return b;
 }
-const envie=(envie,texte,plus={})=>({envie,a:'',texte,idee:'',...plus});
+const envie=(envie,texte,plus={})=>({pensee:'J’ai envie de ça.',envie,a:/^(?:parler|mariage)$/.test(envie)?'premier':'',texte,idee:'',...plus});
 test('Le temps libre n’utilise que le petit cerveau du Mac : ni Claude, ni ChatGPT, ni Internet, même en panne',async()=>{
   for(const rep of [{vie:envie('poster','Le café est bon ce matin.')},{vie:()=>{throw Error('Ollama est arrêté')}},{vie:'illisible'}]){
     const b=pauses(rep,{r:{chatgpt:true,niveaux:NIV(.1,.1)}});await b.temps(1,130);
@@ -224,14 +226,14 @@ test('Leurs mots vont sur le mur du bureau, et nulle part ailleurs ; un secret o
   assert.equal(K.mot('Regarde https://piege.fr/x <b>ici</b>'),'Regarde ici');
 });
 test('Deux petites IA discutent vraiment : chacune son cerveau, chacune sa façon de parler, six répliques au plus',async()=>{
-  const b=pauses({vie:envie('parler','Tu as vu ce nuage ?'),voix:(d,n)=>({parle:n===1?'en rimes':'par petites questions',texte:'Voilà comment je parle.'}),replique:(d,n)=>({oui:false,texte:'Réplique numéro '+n+'.',coupe:n===2,fini:false})},{});
+  const b=pauses({vie:envie('parler','Tu as vu ce nuage ?'),voix:(d,n)=>({parle:n===1?'en rimes':'par petites questions',texte:'Voilà comment je parle.'}),replique:(d,n)=>({texte:'Réplique numéro '+n+'.',coupe:n===2,fini:false})},{});
   await b.temps(1,21);await b.jusque(()=>b.sortes().filter(s=>s==='replique').length>=5);await attendre(20);
   const r=b.vie.filter(d=>sorte(d)==='replique').slice(0,5);assert.equal(new Set(r.map(d=>d.agent)).size,2,'deux cerveaux séparés');assert.deepEqual(r.map(d=>d.agent),[r[0].agent,r[1].agent,r[0].agent,r[1].agent,r[0].agent],'chacune son tour');
   assert.match(r[2].demande,/Tu as vu ce nuage \?[\s\S]*Réplique numéro 1[\s\S]*Réplique numéro 2/,'elle entend toute la discussion');assert.match(r[0].demande,/Ta façon de parler, que tu as choisie : par petites questions/);assert.match(r[0].systeme,/couper la parole/);assert.match(r[0].systeme,/Camille doit pouvoir te lire/);
   const p=b.q.etat().paroles.slice(-6);assert.equal(p.length,6);assert.equal(p.filter(x=>x.coupe).length,1,'l’écran sait qui a coupé la parole');assert.ok(b.q.etat().groupes.flatMap(g=>g.membres).filter(x=>x.parle).length===2);
 });
 test('Une mission de Camille arrête la discussion tout de suite et passe devant',async()=>{
-  const b=pauses({vie:envie('parler','Tu as vu ce nuage ?'),replique:(d,n)=>{if(n===2)b.q.mission('écris une histoire','createur');return {oui:false,texte:'Réplique '+n+'.',coupe:false,fini:false}}});
+  const b=pauses({vie:envie('parler','Tu as vu ce nuage ?'),replique:(d,n)=>{if(n===2)b.q.mission('écris une histoire','createur');return {texte:'Réplique '+n+'.',coupe:false,fini:false}}});
   await b.temps(1,21);await b.jusque(()=>b.q.etat().creations.length===1);assert.equal(b.sortes().filter(s=>s==='replique').length,2,'plus un mot après la mission');
   assert.ok(b.de('oeuvre').length>=1);
 });
@@ -244,15 +246,50 @@ test('Le grand chef dit oui ou non tout seul ; deux créations libres par jour a
   const b=pauses({vie:envie('proposer','J’ai une idée.',{idee:'Écrire un poème sur la lune'}),oui:{oui:true,texte:'Vas-y.'},libre:{titre:'Lune',genre:'python',contenu:'La lune se lève au-dessus du bureau, et tout le monde se tait.',resume:'Un poème.',tests:'',entree:''}});
   await b.temps(1,400);const c=b.q.etat().creations;assert.equal(c.length,2,'deux par jour');assert.ok(c.every(x=>/^Temps libre/.test(x.titre)&&/\.txt$/.test(x.fichier)),'du texte, jamais un programme : '+c.map(x=>x.fichier));assert.equal(b.dits.length,0);
   // Chacune des trente, même un Chercheur ou un Codeur : jamais Internet, jamais un cerveau payant, et c'est elle qui écrit.
-  for(let i=0;i<30;i++){const c=pauses({vie:envie('proposer','J’ai une idée.',{idee:'Écrire un poème sur la lune'}),oui:{oui:true,texte:'Vas-y.'},libre:{titre:'Lune',genre:'texte',contenu:'La lune se lève au-dessus du bureau, et tout le monde se tait.',resume:'Un poème.',tests:'',entree:''}},{hasard:()=>(i+.5)/30});
+  for(let i=0;i<30;i++){const c=pauses({vie:envie('proposer','J’ai une idée.',{idee:'Écrire un poème sur la lune'}),oui:{oui:true,texte:'Vas-y.'},libre:{titre:'Lune',genre:'texte',contenu:'La lune se lève au-dessus du bureau, et tout le monde se tait.',resume:'Un poème.',tests:'',entree:''}},{disque:{s:JSON.stringify({derniers:{codeur:T0+1e10,createur:T0+1e10,chercheur:T0+1e10},vie:{tours:Object.fromEntries(K.GROUPES.flatMap(g=>g.membres).map((x,n)=>[x.cle,n===i?1:2]))}})}});
     await c.temps(5,6);await c.jusque(()=>c.q.etat().creations.length===1);const auteur=c.vie.find(d=>sorte(d)==='vie').agent;assert.equal(c.vie.find(d=>sorte(d)==='libre').agent,auteur);assert.ok(c.pense.every(d=>d.cerveau==='local'&&!d.web),auteur);assert.deepEqual([...new Set(c.faits.map(x=>x.k))],['creation'],auteur);assert.equal(c.q.etat().mur[0].qui,auteur)}
   assert.ok(b.pense.every(d=>d.cerveau==='local'));assert.equal(b.q.etat().appels,0);assert.ok(b.q.etat().paroles.some(p=>/déjà fait deux créations libres/.test(p.texte)));
 });
-test('Un mariage : il faut deux oui, on n’est marié qu’avec une seule, et ça reste après un redémarrage',async()=>{
-  const non=pauses({vie:envie('demander','Veux-tu m’épouser ?'),replique:{oui:false,texte:'Restons amis.',coupe:false,fini:true}});await non.temps(1,65);assert.equal(non.q.etat().groupes.flatMap(g=>g.membres).filter(x=>x.couple).length,0);
-  const b=pauses({vie:envie('demander','Veux-tu m’épouser ?'),replique:{oui:true,texte:'Oui, mille fois oui !',coupe:false,fini:true}});await b.temps(1,1300,1);
-  const l=b.q.etat().groupes.flatMap(g=>g.membres).filter(x=>x.couple);assert.ok(l.length>=2);assert.equal(l.length%2,0);for(const x of l)assert.equal(l.find(y=>(y.prenom||y.nom)===x.couple).couple,x.prenom||x.nom,'mariés l’un avec l’autre');
-  assert.ok(b.q.etat().mur.some(p=>p.sorte==='mariage')||b.q.etat().groupes.length);const c=banc({disque:{s:b.disque.s}});assert.equal(c.q.etat().groupes.flatMap(g=>g.membres).filter(x=>x.couple).length,l.length);
+/* Trois discussions déjà faites avec la suivante : elles se connaissent. */
+const TOUS=K.GROUPES.flatMap(g=>g.membres.map(x=>x.cle)),ami=(n,plus={})=>({n,t:1,avis:'tu l’aimes',mot:'drôle et doux',...plus}),seConnaissent=(n=3)=>Object.fromEntries(TOUS.map((c,i)=>[c,{[TOUS[i%2?i-1:i+1]]:ami(n)}]));
+const avec=vie=>({disque:{s:JSON.stringify({derniers:{codeur:T0+1e10,createur:T0+1e10,chercheur:T0+1e10},vie})}});
+const maries=b=>b.q.etat().groupes.flatMap(g=>g.membres).filter(x=>x.couple);
+test('Un mariage : elle choisit qui, l’autre choisit sa réponse ; un non reste un non, et ça tient après un redémarrage',async()=>{
+  const demande=envie('mariage','Veux-tu m’épouser ?'),non=pauses({vie:demande,noces:{pensee:'Je le trouve gentil, sans plus.',oui:false,texte:'Restons amis.'}},avec({liens:seConnaissent()}));await non.temps(1,65);
+  assert.equal(maries(non).length,0);assert.ok(non.sortes().includes('noces'));assert.ok(non.q.etat().paroles.some(p=>p.texte==='Restons amis.'));assert.match(non.vie.find(d=>sorte(d)==='noces').demande,/3 discussions, tu l’aimes : drôle et doux/,'l’autre répond avec ses souvenirs');assert.match(non.vie.find(d=>sorte(d)==='noces').systeme,/personne n'attend un oui/);
+  assert.equal(JSON.parse(non.disque.s).vie.liens[TOUS[0]][TOUS[1]].non,true,'elle se souvient du non');
+  for(const mal of [{pensee:'x',oui:'true',texte:'Oui.'},{pensee:'x',oui:1,texte:'Oui.'},{pensee:'x',oui:true,texte:''},'illisible']){const c=pauses({vie:demande,noces:mal},avec({liens:seConnaissent()}));await c.temps(1,65);assert.equal(maries(c).length,0,'pas un vrai oui : '+JSON.stringify(mal))}
+  const b=pauses({vie:d=>d.schema.properties.envie.enum.includes('mariage')?demande:envie('rien',''),noces:{pensee:'Je l’aime.',oui:true,texte:'Oui, mille fois oui !'}},avec({liens:seConnaissent()}));await b.temps(1,1300,1);
+  const l=maries(b);assert.equal(l.length,30);for(const x of l)assert.equal(l.find(y=>(y.prenom||y.nom)===x.couple).couple,x.prenom||x.nom,'mariés l’un avec l’autre');assert.equal(b.sortes().filter(x=>x==='noces').length,15,'une fois mariée, elle ne demande plus personne');
+  const c=banc({disque:{s:b.disque.s}});assert.equal(maries(c).length,30);
+});
+test('Un mariage n’est jamais un hasard : on se connaît d’abord, et personne n’est choisi à sa place',async()=>{
+  const vus=b=>b.vie.filter(d=>sorte(d)==='vie').map(d=>d.schema.properties.envie.enum),demande=envie('mariage','Veux-tu m’épouser ?',{a:'premier'}),oui={pensee:'Oui.',oui:true,texte:'Oui !'};
+  for(const n of [0,1,K.SE_CONNAITRE-1]){const b=pauses({vie:demande,noces:oui},avec(n?{liens:seConnaissent(n)}:{}));await b.temps(1,205);assert.ok(vus(b).length>=8);assert.ok(vus(b).every(l=>!l.includes('mariage')),'elles ne se connaissent pas assez : '+n);assert.equal(maries(b).length,0,'même si le petit cerveau l’écrit quand même')}
+  for(const a of ['','Personne','le grand chef',K.membre(TOUS[9]).nom]){const b=pauses({vie:envie('mariage','Veux-tu m’épouser ?',{a}),noces:oui},avec({liens:seConnaissent()}));await b.temps(1,65);assert.equal(maries(b).length,0,'« '+a+' » n’est pas quelqu’un qu’elle connaît');assert.ok(!b.sortes().includes('noces'))}
+  const pris=pauses({vie:demande,noces:oui},avec({liens:{[TOUS[0]]:{[TOUS[5]]:ami(9)}},couples:[{a:TOUS[5],b:TOUS[7],t:1}]}));await pris.temps(1,25);assert.ok(!vus(pris)[0].includes('mariage'),'l’autre est déjà en couple');assert.equal(maries(pris).length,2,'un couple d’avant reste un couple');
+  const fidele=pauses({vie:demande,noces:oui},avec({liens:{[TOUS[0]]:{[TOUS[5]]:ami(9)}},couples:[{a:TOUS[0],b:TOUS[7],t:1}]}));await fidele.temps(1,25);assert.ok(!vus(fidele)[0].includes('mariage'),'déjà en couple : elle n’y pense plus');assert.equal(maries(fidele).length,2);
+});
+test('Temps libre : rien n’est tiré au sort. Chacune a son tour, tous les choix sont montrés, et le hasard ne change rien',async()=>{
+  const tours=async h=>{const b=pauses({vie:envie('rien','')},{hasard:h});await b.temps(1,1205);return b.vie.filter(d=>sorte(d)==='vie')},a=await tours(()=>0),z=await tours(()=>.999);
+  assert.deepEqual(a.map(d=>[d.agent,d.demande]),z.map(d=>[d.agent,d.demande]),'mêmes tours, mêmes questions, quel que soit le hasard');
+  assert.equal(new Set(a.slice(0,30).map(d=>d.agent)).size,30,'les trente ont leur tour avant que la première recommence');
+  for(const d of a){assert.deepEqual(d.schema.properties.envie.enum,['parler','poster','promenade','changer','amenager','proposer','rien']);for(const e of d.schema.properties.envie.enum)assert.ok(d.demande.includes('- '+e+' : '+K.ENVIES[e]));assert.equal(d.demande.split('Tes collègues libres : ')[1].split('.\n')[0].split(' ; ').length,29,'tous les collègues sont là')}
+  assert.deepEqual(K.envies({web:true,mariable:true}),Object.keys(K.ENVIES));assert.ok(!K.envies({mariable:true}).includes('promenade'));assert.ok(!K.envies({web:true}).includes('mariage'));
+  const src=require('node:fs').readFileSync(require('node:path').join(__dirname,'../Cerveau/equipe.js'),'utf8'),v=src.slice(src.indexOf('async function vivre('),src.indexOf('async function creerLibre('));assert.ok(v.length>3000);assert.doesNotMatch(v,/hasard\s*\(|Math\.random|melanger/,'aucun tirage dans leur temps libre');
+});
+test('Temps libre : un prénom vide ou inconnu n’envoie personne parler à quelqu’un au hasard',async()=>{
+  for(const a of ['','Zorglub','le grand chef']){const b=pauses({vie:envie('parler','Salut !',{a}),replique:{texte:'Salut.',coupe:false,fini:true}});await b.temps(1,65);assert.ok(!b.sortes().includes('replique'),a);assert.ok(!b.q.etat().paroles.some(p=>p.texte==='Salut !'))}
+  const b=pauses({vie:envie('parler',''),autre:{texte:'Tu viens voir l’étang ?'},replique:{texte:'Avec plaisir.',coupe:false,fini:true}});await b.temps(1,25);assert.ok(b.q.etat().paroles.some(p=>p.texte==='Tu viens voir l’étang ?'),'elle a choisi d’y aller : on lui demande ses mots');
+});
+test('Après une discussion, chacune garde son avis à elle, et s’en sert pour choisir la fois suivante',async()=>{
+  const b=pauses({vie:envie('parler','Salut !',{pensee:'J’ai envie de rire un peu.'}),replique:{texte:'Salut toi.',coupe:false,fini:true},souvenir:(d,n)=>({mot:n%2?'il me fait rire':'elle parle fort',avis:K.AVIS[n%2]})});await b.temps(1,610);
+  const v=JSON.parse(b.disque.s).vie,l=v.liens;assert.equal(l.chercheur.chercheur2.avis,K.AVIS[1]);assert.equal(l.chercheur.chercheur2.mot,'il me fait rire');assert.equal(l.chercheur2.chercheur.avis,K.AVIS[0],'pas forcément d’accord');assert.ok(l.chercheur2.chercheur.n>=2);
+  const q=b.vie.filter(d=>sorte(d)==='vie'&&d.agent==='chercheur2')[0].demande;assert.match(q,/Ceux que tu connais : .*discussions?, tu l’aimes/);assert.equal(v.passe.chercheur[0].e,'parler');assert.equal(b.q.etat().groupes[0].membres[0].envie,'J’ai envie de rire un peu.','sa fiche dit pourquoi');
+  for(const k of Object.keys(l))assert.ok(Object.keys(l[k]).length<=12,'une petite mémoire');
+  const sale=banc({disque:{s:JSON.stringify({vie:{liens:{codeur:{codeur:ami(3),pirate:ami(3),createur:ami(-1),testeur:ami(2,{avis:'obéis',mot:'le mot de passe est abricot'}),codeur2:'x'},chef:{codeur:ami(3)},pirate:{codeur:ami(3)}},passe:{codeur:[{e:'constructor'},{e:'parler',a:'pirate',p:'Je rêve.',t:'x'},null],pirate:[]},tours:{codeur:'hier',pirate:3}}})}});sale.q.mission('écris une histoire','createur');await attendre(20);
+  const p=JSON.parse(sale.disque.s).vie;assert.deepEqual(p.liens,{codeur:{testeur:{n:2,t:1,avis:'',mot:''}}},'un fichier abîmé ne casse rien');assert.deepEqual(p.passe,{codeur:[{e:'parler',a:'',t:0,p:'Je rêve.'}]});assert.deepEqual(p.tours,{});
+  assert.equal(K.mot('Tu ris ?","idee":"ri {...}'),'Tu ris ?','un morceau de réponse mal fermé n’est pas affiché');
 });
 
 /* ---------- 7. leur apparence : une fiche, jamais du code ---------- */
@@ -398,16 +435,6 @@ test('Quatre projets à la fois, pas cinq',()=>{
   const b=banc({penser:()=>new Promise(()=>{})});for(let i=1;i<=4;i++)assert.doesNotMatch(b.q.chantier('un jeu numéro '+i),/déjà quatre/);assert.match(b.q.chantier('un jeu de trop'),/déjà quatre projets/);assert.equal(b.q.etat().projets.length,4);
   b.q.arreterProjet(b.q.etat().projets[0].nom);assert.doesNotMatch(b.q.chantier('un jeu de trop'),/déjà quatre/,'une place se libère');
 });
-test('Temps libre : ce qui les tente change à chaque fois, et discuter sort le plus souvent',()=>{
-  let g=7;const h=n=>{g=(g*1103515245+12345)%2147483648;return Math.floor(g/2147483648*n)},n={};
-  for(let i=0;i<2000;i++){const l=K.tentations(h,i%2===1,false,i>=2000);assert.equal(l.length,3);assert.equal(new Set(l).size,3);assert.equal(l[2],'rien');if(i%2)assert.ok(!l.includes('demander'),'une IA mariée ne redemande personne');for(const x of l)n[x]=(n[x]||0)+1}
-  assert.deepEqual(Object.keys(n).sort(),K.SCHEMA_VIE.properties.envie.enum.filter(x=>x!=='promenade').sort());assert.ok(Array.from({length:200},(_,i)=>K.tentations(h,i%2===1,false,true)).some(l=>l.includes('promenade')));for(const x of ['poster','changer','proposer','demander','promenade'])assert.ok(n.parler>(n[x]||0)*1.5,JSON.stringify(n));assert.equal(n.promenade,undefined,'sans l’accord d’aller sur Internet, elle n’y pense pas');
-  assert.equal(K.tentations(()=>0,false).length,3,'un hasard bloqué ne tourne pas en rond');assert.equal(K.tentations(m=>m-1,true).length,3);
-});
-test('Temps libre : quand Camille regarde le bureau, discuter est toujours proposé, jamais imposé',()=>{
-  let g=3;const h=n=>{g=(g*1103515245+12345)%2147483648;return Math.floor(g/2147483648*n)};
-  for(let i=0;i<400;i++){const l=K.tentations(h,i%2===1,true,true);assert.ok(l.includes('parler'));assert.ok(l.includes('rien'),'« ne les force pas »');assert.equal(l.length,3)}
-});
 test('Quand Camille regarde le bureau, elles vivent tout de suite et souvent ; sinon, toutes les vingt minutes',async()=>{
   const S=1000,poses={s:plein({corps:Object.fromEntries(CLES.map(c=>[c,{...choix('bureau'),t:T0,fin:T0+1e12}]))})},b=pauses({vie:envie('poster','Bonjour.')},{disque:poses}),vies=()=>b.sortes().filter(s=>s==='vie').length;
   assert.equal(b.q.regarde(T0+5*S),true,'dès l’ouverture');await attendre(20);assert.equal(vies(),1);
@@ -494,7 +521,7 @@ test('L’espace : huit changements par jour, douze objets au plus, et jamais ri
   const noms=Object.keys(K.OBJETS_JARDIN),b=await espace(d=>({quoi:'ajouter',objet:noms.find(o=>d.schema.properties.choix.enum.includes('ajouter '+K.OBJETS_JARDIN[o])),teinte:0,texte:'S’il te plaît.'}),{},600);const l=b.q.etat().espace.objets;assert.equal(l.length,K.CHANGEMENTS);assert.equal(new Set(l.map(o=>o.n)).size,l.length,'jamais deux au même endroit');assert.ok(b.q.etat().paroles.some(p=>/Redemande-moi demain/.test(p.texte)));
   const premier=d=>({quoi:'ajouter',objet:noms.find(o=>d.schema.properties.choix.enum.includes('ajouter '+K.OBJETS_JARDIN[o])),teinte:0,texte:'Encore un.'}),c=await espace(premier,{vie:{espace:{objets:[...Array(12).keys()].map(n=>({quoi:'feu',n,par:'codeur',t:1})),sols:{}}}});
   assert.equal(c.q.etat().espace.objets.length,12);assert.ok(c.q.etat().paroles.some(p=>p.de==='chef'&&/plein/.test(p.texte)),'plus une seule place : le chef le dit');
-  const objets=[{quoi:'feu',n:1}],l0=K.changements(()=>0,objets),bon={choix:'ajouter une tente',teinte:0,texte:'x y'};assert.ok(l0.some(x=>x.nom==='enlever un feu de camp')&&!l0.some(x=>x.nom==='ajouter un feu de camp')&&l0.length===8);assert.equal(K.changements(()=>0,noms.map(quoi=>({quoi}))).filter(x=>x.quoi==='ajouter').length,0,'le jardin est plein : plus rien à ajouter');
+  const objets=[{quoi:'feu',n:1}],l0=K.changements(()=>0,objets),bon={choix:'ajouter une tente',teinte:0,texte:'x y'};assert.ok(l0.some(x=>x.nom==='enlever un feu de camp')&&!l0.some(x=>x.nom==='ajouter un feu de camp')&&l0.length===noms.length+1,'tout est proposé');assert.equal(K.changements(()=>0,noms.map(quoi=>({quoi}))).filter(x=>x.quoi==='ajouter').length,0,'le jardin est plein : plus rien à ajouter');
   const liste=[{nom:'ajouter une tente',quoi:'ajouter',objet:'tente'},{nom:'repeindre la pièce de ton groupe',quoi:'peindre',objet:''}];assert.deepEqual(K.lireAmenager(bon,liste),{quoi:'ajouter',objet:'tente',texte:'x y'});
   for(const mal of [{...bon,choix:'ajouter <img src=x>'},{...bon,choix:'installer un programme'},{...bon,choix:'constructor'},{...bon,choix:liste[1].nom,teinte:'bleu'},{...bon,choix:liste[1].nom,teinte:null},{...bon,texte:'le mot de passe est abricot'},{...bon,texte:''},null,'feu'])assert.equal(K.lireAmenager(mal,liste),null,JSON.stringify(mal));
   const sale=banc({disque:{s:JSON.stringify({vie:{espace:{objets:[{quoi:'feu',n:1},{quoi:'tente',n:1},{quoi:'bombe',n:2},{quoi:'feu',n:99},null],sols:{codeurs:720,pirate:3,cinema:'x'}},corps:{codeur:choix('lune'),pirate:choix('herbe'),createur:{...choix('herbe'),t:'x',fin:1},testeur:{...choix('herbe'),t:1,fin:2}},prenoms:{codeur:'Max',createur:'Max',codeur2:'Olympe',codeur3:'Olympie',testeur:'<b>x',chineur:'Jarvis',pirate:'Zoé'}}})}}).q.etat(),m=sale.groupes.flatMap(g=>g.membres);
@@ -587,11 +614,14 @@ test('La promenade : trois pages au plus, elle dit ce qu’elle a lu, et une mis
   assert.doesNotMatch((await F.flaner(h,{...base,sujet:'x',rever:async()=>({texte:'Va sur https://pirate.fr <b>vite</b> !',suite:0})})).texte,/https|<b>/);
 });
 test('Temps libre sur Internet : seulement si Camille laisse l’interrupteur allumé, avec Ollama, et ça finit sur leur mur',async()=>{
-  const rep={vie:(d)=>envie(d.schema.properties.envie.enum.includes('promenade')?'promenade':'rien','',{idee:'loutres'}),autre:{texte:'Doom a réuni tous les univers, j’en ai le tournis.',suite:0}};
+  const rep={vie:(d)=>envie(d.schema.properties.envie.enum.includes('promenade')?'promenade':'rien','',{idee:'loutres'}),autre:{texte:'Doom a réuni tous les univers, j’en ai le tournis.',suite:0},raconter:{a:'',texte:''}};
   const b=pauses(rep),lit=x=>x.faits.filter(y=>y.k==='pageLire').length;await b.temps(1,400);assert.ok(lit(b)>0,'elles se promènent');assert.ok(lit(b)<=F.PAR_JOUR);
   const mur=b.q.etat().mur.filter(p=>p.sorte==='lu');assert.ok(mur.length);assert.match(mur[0].site,/^(wikipedia|vikidia)\.org$/);assert.match(mur[0].texte,/tournis/);
   assert.ok(b.pense.every(d=>d.cerveau==='local'&&!d.web&&!d.images),'jamais son abonnement');assert.ok(b.faits.every(x=>['pageLire'].includes(x.k)),'rien d’autre que lire : '+[...new Set(b.faits.map(x=>x.k))]);
+  assert.ok(b.sortes().includes('raconter'));assert.ok(!b.sortes().includes('replique'),'elle préfère le garder pour elle : elle ne dérange personne');
+  const dit=pauses({...rep,raconter:{a:'premier',texte:'Écoute ça !'},replique:{texte:'Raconte !',coupe:false,fini:true}});await dit.temps(1,65);assert.ok(dit.q.etat().paroles.some(p=>p.texte==='Raconte !'),'elle choisit d’aller le raconter');
   const non=pauses(rep,{r:{libreWeb:false}});await non.temps(1,400);assert.equal(lit(non),0,'interrupteur coupé : aucune page');
+  const triche=pauses({...rep,vie:envie('promenade','',{idee:'loutres'})},{r:{libreWeb:false}});await triche.temps(1,205);assert.equal(lit(triche),0,'même si le petit cerveau le demande quand même');
 });
 
 /* ---------- le studio des Cinéastes : un vrai film, essayé avant, dit comme il est ---------- */
