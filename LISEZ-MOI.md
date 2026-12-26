@@ -127,7 +127,9 @@ Clique sur l'une d'elles, ou sur un groupe, pour voir ce qu'elle fait.
 
 **Les 10 groupes, trois IA chacun** : Chercheurs, Créateurs, Réseaux sociaux, Codeurs, Vidéastes, Testeurs, Robot et 3D, Courrier et agenda, Chineurs, Gardiens du Mac.
 
-**Le coin sport** : au jardin, il y a une vraie piste de course, des haltères, un tapis et une corde à sauter. Elles y vont si elles en ont envie. Si tu en vois deux tourner en rond, elles font des tours de piste : c'est leur choix, pas une panne.
+**Le grand jardin** : devant les bureaux, il est presque aussi grand qu'eux. En haut, le calme : banc, transats, étang, machine à café, radio. En bas : la piste, le sport, le ping-pong et un pré. Les trente petites IA peuvent y être en même temps. Pour les voir plus grandes, agrandis la fenêtre.
+
+**Le coin sport** : il y a une vraie piste de course (six places), des haltères, un tapis et une corde à sauter. Elles y vont si elles en ont envie. Si tu en vois deux tourner en rond, elles font des tours de piste : c'est leur choix, pas une panne.
 
 ### Les réglages de chaque équipe
 Dans « Bureau », clique sur une équipe. Sous ses trois IA, tu trouves :

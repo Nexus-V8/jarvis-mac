@@ -141,7 +141,7 @@ const SCHEMA_REPONDRE={type:'object',properties:{reponse:{type:'string'}},requir
 /* Leur corps. L'idée de départ : « leur liberté, c'est de se déplacer où ils veulent, quand ils veulent ». Où aller, comment, combien de temps : c'est elle qui le décide,
    avec son propre cerveau (Ollama). Le programme ne choisit jamais à sa place, il trace seulement le chemin pour ne pas traverser les murs. */
 const LIEUX={bureau:'à ton bureau',banc:'sur le banc du jardin',hamac:'sur un transat',cafe:'à la machine à café',etang:'au bord de l’étang, avec les poissons',pingpong:'à la table de ping-pong',musique:'devant la radio',herbe:'dans l’herbe',piste:'sur la piste de course du jardin',halteres:'aux haltères du jardin, pour te muscler',tapis:'sur le tapis de gym du jardin, pour t’étirer',corde:'à la corde à sauter du jardin',couloirs:'faire le tour des couloirs',collegue:'à côté d’un collègue'};
-const COMBIEN={banc:2,hamac:3,etang:3,cafe:2,pingpong:2,musique:3,herbe:5,piste:4,halteres:1,tapis:1,corde:1};
+const COMBIEN={banc:2,hamac:3,etang:4,cafe:2,pingpong:2,musique:3,herbe:8,piste:6,halteres:1,tapis:1,corde:1};
 const GESTES=['regarder','lire','dormir','danser','boire','asseoir'],ALLURES=['marche','court','flane'];
 const melanger=(hasard,l)=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=hasard(i+1);[l[i],l[j]]=[l[j],l[i]]}return l};   // devant une liste toujours dans le même ordre, le petit modèle prend toujours le premier
 const CORPS=`Tu joues une petite IA qui vit dans le bureau de JARVIS. Tu as un corps, et il est à toi : tu vas où tu veux, quand tu veux. Personne ne te demande rien, et rester où tu es est un vrai choix aussi. Décide selon ton caractère, ton humeur, l'heure, et ce que tu viens de faire.

@@ -408,13 +408,40 @@ test('Leur corps : on va lui parler là où elle est ; une mission la fait rentr
   s.recevoir(libre([],{...plus,codeur:{...plus.codeur,etat:'travaille',quoi:'Code un jeu'}}));avance(40000);assert.ok(chezElle(q('codeur')),'elle travaille à son bureau');
   s.recevoir(libre([],plus));avance(60000);assert.equal(q('codeur').place?.id,'musique');
 });
-test('La piste : elle court tour après tour, sans jamais quitter l’anneau ; quatre au plus, et chacune à son allure',()=>{
-  const plus=Object.fromEntries(CLES.slice(0,5).map((c,i)=>[c,va('piste',{allure:['court','flane','marche','court','court'][i],geste:'dormir'})])),{s,q,avance}=jardin();s.recevoir({...etatDe([],plus),actif:true,libre:true});avance(60000);
-  assert.equal(dehors(s).length,4,'quatre places');assert.ok(chezElle(q(CLES[4])),'la cinquième attend à son bureau');
+test('La piste : elle court tour après tour, sans jamais quitter l’anneau ; six au plus, et chacune à son allure',()=>{
+  const N=K.COMBIEN.piste,plus=Object.fromEntries(CLES.slice(0,N+1).map((c,i)=>[c,va('piste',{allure:['court','flane','marche'][i%3],geste:'dormir'})])),{s,q,avance}=jardin();s.recevoir({...etatDe([],plus),actif:true,libre:true});avance(60000);
+  assert.equal(dehors(s).length,N,'six places');assert.ok(chezElle(q(CLES[N])),'la suivante attend à son bureau');
   const {u0,u1,v0,v1}=S.PISTE,pres=(a,b)=>Math.abs(a-b)<.02,tours={},cote={};
-  avance(60000,()=>{for(const c of CLES.slice(0,4)){const x=q(c);assert.ok((pres(x.v,v0)||pres(x.v,v1))&&x.u>u0-.02&&x.u<u1+.02||(pres(x.u,u0)||pres(x.u,u1))&&x.v>v0-.02&&x.v<v1+.02,c+' sort de la piste : '+x.u+','+x.v);assert.equal(x.pose,'','on ne dort pas en courant');const k=pres(x.v,v1);if(k&&!cote[c])tours[c]=(tours[c]||0)+1;cote[c]=k}});
+  avance(60000,()=>{for(const c of CLES.slice(0,N)){const x=q(c);assert.ok((pres(x.v,v0)||pres(x.v,v1))&&x.u>u0-.02&&x.u<u1+.02||(pres(x.u,u0)||pres(x.u,u1))&&x.v>v0-.02&&x.v<v1+.02,c+' sort de la piste : '+x.u+','+x.v);assert.equal(x.pose,'','on ne dort pas en courant');const k=pres(x.v,v1);if(k&&!cote[c])tours[c]=(tours[c]||0)+1;cote[c]=k}});
   const [a,b,c]=CLES.map(x=>tours[x]);assert.ok(a>c&&c>b&&b>=1,'courir, marcher, flâner : '+[a,c,b]);
-  const calme=jardin({calme:true,plus});calme.avance(20000,()=>assert.ok(calme.s.gens.every(x=>!x.chemin.length)));assert.equal(dehors(calme.s).length,4);
+  const calme=jardin({calme:true,plus});calme.avance(20000,()=>assert.ok(calme.s.gens.every(x=>!x.chemin.length)));assert.equal(dehors(calme.s).length,N);
+});
+test('Le grand jardin : pour aller à chaque place, on ne marche ni sur un meuble, ni dans l’étang, ni en travers de la piste ; et rien ne se chevauche',()=>{
+  // Les meubles, lus dans le dessin : le coin de devant, puis leur taille en carreaux.
+  const code=require('node:fs').readFileSync(require('node:path').join(__dirname,'../Interface/bureau.js'),'utf8'),ou=n=>{const m=code.match(new RegExp("\\['"+n+"',([\\d.]+),([\\d.]+),\\(g"));assert.ok(m,n);return [+m[1],+m[2]]},J=S.JARDIN,E=S.ETANG;
+  const M=[['arbre',.4,.4],['banc',3,.7],['cafe',1.4,1],['table',3,1.4],['radio',1.3,.6],['halteres',1,.4],['arbre2',.3,.3]].map(([n,a,b])=>{const [u,v]=ou(n);return [n,u-a,u,v-b,v]});
+  const t=[...code.match(/\.\.\.\[\[(8,.*?)\]\.map\(\(\[u,a,b\]\)=>\['transat'/s)[1].matchAll(/(?:^|\[)([\d.]+),'#/g)].map(x=>+x[1]);assert.equal(t.length,3);for(const u of t)M.push(['transat',u-.7,u+.6,1.4,2.9]);
+  const P=S.PISTE,anneau=(u,v)=>u>P.u0-.5&&u<P.u1+.5&&v>P.v0-.5&&v<P.v1+.5,eau=(u,v)=>u>E.u0&&u<E.u1&&v>E.v0&&v<E.v1;
+  const suivi=(p,f)=>{const u=p.u-J.u,v=p.v-J.v,c=u+(p.e||0);for(let i=0;i<=100;i++)f(c,-1+(v+1)*i/100,'descend');for(let i=0;i<=40;i++)f(c+(u-c)*i/40,v,i>30?'arrive':'longe')};
+  for(const p of S.PLACES)suivi(p,(u,v,quand)=>{
+    assert.ok(u>.2&&u<J.nu-.2&&v<J.nv-.2,p.id+' sort du jardin');assert.ok(!eau(u,v),p.id+' passe dans l’eau : '+u+','+v);if(p.id!=='piste')assert.ok(!anneau(u,v+J.v),p.id+' traverse la piste');
+    if(quand!=='arrive')for(const [n,a,b,c,d] of M)if(!(p.id==='banc'&&n==='banc'||p.id==='hamac'&&n==='transat'&&quand==='longe'&&Math.abs(p.u-J.u-a-.7)<.1))assert.ok(!(u>a&&u<b&&v>c&&v<d),p.id+' marche sur : '+n+' à '+u.toFixed(1)+','+v.toFixed(1))});
+  for(const a of S.PLACES)for(const b of S.PLACES)if(a.n<b.n)assert.ok(Math.hypot(a.u-b.u,a.v-b.v)>1.1,a.id+' et '+b.id+' sont l’une sur l’autre');
+  // Les objets demandés : deux carreaux de côté au plus. Jamais sur l'eau, sur la piste, sur un meuble, ni l'un sur l'autre.
+  const O=S.EMPLACEMENTS.map(([u,v])=>[u-J.u,v-J.v]),dur=(u,v)=>v>P.v0-J.v-.5&&v<P.v1-J.v+.5&&u>P.u0-.5&&u<P.u1+.5&&!(u>P.u0+.5&&u<P.u1-.5&&v>P.v0-J.v+.5&&v<P.v1-J.v-.5);
+  for(const [i,[u,v]] of O.entries()){assert.ok(u<J.nu&&v<J.nv);for(const [x,y] of [[u-.1,v-.1],[u-1.9,v-.1],[u-.1,v-1.7],[u-1.9,v-1.7]]){assert.ok(!eau(x,y)&&!dur(x,y),'objet '+i+' sur la piste ou dans l’eau');assert.ok(!M.some(([,a,b,c,d])=>x>a&&x<b&&y>c&&y<d),'objet '+i+' sur un meuble')}O.slice(i+1).forEach(([a,b])=>assert.ok(Math.hypot(a-u,b-v)>2,'deux objets au même endroit'));
+    for(const p of S.PLACES)suivi(p,(x,y)=>assert.ok(!(x>u-1.6&&x<u-.1&&y>v-1.4&&y<v-.1),p.id+' marche sur l’objet '+i))}
+});
+test('Aller voir une amie au jardin, lui parler, changer d’avis en route : personne ne marche jamais dans l’étang',()=>{
+  const E=S.ETANG,J=S.JARDIN,sec=(x,ou)=>{const u=x.u-J.u,v=x.v-J.v;assert.ok(!(u>E.u0+.05&&u<E.u1-.05&&v>E.v0+.05&&v<E.v1-.05),x.id+' est dans l’eau, '+ou+' : '+u.toFixed(1)+','+v.toFixed(1))};let visites=0,dits=0;
+  for(const [lieu,n] of Object.entries(K.COMBIEN)){
+    const amies=CLES.slice(0,n),autres=CLES.slice(n,n+2*n+2),plus=Object.fromEntries(amies.map(c=>[c,va(lieu)])),{s,q,libre,avance}=jardin(),tous=ou=>()=>{for(const x of s.gens)sec(x,ou+' '+lieu)};
+    s.recevoir(libre([],plus));avance(60000,tous('en allant'));assert.ok(amies.every(c=>q(c).place?.id===lieu));
+    autres.forEach((c,i)=>{plus[c]=va('collegue',{qui:amies[i%n]})});s.recevoir(libre([],plus));avance(70000,tous('en visite'));for(const c of autres)if(q(c).visite&&q(c).v>J.v)visites++;
+    const p=CLES.slice(-3).map((c,i)=>P(lieu+i,c,amies[i%n],'Il fait bon ici.'));s.recevoir(libre(p,plus));avance(90000,()=>{tous('en parlant')();for(const x of p)if(q(x.de).bulle)dits++});
+    // Elles changent d'avis à chaque instant, même au milieu du chemin.
+    for(let i=0;i<40;i++){for(const [k,c] of [...amies,...autres].entries())if((i+k)%3===0)plus[c]=va((i+k)%2?lieu:'bureau');s.recevoir(libre(p,plus));avance(900+i*130,tous('en changeant d’avis'))}
+  }assert.ok(visites>40&&dits>100,'assez d’essais : '+visites+', '+dits);
 });
 test('La piste : on lui parle à la fin de son tour, puis elle repart ; elle change d’avis ou travaille, elle sort par l’entrée',()=>{
   const plus={codeur:va('piste',{allure:'court'})},{s,q,libre,avance}=jardin({plus}),x=q('codeur');avance(5000);assert.ok(x.chemin.length);
@@ -428,7 +455,7 @@ test('Le coin sport : haltères, tapis ou corde à sauter, une place chacun, et 
   const plus={codeur:va('halteres',{geste:'lire'}),createur:va('tapis',{geste:'dormir'}),testeur:va('corde'),facteur:va('corde')},{s,q,avance}=jardin();s.recevoir({...etatDe([],plus),actif:true,libre:true});avance(90000);
   assert.deepEqual(['codeur','createur','testeur'].map(c=>[q(c).pose,q(c).tient]),[['muscle',''],['etire',''],['saute','']]);assert.ok(chezElle(q('facteur')),'une seule corde');
   // Personne ne marche sur l'eau pour y aller.
-  const b=jardin();b.s.recevoir({...etatDe([],plus),actif:true,libre:true});b.avance(90000,()=>{for(const x of b.s.gens){const u=x.u-S.JARDIN.u,v=x.v-S.JARDIN.v;assert.ok(!(u>14.05&&u<18.95&&v>2.05&&v<3.95),x.id+' marche sur l’étang')}});
+  const b=jardin();b.s.recevoir({...etatDe([],plus),actif:true,libre:true});b.avance(90000,()=>{for(const x of b.s.gens){const u=x.u-S.JARDIN.u,v=x.v-S.JARDIN.v,e=S.ETANG;assert.ok(!(u>e.u0+.05&&u<e.u1-.05&&v>e.v0+.05&&v<e.v1-.05),x.id+' marche sur l’étang')}});
 });
 test('Leur corps : sans temps libre personne ne sort ; fenêtre cachée ou animations réduites, chacune est à une vraie place',()=>{
   const plus=Object.fromEntries(CLES.map((c,i)=>[c,va(Object.keys(K.LIEUX)[i%14],{qui:CLES[(i+9)%30]})])),{s,libre,avance}=jardin({plus});assert.ok(dehors(s).length>=8,'à l’ouverture, chacune est déjà où elle a choisi d’être');assert.ok(s.gens.every(q=>!q.chemin.length));avance(20000);
