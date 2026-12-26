@@ -1,0 +1,16 @@
+; La bulle fermée de l'atelier du Codeur. macOS l'applique (sandbox-exec) au programme à essayer.
+; Tout est interdit, sauf ce qui est écrit ici. Les mots @@…@@ sont remplacés par Sources/Atelier.m, jamais par un texte venu d'un modèle.
+;   @@PROJET@@   le dossier du projet : le seul endroit où le programme peut lire et écrire
+;   @@OUTILS@@   les outils Apple du Mac (là où vit Python), en lecture seule
+;   @@PYTHON@@   le seul programme que la bulle laisse démarrer
+;   @@ANCETRES@@ les dossiers au-dessus : on peut savoir qu'ils existent, jamais les lister ni les lire
+(version 1)
+(deny default)
+(import "system.sb")
+(allow process-fork)
+(allow process-exec* (literal "@@PYTHON@@") (subpath "@@OUTILS@@/Library/Frameworks/Python3.framework"))
+(allow file-read-metadata @@ANCETRES@@)
+(allow file-read* (subpath "@@OUTILS@@") (subpath "/usr/lib") (subpath "/usr/share") (subpath "/System") (subpath "/private/var/db/timezone") (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random"))
+(allow file-read* file-write* (subpath "@@PROJET@@"))
+; Aucun réseau, y compris sur ce Mac. Cette ligne vient après system.sb : c'est elle qui décide.
+(deny network*)

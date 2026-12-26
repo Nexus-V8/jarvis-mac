@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+ <key>CFBundleName</key><string>JARVIS</string>
+ <key>CFBundleDisplayName</key><string>JARVIS</string>
+ <key>CFBundleIdentifier</key><string>local.jarvis.assistant</string>
+ <key>CFBundleExecutable</key><string>JARVIS</string>
+ <key>CFBundlePackageType</key><string>APPL</string>
+ <key>CFBundleVersion</key><string>23</string>
+ <key>CFBundleShortVersionString</key><string>3.5.0</string>
+ <key>CFBundleDevelopmentRegion</key><string>fr</string>
+ <key>CFBundleIconFile</key><string>Jarvis.icns</string>
+ <key>LSMinimumSystemVersion</key><string>14.0</string>
+ <key>LSUIElement</key><true/>
+ <key>NSHighResolutionCapable</key><true/>
+ <key>NSMicrophoneUsageDescription</key><string>JARVIS écoute en permanence pour t’entendre dire « Jarvis ». Le son reste sur ce Mac et n’est pas enregistré.</string>
+ <key>NSSpeechRecognitionUsageDescription</key><string>JARVIS transforme ta voix en texte sur ce Mac, sans l’envoyer sur Internet.</string>
+ <key>NSAppleEventsUsageDescription</key><string>JARVIS s’en sert pour lire et trier tes mails dans Mail, envoyer une réponse ou un message quand tu dis oui, fermer les onglets que tu demandes, pour le mode sombre, et pour éteindre ou redémarrer le Mac.</string>
+ <key>NSContactsUsageDescription</key><string>JARVIS lit tes contacts pour savoir qui t’écrit et à qui envoyer un message.</string>
+ <key>NSRemindersFullAccessUsageDescription</key><string>JARVIS pose un rappel pour te prévenir sur ton iPhone quand il trouve une bonne affaire et que tu n’es pas là.</string>
+ <key>NSCalendarsFullAccessUsageDescription</key><string>L’agent Agenda de JARVIS lit ton emploi du temps pour te prévenir, et ajoute un rendez-vous quand tu dis oui.</string>
+ <key>NSDownloadsFolderUsageDescription</key><string>JARVIS range tes téléchargements par type, et y prend une vidéo quand tu lui demandes de la regarder.</string>
+ <key>NSDesktopFolderUsageDescription</key><string>JARVIS range ton bureau ou y prend une vidéo quand tu le demandes.</string>
+ <key>NSLocalNetworkUsageDescription</key><string>JARVIS parle à ton imprimante 3D et à Home Assistant, seulement sur le réseau de la maison.</string>
+ <key>NSAppTransportSecurity</key><dict>
+  <key>NSAllowsLocalNetworking</key><true/>
+  <key>NSExceptionDomains</key><dict>
+   <key>127.0.0.1</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+   <key>192.168.0.0/16</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+   <key>10.0.0.0/8</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+   <key>172.16.0.0/12</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+  </dict>
+ </dict>
+</dict>
+</plist>

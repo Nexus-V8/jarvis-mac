@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réglages de JARVIS</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="bureau.js"></script>
+<script defer src="reglages.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 32 32"><path d="M5 10 16 3 27 10v12L16 29 5 22Z" stroke-width="1.7"/><path d="M11 17v2l5 3 4-2.5V10h-6" stroke-width="2.6"/></symbol>
+<symbol id="i-equipe" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><circle cx="5" cy="17" r="2.4"/><circle cx="19" cy="17" r="2.4"/><circle cx="12" cy="19" r="2.4"/><path d="m10.4 8.6-3.8 6.2m7-6.2 3.8 6.2M12 9v7.6"/></symbol>
+<symbol id="i-ecoute" viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-15v12m4-8v4"/></symbol>
+<symbol id="i-voix" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+<symbol id="i-cerveau" viewBox="0 0 24 24"><path d="M9 17c0-4-4-3-4-8a7 7 0 1 1 14 0c0 5-4 4-4 8ZM10 21h4"/></symbol>
+<symbol id="i-maison" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M6 9v11h12V9m-8 11v-6h4v6"/></symbol>
+<symbol id="i-mac" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="i-regard" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-journal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<nav aria-label="Réglages">
+ <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>JARVIS</b><small id="temoin"></small></div></div>
+ <button data-page="equipe"><svg><use href="#i-equipe"/></svg>Bureau</button>
+ <button data-page="ecoute"><svg><use href="#i-ecoute"/></svg>Écoute</button>
+ <button data-page="regard"><svg><use href="#i-regard"/></svg>Regard</button>
+ <button data-page="voix"><svg><use href="#i-voix"/></svg>Voix</button>
+ <button data-page="cerveau"><svg><use href="#i-cerveau"/></svg>Cerveau</button>
+ <button data-page="maison"><svg><use href="#i-maison"/></svg>Maison</button>
+ <button data-page="mac"><svg><use href="#i-mac"/></svg>Mac</button>
+ <button data-page="journal"><svg><use href="#i-journal"/></svg>Journal</button>
+ <p class="apart">Tu peux fermer cette fenêtre, JARVIS reste là.</p>
+</nav>
+<main>
+<div id="souci" role="alert" hidden><p id="souciTexte"></p><div class="row"><button id="souciClavier">Régler la Dictée</button><button id="reessayer">Réessayer</button></div></div>
+
+<section id="p-equipe" hidden>
+ <div id="scene">
+ <div class="entete"><h1>Le bureau</h1><p id="patronEtat" aria-live="polite"></p>
+  <div id="onglets" role="group" aria-label="Que veux-tu voir ?"><button data-onglet="direct">En direct</button><button data-onglet="oeuvres">Créations</button><button data-onglet="regles">Réglages</button></div></div>
+ <div data-panneau="direct"><div id="fenetre"><canvas id="salle" role="img" aria-label="Le bureau en pixels, vu en biais : le grand chef au centre et dix groupes de petites IA autour"></canvas></div>
+ <form id="commande"><input type="text" id="voeu" maxlength="1500" autocomplete="off" aria-label="Dis au grand chef ce que tu veux" placeholder="Dis au grand chef ce que tu veux : un film, une appli, un dossier…"><button class="primary" id="lancer">Lancer</button></form></div>
+ </div>
+ <div data-panneau="direct">
+ <div id="attente"></div>
+ <div id="projets"></div>
+ <div id="blocSondage" hidden><h2>La question du grand chef</h2><div class="groupe"><p id="sondageQuestion"></p><p id="sondageCompte" aria-live="polite"></p><ul id="sondage"></ul></div></div>
+ <h2>Ce qu’il reste</h2>
+ <div id="compteurs"></div>
+ <div class="deux">
+  <div class="groupe"><h2>Ce qu’ils se disent</h2><ol id="dires" aria-live="polite"></ol></div>
+  <div><div id="groupes" role="group" aria-label="Choisir un groupe"></div><div id="fiche" class="groupe"></div></div>
+ </div>
+ </div>
+ <div data-panneau="oeuvres" hidden>
+ <h2>Leurs créations</h2>
+ <div id="creations" class="groupe"></div>
+ <div id="blocMur" hidden><h2>Leur mur, pendant leur temps libre</h2><div id="mur"></div></div>
+ <div id="blocAffaires" hidden><h2>Bonnes affaires</h2>
+ <div id="affaires" class="groupe"></div></div>
+ </div>
+ <div data-panneau="regles" hidden>
+ <h2>Leboncoin</h2>
+ <div class="groupe">
+  <div class="ligne"><span>Mes alertes<small>Sauvegarde ta recherche sur Leboncoin et active l’enveloppe : les Chineurs lisent ces mails. Dis aussi « va voir sur Leboncoin s’il y a une PS4 » : ils ouvrent la page et regardent. Ils n’achètent rien et n’écrivent à personne</small></span><button class="primary" id="leboncoin">Ouvrir Leboncoin</button></div>
+  <label class="ligne"><span>Ce qu’il cherche</span><input type="text" maxlength="200" data-cle="chineurQuoi"></label>
+  <label class="ligne"><span>Ta région</span><select data-cle="region"><option value="">Toute la France</option><option value="Alsace">Alsace</option><option value="Aquitaine">Aquitaine</option><option value="Auvergne">Auvergne</option><option value="Basse-Normandie">Basse-Normandie</option><option value="Bourgogne">Bourgogne</option><option value="Bretagne">Bretagne</option><option value="Centre">Centre</option><option value="Champagne-Ardenne">Champagne-Ardenne</option><option value="Corse">Corse</option><option value="Franche-Comté">Franche-Comté</option><option value="Guadeloupe">Guadeloupe</option><option value="Guyane">Guyane</option><option value="Haute-Normandie">Haute-Normandie</option><option value="Île-de-France">Île-de-France</option><option value="La Réunion">La Réunion</option><option value="Languedoc-Roussillon">Languedoc-Roussillon</option><option value="Limousin">Limousin</option><option value="Lorraine">Lorraine</option><option value="Martinique">Martinique</option><option value="Midi-Pyrénées">Midi-Pyrénées</option><option value="Nord-Pas-de-Calais">Nord-Pas-de-Calais</option><option value="Pays de la Loire">Pays de la Loire</option><option value="Picardie">Picardie</option><option value="Poitou-Charentes">Poitou-Charentes</option><option value="Provence-Alpes-Côte d’Azur">Provence-Alpes-Côte d’Azur</option><option value="Rhône-Alpes">Rhône-Alpes</option></select></label>
+  <label class="ligne"><span>Prix maximum, en euros</span><input type="number" min="10" max="5000" step="10" data-cle="chineurPrix"></label>
+ </div>
+ <h2>Ton iPhone</h2>
+ <div class="groupe">
+  <div class="ligne"><span>Lui écrire de loin<small id="iphoneEtat"></small></span><div class="row"><button class="primary" id="relierIphone">Relier mon iPhone</button><button id="debrancherIphone">Débrancher</button></div></div>
+  <label class="ligne"><span>Me prévenir quand je ne suis pas là<small>Bonnes affaires et travaux finis, avec un rappel iCloud</small></span><input type="checkbox" role="switch" data-cle="telephone"></label>
+ </div>
+ <h2>Santé et sommeil</h2>
+ <div class="groupe">
+  <div class="ligne"><span>Ton Apple Watch et l’app Santé<small>Un raccourci sur l’iPhone envoie tes chiffres à ce Mac, par ton iCloud</small></span><button class="primary" id="santePreparer">Relier ma santé</button></div>
+ </div>
+ <p>Personnel : ces chiffres sont lus et calculés sur ce Mac. Seul le petit cerveau local peut en parler avec toi. Ils ne vont ni à Claude, ni à ChatGPT, ni à Gemini, et ne sont pas gardés dans les conversations. Ce n’est pas un avis médical.</p>
+ <h2>Réglages de l’équipe</h2>
+ <div class="groupe">
+  <label class="ligne"><span>Résumé du réveil<small>L’essentiel de la nuit et de ta journée, quand tu reviens sur le Mac</small></span><input type="checkbox" role="switch" data-cle="matin"></label>
+  <label class="ligne"><span>Répondre aux mails toute seule<small>Dix minutes pour l’arrêter, dix par jour au plus. Argent, école ou contrat : elle te demande</small></span><input type="checkbox" role="switch" data-cle="mailsSeul"></label>
+  <label class="ligne"><span>Temps libre<small id="libreNote">Quand tu n’as rien demandé, ils vivent leur vie : aller où ils veulent, discuter, inventer, se reposer, ou ne rien faire. Avec Ollama seulement</small></span><input type="checkbox" role="switch" data-cle="tempsLibre"></label>
+  <label class="ligne"><span>Promenades sur Internet<small>Pendant leur temps libre, ils peuvent lire des pages, comme sur Wikipédia. Sans ton navigateur, sans tes comptes, et sans rien écrire ni télécharger</small></span><input type="checkbox" role="switch" data-cle="tempsWeb"></label>
+  <label class="ligne"><span>L’équipe est au travail<small>Coupe tout le monde d’un coup</small></span><input type="checkbox" role="switch" data-cle="equipe"></label>
+  <label class="ligne"><span>Travailler aussi la nuit<small>Le Mac branché reste éveillé, écran éteint. Un portable doit rester ouvert, sinon il s’endort</small></span><input type="checkbox" role="switch" data-cle="equipeNuit"></label>
+  <label class="ligne"><span>Énergie par jour<small id="reserve"></small></span><select data-cle="equipeBudget"><option value="doux">Douce, 15 tâches</option><option value="normal">Normale, 40 tâches</option><option value="fort">Forte, 80 tâches</option></select></label>
+ <label class="ligne"><span>Lire mes messages<small>iMessage, SMS et WhatsApp. Le Facteur te prévient et prépare tes réponses</small></span><input type="checkbox" role="switch" data-cle="veilleMessages"></label>
+  <div class="ligne"><span>Accès aux messages<small>Dans « Accès complet au disque », active JARVIS</small></span><button data-ouvrir="disque">Autoriser</button></div>
+ </div>
+ <p>Le grand chef choisit le cerveau de chacun : <span id="legende"></span>.</p>
+ <p>Les agents utilisent le même abonnement que toi : plus ils travaillent, plus ta limite baisse. Avec Claude, le début de tes mails et de tes messages non lus, et tes dernières phrases, partent chez Anthropic pour qu’ils puissent travailler. Quand ChatGPT prend le relais, elles partent chez OpenAI. Un message iMessage ou WhatsApp attend toujours ton accord. Quand une IA fait une page, des photos de cette page partent aussi au cerveau qui la vérifie : jamais ton écran. Rien n’est supprimé. Leurs fichiers sont dans le dossier JARVIS, Équipe.</p>
+ </div>
+</section>
+
+<section id="p-ecoute" hidden>
+ <div class="tete"><canvas id="core" width="560" height="460" aria-hidden="true"></canvas>
+  <div><h1 id="etat">Dis « Jarvis »</h1><p id="direct" aria-live="off">Ce que j’entends s’affichera ici, le temps de tes essais. Rien n’est enregistré.</p>
+  <button class="primary" id="parler">Parler maintenant</button></div></div>
+ <div class="groupe">
+  <label class="ligne"><span>Toujours à l’écoute<small>Même quand cette fenêtre est fermée</small></span><input type="checkbox" role="switch" data-cle="ecoute"></label>
+  <label class="ligne"><span>Lancer JARVIS à l’ouverture du Mac<small id="demarrageNote"></small></span><input type="checkbox" role="switch" id="demarrage"></label>
+  <label class="ligne"><span>Écouter aussi quand le Mac est verrouillé<small>Maison, minuteur, heure et musique uniquement</small></span><input type="checkbox" role="switch" data-cle="verrouille"></label>
+  <label class="ligne"><span>Raccourci clavier ⌥ Espace<small>Pour l’appeler, ou le faire taire</small></span><input type="checkbox" role="switch" data-cle="clavier"></label>
+ </div>
+ <h2>Claquer deux fois des mains</h2>
+ <div class="groupe">
+  <label class="ligne"><span>Ce que ça fait</span><select data-cle="claque"><option value="ecouter">Appeler JARVIS</option><option value="commande">Lancer une commande</option><option value="rien">Rien</option></select></label>
+  <label class="ligne" id="ligneClaque"><span>Commande à lancer</span><input type="text" data-cle="claquePhrase" maxlength="200" placeholder="Allume la lumière du salon"></label>
+  <label class="ligne"><span>Sensibilité aux claquements</span><input type="range" min="0" max="1" step="0.05" data-cle="sensClaque"></label>
+ </div>
+ <h2>S’il t’entend mal</h2>
+ <div class="groupe">
+  <label class="ligne"><span>Sensibilité du micro</span><input type="range" min="0" max="1" step="0.05" data-cle="sensMicro"></label>
+  <label class="ligne"><span>Patience quand tu parles<small id="patienceNote"></small></span><input type="range" min="0.6" max="4" step="0.1" data-cle="patience"></label>
+  <label class="ligne"><span>Autres mots d’appel<small>S’il écrit autre chose que « Jarvis », ajoute-le ici, séparé par une virgule</small></span><input type="text" data-cle="variantes" maxlength="200" placeholder="Gervais, Charly"></label>
+ </div>
+</section>
+
+<section id="p-regard" hidden>
+ <header class="titre" data-teinte="regard"><svg aria-hidden="true"><use href="#i-regard"/></svg><div><h1>Regard</h1><p>Il voit quand tu bloques, et propose son aide.</p></div></header>
+ <h2>Quand tu travailles</h2>
+ <p>JARVIS regarde la fenêtre dans laquelle tu travailles. S’il voit que tu bloques, il te propose de t’aider ou de le faire à ta place.</p>
+ <div class="groupe">
+  <label class="ligne"><span>Regarder mon écran<small id="regardEtat"></small></span><input type="checkbox" role="switch" data-cle="regard"></label>
+  <div class="ligne" id="ligneEcran"><span>Autorisation de macOS<small>Active JARVIS dans « Enregistrement de l’écran », puis relance-le</small></span><div class="row"><button data-ouvrir="ecran">Autoriser</button><button class="primary" id="relancer">Relancer JARVIS</button></div></div>
+  <label class="ligne"><span>Il propose son aide</span><select data-cle="rythme"><option value="rare">Rarement</option><option value="normal">Normalement</option><option value="souvent">Souvent</option></select></label>
+  <label class="ligne"><span>Applications à ne jamais regarder<small>Séparées par une virgule</small></span><input type="text" data-cle="ignorees" maxlength="300"></label>
+ </div>
+ <h2>Ce qui le fait réagir</h2>
+ <p>Un message d’erreur qui reste affiché, plusieurs recherches de dépannage d’affilée, ou beaucoup de clics sans que rien ne change.</p>
+ <h2>Ta vie privée</h2>
+ <p>Quand tu lui demandes de l’aide, il lit toutes les fenêtres visibles, sauf les applications de la liste ci-dessus. Les images sont lues sur ton Mac puis oubliées, jamais enregistrées. Il ignore les mots de passe, les banques, les paiements et la navigation privée. Si ton cerveau est Claude ou Gemini, le texte de la fenêtre lui est envoyé seulement quand tu acceptes son aide ou que tu la demandes.</p>
+ <p>À tout moment : « Jarvis, aide-moi » ou « Jarvis, fais-le à ma place ». ⌥ Espace l’arrête net.</p>
+</section>
+
+<section id="p-voix" hidden>
+ <header class="titre" data-teinte="voix"><svg aria-hidden="true"><use href="#i-voix"/></svg><div><h1>Voix</h1><p>Comment il te parle, et comment il t’appelle.</p></div></header>
+ <div class="groupe" id="blocVoix">
+  <div class="ligne"><span id="voixTitre"></span></div>
+ </div>
+ <div class="groupe">
+  <label class="ligne"><span>Répondre à voix haute</span><input type="checkbox" role="switch" data-cle="parler"></label>
+  <label class="ligne"><span>Voix</span><select data-cle="voix" id="listeVoix"><option value="">Automatique</option></select></label>
+  <label class="ligne"><span>Vitesse</span><input type="range" min="0" max="1" step="0.05" data-cle="debit"></label>
+  <div class="ligne"><span>Essayer</span><div class="row"><button class="primary" id="essayer">Écouter</button></div></div>
+ </div>
+ <h2>Quand tu l’appelles</h2>
+ <div class="groupe">
+  <label class="ligne"><span>Il répond par</span><select data-cle="accueil"><option value="voix">Une phrase</option><option value="son">Un petit son</option><option value="rien">La bulle seule</option></select></label>
+  <label class="ligne" id="lignePhrase"><span>Sa phrase</span><input type="text" data-cle="phrase" maxlength="80" placeholder="Vide : il varie tout seul"></label>
+  <label class="ligne"><span>Il t’appelle</span><input type="text" data-cle="prenom" maxlength="30"></label>
+  <label class="ligne"><span>Le couper quand il parle<small>Avec un casque ou les haut-parleurs du Mac</small></span><select data-cle="couper"><option value="parler">En parlant par-dessus</option><option value="mot">Seulement « stop », « attends » ou « Jarvis »</option><option value="non">Non</option></select></label>
+  <label class="ligne"><span>Continuer la conversation<small>Il réécoute quelques secondes après chaque réponse, sans redire « Jarvis »</small></span><input type="checkbox" role="switch" data-cle="suite"></label>
+ </div>
+</section>
+
+<section id="p-cerveau" hidden>
+ <header class="titre" data-teinte="cerveau"><svg aria-hidden="true"><use href="#i-cerveau"/></svg><div><h1>Cerveau</h1><p>Les commandes simples marchent sans cerveau. Il sert à discuter, comprendre les phrases compliquées et coder.</p></div></header>
+ <div class="choix" role="radiogroup" aria-label="Cerveau">
+  <button role="radio" data-cerveau="compte" hidden><b>Mon compte Claude</b><small>Le plus puissant. Compris dans un abonnement Pro ou Max. Environ 300 Mo.</small></button>
+  <button role="radio" data-cerveau="gemini"><b>Gemini</b><small>Gratuit, bon niveau, 0 Mo. Limité chaque jour.</small></button>
+  <button role="radio" data-cerveau="ollama"><b>Ollama</b><small>Gratuit et privé. Prend 1,4 à 5 Go, code des choses simples.</small></button>
+  <button role="radio" data-cerveau="claude"><b>Clé Claude</b><small>Même puissance, sans abonnement. Payant à chaque demande.</small></button>
+  <button role="radio" data-cerveau="aucun"><b>Aucun</b><small>Commandes simples uniquement.</small></button>
+ </div>
+ <div class="groupe" id="blocCompte">
+  <div class="ligne"><span>1. Claude Code<small id="codeEtat"></small></span><div class="row"><button class="primary" id="installerClaude">Installer</button></div></div>
+  <div class="ligne"><span>2. Ton compte<small id="compteEtat"></small></span><div class="row"><button class="primary" id="connecterClaude">Me connecter</button><button id="verifierCompte">Vérifier</button></div></div>
+  <label class="ligne"><span>Puissance<small>Tes demandes comptent dans la limite de ton abonnement</small></span><select data-cle="force"><option value="fort">Maximum : Opus pour coder</option><option value="econome">Économe : dure plus longtemps</option></select></label>
+  <label class="ligne"><span>Vraies questions<small>Pourquoi, comment, ton avis… En Maximum seulement</small></span><select data-cle="questions"><option value="sonnet">Sonnet</option><option value="opus">Opus</option></select></label>
+ </div>
+ <div id="blocRelais"><h2>Quand Claude est à sa limite</h2>
+ <div class="groupe">
+  <label class="ligne"><span>Passer sur ChatGPT<small>Avec ton abonnement ChatGPT, et la même réserve pour l’équipe</small></span><input type="checkbox" role="switch" data-cle="relais"></label>
+  <div class="ligne"><span>Ton compte ChatGPT<small id="gptEtat"></small></span><div class="row"><button class="primary" id="installerGPT">Installer</button><button class="primary" id="connecterGPT">Me connecter</button><button id="verifierGPT">Vérifier</button></div></div>
+ </div>
+ </div>
+ <div id="blocPetit"><h2>Petit cerveau sur le Mac</h2>
+ <div class="groupe">
+  <label class="ligne"><span>Trier les mails sur le Mac<small id="petitEtat"></small></span><input type="checkbox" role="switch" data-cle="petit"></label>
+ </div></div>
+ <div class="groupe" id="blocGemini">
+  <div class="ligne"><span>Clé Gemini<small id="geminiEtat"></small></span><div class="row"><button data-ouvrir="cleGemini">Créer une clé gratuite</button><button class="primary" data-saisir="gemini">Coller ma clé</button><button data-oublier="gemini">Oublier</button></div></div>
+  <div class="vide">En version gratuite, Google peut utiliser et relire tes demandes. Évite d’y parler de choses privées.</div>
+ </div>
+ <div class="groupe" id="blocOllama">
+  <div class="ligne"><span>Ollama<small id="ollamaEtat"></small></span><div class="row"><button data-ouvrir="ollama">Télécharger Ollama</button><button id="actualiser">Actualiser</button></div></div>
+  <label class="ligne"><span>Modèle utilisé</span><select id="modele"></select></label>
+  <div class="ligne"><span>Ajouter un modèle<small id="conseil"></small></span><div class="row"><select id="aTelecharger" aria-label="Modèle à télécharger"><option value="qwen3.5:4b">Qwen 3.5 4B, 3,4 Go</option><option value="qwen3:1.7b">Qwen 3 1.7B, 1,4 Go</option><option value="qwen3:4b">Qwen 3 4B, 2,5 Go</option><option value="qwen3:8b">Qwen 3 8B, 5,2 Go</option></select><button class="primary" id="telecharger">Télécharger</button></div></div>
+ </div>
+ <div class="groupe" id="blocClaude">
+  <div class="ligne"><span>Clé Claude<small id="claudeEtat"></small></span><div class="row"><button data-ouvrir="cleClaude">Créer une clé</button><button class="primary" data-saisir="claude">Coller ma clé</button><button data-oublier="claude">Oublier</button></div></div>
+  <label class="ligne"><span>Modèle</span><select data-cle="modeleClaude"><option value="claude-haiku-5-5">Haiku 5.5, rapide</option><option value="claude-sonnet-5-6">Sonnet 5.6, équilibré</option><option value="claude-opus-5-6">Opus 5.6, le plus fort des trois</option></select></label>
+ </div>
+</section>
+
+<section id="p-maison" hidden>
+ <header class="titre" data-teinte="maison"><svg aria-hidden="true"><use href="#i-maison"/></svg><div><h1>Maison</h1><p>Ton imprimante, tes lampes et tes phrases.</p></div></header>
+ <h2>Imprimante 3D</h2>
+ <div class="groupe">
+  <div class="ligne"><span>Creality K1, K1C, K1 Max<small id="imprimanteEtat"></small></span><button class="primary" id="trouverImprimante">Trouver mon imprimante</button></div>
+  <label class="ligne"><span>Son adresse<small>Remplie toute seule. Si ta box la change, clique encore sur « Trouver »</small></span><input type="text" data-cle="imprimante" maxlength="60" placeholder="192.168.1.50" spellcheck="false"></label>
+ </div>
+ <p>Elle te prévient quand une impression est finie, en pause, arrêtée ou en erreur. Elle pose seulement des questions à l’imprimante, sur ton Wi-Fi.</p>
+ <h2>Tes phrases</h2>
+ <p>Associe une phrase à un raccourci de l’app Raccourcis d’Apple. C’est le plus simple pour les appareils de l’app Maison.</p>
+ <div class="groupe"><div id="appareils"></div>
+  <form class="ajout" id="ajout"><input type="text" id="nPhrase" maxlength="120" placeholder="Quand je dis…" aria-label="Phrase"><input type="text" id="nRaccourci" maxlength="120" list="lRaccourcis" placeholder="Raccourci à lancer" aria-label="Raccourci"><datalist id="lRaccourcis"></datalist><label class="petit"><input type="checkbox" id="nConfirmer">Demander avant</label><button class="primary">Ajouter</button></form></div>
+ <div class="row"><button data-ouvrir="raccourcis">Ouvrir Raccourcis</button></div>
+ <h2>Home Assistant</h2>
+ <p>Pour parler librement à toute la maison : « éteins le salon », « mets le chauffage à 20 ».</p>
+ <div class="groupe">
+  <label class="ligne"><span>Adresse</span><input type="text" data-cle="adresseMaison" maxlength="200" placeholder="http://homeassistant.local:8123" spellcheck="false"></label>
+  <div class="ligne"><span>Clé<small id="maisonEtat"></small></span><div class="row"><button class="primary" data-saisir="maison">Coller ma clé</button><button data-oublier="maison">Oublier</button><button id="testerMaison">Tester</button></div></div>
+ </div>
+ <p>Portail, garage, porte, serrure et alarme demandent toujours un « oui » avant de s’ouvrir.</p>
+</section>
+
+<section id="p-mac" hidden>
+ <header class="titre" data-teinte="mac"><svg aria-hidden="true"><use href="#i-mac"/></svg><div><h1>Mac</h1><p id="machine"></p></div></header>
+ <div class="groupe" id="permissions"></div>
+ <h2>Ce que tu peux lui dire</h2>
+ <div class="exemples" id="exemples"></div>
+ <p>Il demande « Je confirme ? » avant d’éteindre le Mac, de jeter un fichier ou de faire une action sensible proposée par son cerveau. Il n’écrit jamais dans un champ de mot de passe ni dans le Terminal.</p>
+</section>
+
+<section id="p-journal" hidden>
+ <header class="titre" data-teinte="journal"><svg aria-hidden="true"><use href="#i-journal"/></svg><div><h1>Journal</h1><p>Ce que tu lui as demandé, et ce qu’il a répondu.</p></div></header>
+ <p>Les 50 dernières demandes depuis son démarrage. JARVIS se souvient aussi de vos 60 derniers échanges et de ce que tu lui demandes de retenir, dans un fichier sur ton Mac. Avec un cerveau en ligne, ces souvenirs lui sont envoyés avec chaque demande.</p>
+ <div id="journal"></div><div class="row"><button id="viderJournal">Tout effacer et tout oublier</button></div>
+</section>
+</main>
+<form id="bienvenue" role="dialog" aria-modal="true" aria-labelledby="bonjour" hidden>
+ <div class="feuille"><svg aria-hidden="true"><use href="#logo"/></svg>
+ <h1 id="bonjour">Bienvenue</h1>
+ <label for="monPrenom">Comment tu t’appelles ?</label>
+ <input type="text" id="monPrenom" maxlength="30" autocomplete="off" placeholder="Ton prénom">
+ <button class="primary">C’est moi</button><button type="button" id="sansPrenom">Je préfère ne pas le dire</button>
+ <p>JARVIS te parlera avec ton prénom. Tu peux aussi lui répondre à voix haute. Il se change à la page Voix.</p></div>
+</form>
+<div id="message" role="status" hidden></div>
+</body></html>

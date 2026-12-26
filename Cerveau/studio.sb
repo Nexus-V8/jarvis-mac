@@ -1,0 +1,14 @@
+; La bulle la plus fermée du studio : celle où tourne le script écrit par une petite IA. macOS l'applique (sandbox-exec) à Blender, sans fenêtre.
+; Tout est interdit, sauf ce qui est écrit ici. Les mots @@…@@ sont remplacés par Sources/Studio.m, jamais par un texte venu d'un modèle.
+;   @@PROJET@@   le dossier du projet : le seul endroit où Blender peut écrire
+;   @@BLENDER@@  l'application Blender, en lecture seule : le seul programme que la bulle laisse démarrer
+;   @@ANCETRES@@ les dossiers au-dessus : on peut savoir qu'ils existent, jamais les lister ni les lire
+(version 1)
+(deny default)
+(import "system.sb")
+(allow process-exec* (literal "@@BLENDER@@/Contents/MacOS/Blender"))
+(allow file-read-metadata @@ANCETRES@@)
+(allow file-read* (subpath "@@BLENDER@@") (subpath "/usr/lib") (subpath "/usr/share") (subpath "/System") (subpath "/private/var/db/timezone") (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random"))
+(allow file-read* file-write* (subpath "@@PROJET@@"))
+; Aucun réseau, y compris sur ce Mac. Cette ligne vient après system.sb : c'est elle qui décide.
+(deny network*)

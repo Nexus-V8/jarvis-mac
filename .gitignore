@@ -1,0 +1,12 @@
+.DS_Store
+*.o
+*.app
+*.log
+node_modules/
+.claude/
+# Données personnelles : elles vivent dans ~/Library/Application Support/JARVIS et ne doivent jamais arriver ici.
+equipe.json
+memoire.json
+rangement.plist
+*.sqlite
+.env

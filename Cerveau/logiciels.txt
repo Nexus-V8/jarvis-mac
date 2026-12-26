@@ -1,0 +1,4236 @@
+0-ad|0 A.D.
+010-editor|010 Editor
+115browser|115Browser;115浏览器
+1password|1Password
+1password@7|1Password
+1password@beta|1Password
+1password@nightly|1Password Nightly
+4k-image-compressor|4K Image Compressor
+4k-slideshow-maker|4K Slideshow Maker
+4k-stogram|4K Stogram
+4k-tokkit|4K Tokkit
+4k-video-downloader+|4K Video Downloader Plus
+4k-video-downloader|4K Video Downloader
+4k-video-to-mp3|4K Video to MP3
+4k-youtube-to-mp3|4K YouTube to MP3
+4peaks|4Peaks
+5ire|5ire
+5kplayer|5KPlayer
+86box|86Box
+8bitdo-firmware-updater|8BitDo Firmware Updater
+8bitdo-ultimate-software-v2|8BitDo Ultimate Software V2
+8bitdo-ultimate-software|8BitDo Ultimate Software
+8x8-work|8x8_work
+a-better-finder-attributes|A Better Finder Attributes
+a-better-finder-rename|A Better Finder Rename
+abbyy-finereader-pdf|ABBYY FineReader PDF
+ableset|AbleSet
+ableton-live-intro|Ableton Live Intro
+ableton-live-intro@11|Ableton Live Intro
+ableton-live-lite|Ableton Live Lite
+ableton-live-lite@11|Ableton Live Lite
+ableton-live-standard|Ableton Live Standard
+ableton-live-standard@11|Ableton Live Standard
+ableton-live-suite|Ableton Live Suite
+ableton-live-suite@10|Ableton Live Suite
+ableton-live-suite@11|Ableton Live Suite
+abyssoft-teleport|teleport
+accessmenubarapps|AccessMenuBarApps
+accord|accord
+accordance|Accordance Bible Software
+accordance@13|Accordance Bible Software
+ace-studio|ACE Studio
+acorn|Acorn
+acreom|acreom
+acronis-true-image|Acronis True Image
+activedock|ActiveDock
+activitywatch|ActivityWatch
+activitywatch@beta|ActivityWatch
+activitywatch@experimental|ActivityWatch
+actual-odbc-pack|Actual ODBC Driver Pack
+actual|Actual
+adapter|Adapter
+adguard-vpn|AdGuard VPN
+adguard-vpn@nightly|AdGuard VPN
+adguard|AdGuard
+adguard@nightly|Adguard
+adium|Adium
+adlock|AdLock
+adobe-acrobat-pro|Adobe Acrobat Pro DC
+adobe-acrobat-reader|Adobe Acrobat Reader
+adobe-creative-cloud-cleaner-tool|Adobe Creative Cloud Cleaner Tool
+adobe-digital-editions|Adobe Digital Editions
+adobe-dng-converter|Adobe DNG Converter
+adrafinil|Adrafinil
+advanced-renamer|Advanced Renamer
+advancedrestclient|Advanced REST Client
+advantagescope|AdvantageScope
+adze|Adze
+aegisub|Aegisub
+aerial|Aerial
+aerial@beta|Aerial
+affine|AFFiNE
+affinity|Affinity
+after-dark-classic|After Dark Classic Set
+afterglow|Afterglow
+agent-orchestrator|Agent Orchestrator;Orchestrator
+agent-tars|Agent TARS
+agentiloop-agent|Agent!;AgentiLoop Agent!
+agentkube|Agentkube
+agentsview|AgentsView
+agi|agi
+ai-studio|Altair AI Studio
+aigcpanel|AigcPanel
+aimersoft-video-converter-ultimate|Aimersoft Video Converter Ultimate
+aionui|AionUi
+air-video-server-hd|Air Video Server HD
+airbuddy|AirBuddy
+airbuild|AirBuild
+aircall|Aircall
+airdash|AirDash
+airdroid|AirDroid
+airflow|Airflow
+airfoil|Airfoil
+airi|AIRI
+airmedia|Crestron AirMedia
+airparrot|AirParrot
+airscroll|AirScroll
+airserver|AirServer
+airstats|AirStats
+airsync|AirSync
+airtable|Airtable
+airtame|Airtame
+airtool|Airtool
+airy|Airy
+akiflow|Akiflow
+aks-desktop|AKS desktop
+alcom|ALCOM
+alcove|Alcove
+aldente|AlDente
+aleph-one|Aleph One
+alfaview|Alfaview
+alfred|Alfred
+alfred@4|Alfred
+alfred@5|Alfred
+alfred@prerelease|Alfred
+algoapp|AlgoApp
+alienator88-sentinel|Sentinel
+alifix|Alifix
+alisma|Alisma
+aliwangwang|AliWangwang
+aliworkbench|AliWorkBench;Qian Niu
+all-in-one-messenger|All-in-One Messenger
+alma|Alma
+almighty|Almighty
+aloha-browser|Aloha Browser
+alt-tab|AltTab
+altair-graphql-client|Altair GraphQL Client
+altar-ai|Altar AI
+alternote|Alternote
+altersend|AlterSend
+altserver|AltServer
+amadeus-pro|Amadeus Pro
+amadine|Amadine
+amazon-chime|Amazon Chime
+amazon-photos|Amazon Photos;Amazon Drive
+amazon-workspaces|Amazon Workspaces
+amethyst-nostr|Amethyst
+amethyst|Amethyst
+amiberry|Amiberry
+amical|Amical
+amie|Amie
+ammonite|Ammonite
+amneziavpn|Amnezia VPN
+amore|Amore
+amp-app|Amp
+anarlog|Anarlog
+anchor-wallet|Anchor Wallet
+android-file-transfer|Android File Transfer
+android-performance-analyzer|Android Performance Analyzer
+android-studio-preview@beta|Android Studio Preview (Beta)
+android-studio-preview@canary|Android Studio Preview (Canary)
+android-studio|Android Studio
+androidtool|AndroidTool
+anicraft|AniCraft
+anka-build-cloud-controller|Anka Build Cloud Controller
+anka-build-cloud-registry|Anka Build Cloud Registry
+anka-virtualization|Anka Virtualization
+ankerwork|AnkerWork
+anki|Anki
+annotate|Annotate
+anomaly-hex|Hex
+anomaly-spaceman|Spaceman
+another-redis-desktop-manager|Another Redis Desktop Manager
+antconc|AntConc
+antigravity-ide|Google Antigravity IDE
+antigravity|Google Antigravity
+antinote|Antinote
+anybar|AnyBar
+anydesk|AnyDesk
+anydo|Any.do
+anydrag|AnyDrag
+anylist|AnyList
+anypointstudio|Anypoint Studio
+anythingllm|AnythingLLM
+anytype|Anytype
+anytype@alpha|Anytype
+anytype@beta|Anytype
+apache-couchdb|Apache CouchDB
+apache-directory-studio|Apache Directory Studio
+ape|ApE (A Plasmid Editor)
+aphera|Aphera
+apidog-europe|Apidog Europe
+apidog|Apidog
+apifox|Apifox
+apipost|Apipost
+app-buddy|App Buddy
+app-cleaner|Nektony App Cleaner & Uninstaller
+app-fair|App Fair
+app-tamer|AppTamer
+apparency|Apparency
+appbox|AppBox
+appcleaner|FreeMacSoft AppCleaner
+appexindexer|AppexIndexer
+appflowy|AppFlowy
+appgate-sdp-client|AppGate SDP Client for macOS
+appgridmac|AppGridMac
+applepi-baker|ApplePi-Baker
+applite|Applite
+approf|approf
+appvolume|AppVolume
+appzapper|AppZapper 3000
+aptakube|Aptakube
+aptible|Aptible Toolbelt
+aqua-data-studio|Aquafold Aqua Data Studio
+aqua-voice|Aqua Voice
+aquamacs|Aquamacs
+aquaskk|AquaSKK
+aquaskk@prerelease|AquaSKK
+araxis-merge|Araxis Merge
+arcbox|ArcBox
+archaeology|Archaeology
+archipelago|Archipelago
+archiver-app|Archiver
+archivewebpage|ArchiveWeb.page
+arctic|Arctic
+ardia|Ardia
+arduino-ide|Arduino IDE
+arduino-ide@nightly|Arduino IDE
+ares-emulator|ares
+argo-books|Argo Books
+ariax|AriaX
+arm-performix|Arm Performix
+arq-cloud-backup|Arq Cloud Backup
+arq|Arq
+artcraft-launcher|ArtCraft Launcher
+artcraft|ArtCraft
+artisan|Artisan
+arturia-software-center|Arturia Software Center
+as-timer|AS Timer
+asana|Asana
+aside|Aside
+asset-catalog-tinkerer|Asset Catalog Tinkerer
+astah-professional|Change Vision Astah Professional
+astah-uml|Change Vision Astah UML
+astro-command-center|ASTRO Command Center
+astro-editor|Astro Editor
+astrofox|Astrofox
+astropad-studio|Astropad Studio
+asyar|Asyar
+atemosc|atemOSC
+atext|aText
+athas|Athas
+atlas-app|Atlas
+atok|ATOK
+atoll|Atoll
+atomic-chat|Atomic Chat
+atomic-wallet|Atomic Wallet
+attachecase|AttacheCase
+atuin-desktop|Atuin Desktop
+atv-remote|ATV Remote
+au-lab|AU Lab
+audacity|Audacity
+audacity@3|Audacity
+audio-hijack|Audio Hijack
+audiobook-builder|Audiobook Builder
+audiocupcake|AudioCupcake
+audiorelay|AudioRelay
+audioroute|AudioRoute
+audirvana|Audirvana
+audius|Audius
+auracle-x|Auracle for X-Series
+aurora-hdr|Aurora HDR
+ausweisapp|AusweisApp
+auto-claude|Auto Claude
+auto-subs|AutoSubs
+auto-tune-central|Auto-Tune Central
+autoclip|AutoClip Desktop
+autodmg|AutoDMG
+autogram|autogram
+automattic-texts|Texts.com
+autopkgr|AutoPkgr
+avast-secure-browser|Avast Secure Browser
+avbeam|AVbeam
+avec|Avec
+avg-antivirus|AVG Antivirus for Mac
+aviatrix-vpn-client|Aviatrix VPN Client
+avitools|AVItools
+avogadro|Avogadro
+avtouchbar|AVTouchBar
+aw-edid-editor|AW EDID Editor
+awa|AWA
+awesun|Sunlogin Client
+aws-vpn-client|AWS Client VPN
+axure-rp|Axure RP
+aya|AYA
+azookey|azooKey
+ba-connected|BrightAuthor:connected
+babeledit|BabelEdit
+backblaze-downloader|Backblaze Downloader
+backblaze-restore|Backblaze Restore
+backdrop|Backdrop
+backglow|Backglow
+background-music|Background Music
+backuploupe|BackupLoupe
+backyard-ai|Backyard AI
+badgeify|Badgeify
+badlion-client|Badlion Client
+baidunetdisk|Baidu NetDisk
+balance-lock|Balance Lock
+ball|Ball
+balsamiq-wireframes|Balsamiq Wireframes
+bambu-connect|Bambu Connect
+bambu-studio|Bambu Studio
+bambu-studio@beta|Bambu Studio Beta
+bambusuite|Bambu Suite
+banana-cake-pop|Banana Cake Pop
+bankid|BankID Security Application (Sweden)
+banking-4|Banking 4
+banksiagui|banksiagui
+banktivity|Banktivity
+baoliandeng|BaoLianDeng
+bartender|Bartender
+base|Menial Base
+basecamp|Basecamp
+baseline|Baseline
+basictex|BasicTeX
+batchoutput-pdf|BatchOutput PDF
+batfi|BatFi
+bathyscaphe|BathyScaphe
+batteries|Batteries
+battery-buddy|Battery Buddy
+battery|Battery
+bazecor|Bazecor
+bb|bb
+bbackupp|BBackupp
+bbedit|BBEdit
+bbedit@14|BBEdit
+bcut|Bcut
+bdash|Bdash
+beamer|Beamer
+bean|Bean
+beardie|Beardie
+beat-link-trigger|Beat Link Trigger
+beatunes|beaTunes
+beaver-notes|Beaver Notes
+beekeeper-studio|Beekeeper Studio
+beeper|Beeper
+beersmith|BeerSmith
+beid-token|Belgian eID Middleware
+beid-viewer|Belgian eID Viewer
+bentobox|BentoBox
+berrycast|Berrycast
+bespoke|Bespoke Synth
+betterandbetter|Better And Better
+betteraudio|BetterAudio
+bettercapture|BetterCapture
+bettercmdtab|BetterCmdTab
+bettercmdtab@beta|BetterCmdTab
+betterdisplay|BetterDisplay
+bettermacwidgets|BetterMacWidgets
+bettermouse|BetterMouse
+bettershot|Better Shot
+bettertouchtool|BetterTouchTool
+bettertouchtool@alpha|BetterTouchTool
+betterwispr|BetterWispr
+betterzip|BetterZip
+beutl|Beutl
+beyond-compare|Beyond Compare
+beyond-compare@4|Beyond Compare
+bezel|Bezel
+bias-fx|Positive Grid Bias FX 2
+bibdesk|BibDesk
+bibigpt|BibiGPT
+bifrost|Bifrost
+big-mean-folder-machine|Big Mean Folder Machine
+bike|Bike
+bilibili|Bilibili
+billings-pro|Billings Pro
+billy-frontier|Billy Frontier
+billy|Billy
+binance|Binance
+binary-ninja-free|Binary Ninja
+bindiff|BinDiff
+bing-wallpaper|Bing Wallpaper;Microsoft Bing Wallpaper
+birdfont|BirdFont
+biscotti|Biscotti
+biscuit|Biscuit
+bit-slicer|Bit Slicer
+bitbox|BitBox
+bitcoin-core|Bitcoin Core
+bitfocus-buttons|Bitfocus Buttons
+bitmuse|BitMuse
+bitrix24|Bitrix24
+bitwarden|Bitwarden
+bitwig-studio|Bitwig Studio
+black-ink|Black Ink
+black-light|Black Light
+blackhole-16ch|BlackHole 16ch
+blackhole-2ch|BlackHole 2ch
+blackhole-64ch|BlackHole 64ch
+blankie|Blankie
+blave|Blave
+blender-benchmark|Blender Open Data Benchmark
+blender|Blender
+blender@lts|Blender LTS
+bleunlock|BLEUnlock
+blick|Blick
+blink1control|Blink1Control
+blip|blip
+blisk|Blisk Browser
+blitz-gg|Blitz
+blobby-volley2|Blobby Volley 2
+block-buzz|Buzz
+block-goose|Goose
+blockbench|Blockbench
+blockstream|Blockstream Green
+blocs|Blocs
+blood-on-the-clocktower-online|Blood on the Clocktower Online
+bloom|Bloom
+bloopemail|Bloop.email
+blueharvest|BlueHarvest
+bluej|BlueJ
+bluesnooze|Bluesnooze
+bluestacks|BlueStacks
+bluetility|Bluetility
+bluewallet|BlueWallet
+bluos-controller|BluOS Controller
+blurscreen|BlurScreen
+bobhelper|BobHelper
+boltai|BoltAI 2
+bome-network|Bome Network
+bonjeff|Bonjeff
+bookends|Bookends
+bookletcreator|BookletCreator
+bookmacster|BookMacster
+bookmacster@beta|BookMacster
+bookwright|BookWright
+boom-3d|Boom 3D
+boom|Boom
+boop|Boop
+boosteroid|Boosteroid
+bootstrap-studio|Bootstrap Studio
+bose-updater|Bose Device Updater
+boss|BOSS
+bot-framework-emulator|Microsoft Bot Framework Emulator
+box-drive|Box Drive
+box-tools|Box Tools
+boxy-suite|Boxy Suite
+brainfm|Brain.fm
+bramble|Bramble
+brave-browser|Brave
+brave-browser@beta|Brave Beta
+brave-browser@nightly|Brave Nightly
+brave-origin|Brave Origin
+brave-origin@beta|Brave Origin Beta
+brave-origin@nightly|Brave Origin Nightly
+breaktimer|BreakTimer
+brewy|Brewy
+bria|Bria
+bricklink-partdesigner|PartDesigner
+bricklink-studio|Studio
+brickstore|BrickStore
+brightness-sync|Brightness Sync
+brightvpn|Bright VPN
+brilliant|Brilliant
+browser-actions|Browser Actions
+browser-deputy|Browser Deputy
+browseros|BrowserOS
+browserstacklocal|BrowserStack Local Testing
+bruno|Bruno
+btcpayserver-vault|BTCPayServer Vault
+buckets|Buckets
+buckets@beta|Buckets Beta
+bugdom|Bugdom
+bugdom2|Bugdom 2
+buholaunchpad|BuhoLaunchpad
+buildin|Buildin
+buildsettingextractor|BuildSettingExtractor
+bunch|Bunch
+burn|Burn
+burp-suite|Burp Suite Community Edition
+burp-suite@early-adopter|Burp Suite Community Edition
+busycal|BusyCal
+busycontacts|BusyContacts
+butler|Butler
+butt|Broadcast Using This Tool
+butterkit|ButterKit
+buzz|Buzz
+bwana|Bwana
+byos|Byos
+bytemail|ByteMail
+bzflag|BZFlag
+cables|Cables
+cacher|Cacher
+cad-assistant|CAD Assistant
+cadcraft|CADCraft
+cadran|Cadran
+cadreader|CADReader;CAD快速看图
+caffeine|Caffeine
+caido|Caido
+calcservice|CalcService
+caldera-amp|Caldera Amp
+caldigit-docking-utility|CalDigit Thunderbolt Docking Station Utility
+caldigit-thunderbolt-charging|CalDigit Thunderbolt Station USB Charging & SuperDrive Support Driver
+caldigit-usb-hub-support-driver|CalDigit USB Hub Support Driver
+calendar-366|Calendar 366 II
+calendr|Calendr
+calhash|CalHash
+calibre|calibre
+calibrite-profiler|calibrite PROFILER
+calmly-writer|Calmly Writer
+calyx|Calyx
+camerabag-photo|CameraBag
+cameracontroller|CameraController
+camo-studio|Camo Studio
+camtasia|Camtasia
+camunda-modeler|Camunda Modeler
+canario|Canario
+candy-crisis|Candy Crisis
+canon-eos-utility|Canon EOS Utility
+canon-mg2500-driver|Canon PIXMA driver
+canon-ufrii-driver|Canon UFR II/UFRII LT/LIPSLX/CARPS2 Printer Driver
+canva|Canva
+cap|Cap
+capacities|Capacities
+capcut|CapCut
+capso|Capso
+capsomnia|Capsomnia
+captain|Captain
+captainplugins|Captain Plugins Epic
+captains-deck|Captain's Deck
+captin|Captin
+capto|Capto
+capy|Capy
+carbide-create|Carbide Create
+carbon-copy-cloner|Carbon Copy Cloner
+carbon-copy-cloner@6|Carbon Copy Cloner 6
+cardhop|Cardhop
+cardinal-search|Cardinal Search
+cardinal|Cardinal
+cardo-update|Cardo Update
+cardpresso|cardPresso
+casement-home|Casement Home
+cashnotify|CashNotify
+caskhub|CaskHub
+castr|castr
+catch|Catch
+cate|Cate
+catlight|CatLight
+cavalry|Cavalry
+cave-story|Cave Story;Doukutsu
+cc-switch|CC Switch
+ccleaner|Piriform CCleaner
+ccmenu|CCMenu
+cd-to|cd to
+celestia|Celestia
+cemu|CEmu
+cernbox|CERNBox Client
+chalk|Chalk
+changes|Changes
+channel-works|Channel Works
+chapar|Chapar
+charles|Charles
+charles@4|Charles
+charmstone|Charmstone
+chatall|ChatALL
+chatbox|Chatbox
+chatcut|ChatCut
+chatglm|ChatGLM
+chatgpt-classic|ChatGPT Classic
+chatgpt|ChatGPT
+chatterino|Chatterino
+chatwise|ChatWise
+chatwork|ChatWork
+cheetah3d|Cheetah3D
+chef-workstation|Chef Workstation
+cherry-studio|Cherry Studio
+chia|Chia Blockchain
+chime|Chime
+chime@alpha|Chime
+chipmunk|Chipmunk Log Analyzer & Viewer
+chiri|Chiri
+chitubox|CHITUBOX
+choice-financial-terminal|Choice Financial Terminal;Choice金融终端
+choosy|Choosy
+choragus|Choragus
+chordpotion|ChordPotion
+chrome-remote-desktop-host|Chrome Remote Desktop
+chronoagent|ChronoAgent
+chronoid|Chronoid
+chronosync|ChronoSync
+chronycontrol|ChronyControl
+chrysalis|Chrysalis
+cinderella|Cinderella
+cinebench|Cinebench
+cirrus|Cirrus
+cisco-jabber|Cisco Jabber
+cisdem-data-recovery|Cisdem Data Recovery
+cisdem-document-reader|Cisdem Document Reader
+cisdem-pdf-converter-ocr|Cisdem PDF Converter OCR
+citrix-workspace|Citrix Workspace
+cityofzion-neon|Neon Wallet
+clamshell|Clamshell
+clamxav|ClamXAV
+clarc|Clarc
+clarify|Clarify
+clariti|Clariti
+clash-mi|Clash Mi
+clash-party|Clash Party
+clash-verge-rev|Clash Verge Rev
+classicftp|ClassicFTP
+classroom-mode-for-minecraft|Classroom Mode for Minecraft
+claude-devtools|Claude DevTools
+claude-duet|Claude Duet
+claude-status-bar|Claude Status Bar
+claude|Claude
+claudebar|ClaudeBar
+claudoscope|Claudoscope
+clawd-on-desk|Clawd on Desk
+cleanclip|CleanClip
+cleaneronepro|CleanerOnePro
+cleanmymac-cli|CleanMyMac CLI
+cleanmymac-zh|CleanMyMac X Chinese
+cleanmymac|CleanMyMac
+cleanshot|CleanShot
+cleanupbuddy|CleanupBuddy
+clearance|Clearance
+clearvpn|ClearVPN
+cleeen|Cleeen
+clementine|Clementine
+clibor|Clibor for Mac
+clickcharts|ClickCharts
+clicker-for-netflix|Clicker for Netflix
+clicker-for-youtube|Clicker for YouTube
+clickshare|ClickShare
+clickup|ClickUp
+cline-app|Cline;Cline Desktop
+clion|CLion
+clion@eap|CLion EAP
+clipaste|Clipaste
+clipboard-remote|Clipboard Remote
+clipbook|ClipBook
+clipgrab|ClipGrab
+clips-ide|CLIPS IDE
+clipy|Clipy
+clock-signal|Clock Signal;CLK
+clocker|Clocker
+clockify|Clockify
+clone-hero|Clone Hero
+clop|Clop
+cloud-pbx|Cloud PBX
+cloud189|Cloud189
+cloudash|Cloudash
+cloudcompare|CloudCompare
+cloudflare-warp|Cloudflare WARP
+cloudflare-warp@beta|Cloudflare WARP
+cloudmounter|Eltima CloudMounter
+cloudnet|CloudNet for Mac client
+cloudpouch|CloudPouch
+cloudroom|Cloudroom
+cloudup|Cloudup
+clover-chord-systems|Clover Chord Systems
+cmake-app|CMake
+cmd|cmd
+cmdr|Cmdr
+cmpxat|cmpxat
+cmtrace-open|CMTrace Open
+cmux|cmux
+cocktail|Cocktail
+cocoapacketanalyzer|Cocoa Packet Analyzer
+cocoarestclient|CocoaRestClient
+coconutbattery|coconutBattery
+coconutid|coconutID
+codebolt|CodeBolt
+codebuddy-cn|CodeBuddy CN
+codebuddy|CodeBuddy
+codeburn-app|CodeBurn;CodeBurn Desktop
+codeedit|CodeEdit
+codeexpander|CodeExpander
+codekit|CodeKit
+coderunner|CodeRunner
+codespace|Codespace
+codex-app|Codex
+codexbar|CodexBar
+codexmonitor|CodexMonitor
+cog-app|Cog
+coherence-x|Coherence X
+coin-wallet|Coin Wallet
+colamd|ColaMD
+cold-turkey-blocker|Cold Turkey
+color-oracle|Color Oracle
+color-studio|Color Studio
+colorchecker-camera-calibration|ColorChecker Camera Calibration
+colorsnapper|ColorSnapper 2
+colorwell|ColorWell
+colour-contrast-analyser|Colour Contrast Analyser
+combine-pdfs|Combine PDFs
+comet|Comet
+comfy|Comfy Desktop
+command-pad|Command Pad
+command-tab-plus|Command-Tab Plus
+commander-one|Commander One
+commander|Commander
+commandpost|CommandPost
+commandq|CommandQ
+companion-satellite|Bitfocus Satellite
+companion|Bitfocus Companion
+compositor|Compositor
+concept2-utility|Concept2 Utility
+conductor|Conductor
+confectionery|Confectionery
+connect-fonts|Connect Fonts
+connectiq-sdk-manager|Connect IQ SDK Manager
+connectiq|Garmin Connect IQ SDK
+connectmenow|ConnectMeNow
+console|Console
+context|Context
+contexts|Contexts
+contraste|Contraste
+cookie|Cookie
+copilot-for-xcode|Copilot for Xcode
+copilot-money|Copilot
+copyclip|CopyClip
+coq-platform|Coq Platform
+core-tunnel|Core Tunnel
+corelocationcli|Core Location CLI
+cork|Cork
+cornerstone|Cornerstone
+corretto|AWS Corretto JDK
+corretto@11|AWS Corretto JDK
+corretto@17|AWS Corretto JDK
+corretto@21|AWS Corretto JDK
+corretto@25|AWS Corretto JDK
+corretto@8|Amazon Corretto JDK
+coscreen|CoScreen
+coteditor|CotEditor
+cotypist|Cotypist
+couchbase-server-community|Couchbase Server
+couchbase-server-enterprise|Couchbase Server
+coverload|CoverLoad
+cpu-info|CPU Info
+cpuinfo|cpuinfo
+cra|Cra
+craft-agents|Craft Agents
+craft-anything|Craft Anything
+craft|Craft
+crashplan|CrashPlan
+creality-print|Creality Print
+creality-slicer|Creality Slicer
+creative|Creative
+crescendo|Crescendo
+crest-browser|Crest
+crest|Crest
+crisp|Crisp
+cro-mag-rally|Cro-Mag Rally
+crossdesk|CrossDesk
+crossover|CrossOver
+crosspaste|CrossPaste
+crypt|Crypt
+crypto-native-app-ng|Crypto Native App NG
+cryptomator|Cryptomator
+crystaldiffract|CrystalDiffract
+crystalfetch|Crystalfetch
+crystalmaker|CrystalMaker
+crystalviewer|CrystalViewer
+ctivo|cTiVo
+cuadriver|Cua Driver
+cubicsdr|CubicSDR
+cura-lulzbot|Cura LulzBot Edition
+curio|Curio
+curiosity|Curiosity
+curseforge|CurseForge
+cursorsense|CursorSense
+cursr|Cursr
+customshortcuts|CustomShortcuts
+cutter|Cutter
+cyberduck|Cyberduck
+cyberghost-vpn|CyberGhost
+cycling74-max|Cycling ‘74 Max;Ableton Max for Live
+cycliqplus|CycliqPlus
+cyd|Cyd
+daedalus-mainnet|Daedalus Mainnet
+daisydisk|DaisyDisk
+dana-dex|Dex
+dangerzone|Dangerzone
+dante-controller|Dante Controller
+dante-via|Dante Via
+dante-virtual-soundcard|Dante Virtual Soundcard
+darkline|Darkline
+darkmodebuddy|DarkModeBuddy
+daruma|Daruma
+dash-dash|Dash
+dash|Dash
+dash@6|Dash
+dashcam-viewer|Dashcam Viewer;Dashcam Viewer by Earthshine Software
+data-rescue|
+data-science-studio|Dataiku Data Science Studio
+dataflare|Dataflare
+datagraph|DataGraph
+datagrip|DataGrip
+datasette-desktop|Datasette
+datovka|Datovka
+datweatherdoe|DatWeatherDoe
+davit|Davit
+dawn|Dawn
+dayflow|Dayflow
+db-browser-for-sqlcipher@nightly|DB Browser for SQLCipher Nightly
+db-browser-for-sqlite|DB Browser for SQLite
+db-browser-for-sqlite@nightly|DB Browser for SQLite Nightly
+db-pro|DB Pro
+dbcode|DBCode
+dbeaver-community|DBeaver Community Edition
+dbeaver-enterprise|DBeaver Enterprise Edition
+dbeaverlite|DBeaver Lite Edition
+dbeaverteam|DBeaver Team Edition
+dbeaverultimate|DBeaver Ultimate Edition
+dbgate|DbGate
+dbngin|DBngin
+dbvisualizer|DbVisualizer
+dbvr|dbvr
+dbx|DBX
+dcommander|DCommander
+dcp-o-matic-batch-converter|DCP-o-matic Batch converter
+dcp-o-matic-combiner|DCP-o-matic-combiner
+dcp-o-matic-disk-writer|DCP-o-matic Disk Writer
+dcp-o-matic-editor|DCP-o-matic Editor
+dcp-o-matic-encode-server|DCP-o-matic Encode Server
+dcp-o-matic-kdm-creator|DCP-o-matic KDM Creator
+dcp-o-matic-player|DCP-o-matic Player
+dcp-o-matic-playlist-editor|DCP-o-matic Playlist Editor
+dcp-o-matic|DCP-o-matic
+dcv-viewer|NICE DCV Viewer
+ddnet|DDNet
+ddpm|DDPM;Dell Display and Peripheral Manager
+deadbolt|Deadbolt
+decentr|Decentr
+decimator-ucp|Decimator USB Control Panel
+deckcraft|DeckCraft
+deckset|Deckset
+decrediton|Decrediton
+deepchat|DeepChat
+deeper|Deeper
+deepgit|DeepGit
+deepl|DeepL
+deepseek-harness|DeepSeek Harness
+deezer|Deezer
+default-folder-x|Default Folder X
+default-handler|Default Handler
+defold|Defold
+defold@alpha|Defold
+defold@beta|Defold
+dehelper|Dehelper
+deltachat|Delta Chat
+deltawalker|DeltaWalker
+descript|Descript
+designcraft|DesignCraft
+deskpad|DeskPad
+deskreen|Deskreen
+desktime|DeskTime
+desktop-composer|Desktop Composer
+desktoppr|desktoppr
+desktoputility|DesktopUtility
+detectx-swift|DetectX Swift
+deutschlandgpt|DeutschlandGPT
+devcleaner|DevCleaner
+deviceshelf|DeviceShelf
+devilutionx|DevilutionX
+devin-desktop|Devin Desktop
+devin-desktop@next|Devin Desktop Next (Beta)
+devkinsta|DevKinsta
+devknife|DevKnife
+devonagent|DEVONagent Pro
+devonsphere-express|DEVONsphere Express
+devonthink|DEVONthink
+devpod|DevPod
+devtools|DevTools
+devtoys|DevToys
+devutils|DevUtils
+dexed|Dexed
+dfu-blaster-pro|DFU Blaster Pro
+dhs|Dylib Hijack Scanner
+diagnostics|Diagnostics
+dialpad|Dialpad
+dictionaries|Dictionaries
+diffcode|DiffCode
+diffusionbee|Diffusion Bee
+digicheck-ng|DigiCheck NG
+digiexam|digiexam
+dimble|Dimble
+dingtalk|DingTalk
+dintch|Dintch
+direqual|DirEqual
+diri|diri
+discord|Discord
+discord@canary|Discord Canary
+discord@development|Discord Development
+discord@ptb|Discord PTB
+disk-diet|Disk Diet
+disk-drill|Disk Drill
+disk-expert|Disk Expert
+disk-jockey|Disk Jockey
+diskboard|DiskBoard
+diskcatalogmaker|DiskCatalogMaker
+diskspace|diskspace
+displaperture|Displaperture
+display-pilot|Display Pilot 2
+displaybuddy|DisplayBuddy
+displaylink|DisplayLink USB Graphics Software
+displays|Displays
+distill-web-monitor|Distill Web Monitor
+ditto|Ditto
+diversion-app|Diversion Desktop
+divvy|Divvy
+djstudio|DJ.Studio
+djstudio@next|DJ.Studio Next
+djuced|DJUCED
+djv|DJV
+dmenu-mac|dmenu-mac
+dmg-canvas|DMG Canvas
+dnclient|DNClient
+dnsmonitor|DNSMonitor
+dockdoor-pro|DockDoor Pro
+dockdoor|DockDoor
+docker-desktop|Docker Desktop;Docker Community Edition;Docker CE
+dockey|dockey
+dockfix|DockFix
+dockflow|DockFlow
+dockmate|Dock Mate
+dockside|Dockside
+dockspace|Dockspace
+dockview|DockView;DockView 2
+dockx|DockX
+doll|Doll
+dolphin|Dolphin
+dolphin@dev|Dolphin Dev
+domzilla-caffeine|Caffeine
+donut|Donut Browser
+donut@nightly|Donut Browser Nightly
+doomsday-engine|Doomsday Engine
+dorico|Dorico
+dorso|Dorso
+dosbox-staging-app|DOSBox Staging
+dosbox|DOSBox
+dot|Dot
+dotnet-runtime|.Net Runtime
+dotnet-runtime@preview|.Net Runtime
+dotnet-sdk|.NET SDK
+dotnet-sdk@10|.NET SDK
+dotnet-sdk@8|.NET SDK
+dotnet-sdk@9|.NET SDK
+dotnet-sdk@preview|.NET SDK
+doubao|doubao
+doughnut|Doughnut
+douyin-chat|Douyin Chat
+douyin|Douyin
+downie|Downie
+doxie|Doxie
+doxygen-app|Doxygen
+drata-agent|Drata Agent
+draw-things|Draw Things
+drawbot|DrawBot
+drawio|draw.io Desktop
+drawpen|DrawPen
+dremel-slicer|Dremel DigiLab 3D Slicer
+drivecraft|DriveCraft
+drivedx|DriveDX
+drivethrurpg|DriveThruRPG Library App
+droidcam-obs|DroidCam OBS
+dropbox-dash|Dropbox Dash
+dropbox|Dropbox
+dropbox@beta|Dropbox
+dropdmg|DropDMG
+droplr|Droplr
+droppy|Droppy
+dropshare|Dropshare
+dropshelf|Dropshelf
+dropzone|Dropzone
+drovio|Drovio
+ds4-control|DS4 Control
+duckduckgo|DuckDuckGo
+duefocus|DueFocus
+duet|Duet
+duo-connect|DuoConnect
+duo-desktop|Duo Desktop
+duplicacy-web-edition|Duplicacy Web Edition
+duplicate-annihilator-for-photos|Duplicate Annihilator for Photos
+duplicate-file-finder|Duplicate File Finder
+duplicateaudiofinder|Duplicate Audio Finder
+duplicati|Duplicati
+dusklight|Dusklight
+dwellclick|DwellClick
+dyad|Dyad
+dyalog|Dyalog APL
+dymo-connect|Dymo Connect
+dynobase|Dynobase
+ea|EA App
+eagle|Autodesk EAGLE
+eaglefiler|EagleFiler
+earnapp|EarnApp
+ears|Ears
+easy-move+resize|Easy Move+Resize
+easydevo|EasyDevo
+easydict|Easydict
+easydmg|EasyDMG
+easyeda-pro|EasyEDA Pro
+easyfind|EasyFind
+easymac-cleaner|EasyMac Cleaner
+ebmac|EBMac
+ecamm-live|Ecamm Live
+eclipse-cpp|Eclipse IDE for C/C++ Developers
+eclipse-dsl|Eclipse IDE for Java and DSL Developers
+eclipse-ide|Eclipse IDE for Eclipse Committers
+eclipse-installer|Eclipse Installer;Eclipse IDE installer
+eclipse-java|Eclipse IDE for Java Developers
+eclipse-jee|Eclipse IDE for Java EE Developers
+eclipse-modeling|Eclipse Modeling Tools
+eclipse-php|Eclipse IDE for PHP Developers
+eclipse-platform|Eclipse SDK
+eclipse-rcp|Eclipse for RCP and RAP Developers
+ecodms-client|ecoDMS Client
+eddie|Air VPN;Eddie
+editroom|Editroom
+edrawmind|EdrawMind
+eez-studio|EEZ Studio
+effect-house|TikTok Effect House
+effectcraft|EffectCraft
+egnyte|Egnyte
+ego-lite|ego lite
+egovframedev|eGovFrameDev
+eigent|Eigent
+elan|ELAN
+elasticvue|Elasticvue
+elecom-mouse-util|ELECOM Mouse Assistant
+electerm|electerm
+electron-cash|Electron Cash
+electron-fiddle|Electron Fiddle
+electrum-grs|Electrum-GRS
+electrum-ltc|Electrum-LTC
+electrum|Electrum
+electrumsv|ElectrumSV
+elegoo-slicer|ElegooSlicer
+elektron-overbridge|Overbridge
+element|Element
+element@nightly|Element Nightly
+elemental|elemental
+elemental@6|elemental
+elephas|Elephas
+elephas@beta|Elephas
+elgato-camera-hub|Elgato Camera Hub
+elgato-capture-device-utility|Elgato Capture Device Utility
+elgato-control-center|Elgato Control Center
+elgato-game-capture-hd|Elgato Game Capture HD
+elgato-stream-deck|Elgato Stream Deck
+elgato-studio|Elgato Studio
+elgato-video-capture|Elgato Video Capture
+elgato-wave-link|Elgato Wave Link
+ellipsus|Ellipsus
+elmedia-player|Elmedia Player
+elpass|Elpass
+emacs-app|Emacs
+emacs-app@nightly|Emacs
+emacs-app@pretest|Emacs
+emailchemy|Emailchemy
+emby|Emby
+embyserver|Emby Server
+emclient|eM Client
+emclient@beta|eM Client
+emdash|Emdash
+emeet-studio|EMEET STUDIO
+emeetlink|EMEETLINK
+emmetapp|emmetapp
+empoche|Empoche
+enclave|Enclave
+energiza|Energiza Pro
+enfusegui|EnfuseGUI
+engine-dj|Engine DJ Desktop
+enpass|Enpass
+ente-auth|Ente Auth
+ente|Ente
+entry|entry
+enttec-emu|ENTTEC Emu
+enviouswispr|EnviousWispr
+envkey|EnvKey
+enzymex|EnzymeX
+eobcanka|eObčanka
+epic-games|Epic Games Launcher
+epic|Epic Privacy Browser
+epilogue-playback|Epilogue Playback
+epoccam|EpocCam
+epson-print-layout|Epson Print Layout
+eqmac|eqMac
+equibop|Equibop
+equinox|Equinox
+es-de|ES-DE;EmulationStation Desktop Edition
+eset-cyber-security|ESET Cyber Security
+espanso|Espanso
+esphome-device-builder|ESPHome Device Builder
+espresso|Espresso
+etcher|Etcher
+ethui|ethui
+etrecheckpro|EtreCheck
+eu|IIT Certification
+eudic|Eudic
+eufymake-studio|eufyMake Studio
+eul|eul
+eusamanager|IIT Certification Signature
+ev3-classroom|EV3 Classroom
+eve-online|EVE Online
+evernote|Evernote
+exactscan|ExactScan
+excalidrawz|ExcalidrawZ
+excire-foto|Excire Foto
+excire-search|Excire Search
+executor|Executor
+exelearning|eXeLearning
+exifrenamer|ExifRenamer
+exo|EXO
+expandrive|ExpanDrive
+expo-orbit|Expo Orbit
+expressions|Expressions
+expressscribe|Express Scribe Transcription Software
+extradock|ExtraDock
+f-bar|F-Bar
+fabfilter-micro|FabFilter Micro
+fabfilter-one|FabFilter One
+fabfilter-pro-c|FabFilter Pro-C
+fabfilter-pro-ds|FabFilter Pro-DS
+fabfilter-pro-g|FabFilter Pro-G
+fabfilter-pro-l|FabFilter Pro-L
+fabfilter-pro-mb|FabFilter Pro-MB
+fabfilter-pro-q|FabFilter Pro-Q
+fabfilter-pro-r|FabFilter Pro-R
+fabfilter-saturn|FabFilter Saturn
+fabfilter-simplon|FabFilter Simplon
+fabfilter-timeless|FabFilter Timeless
+fabfilter-twin|FabFilter Twin
+fabfilter-volcano|FabFilter Volcano
+fabric-app|Fabric
+facescreen|FaceScreen
+factory|Factory
+fanny|Fanny
+fantastical|Fantastical
+farrago|Farrago
+fastdmg|FastDMG
+fastmail|Fastmail
+fastmarks|Fastmarks
+fastrawviewer|FastRawViewer
+fastscripts|FastScripts
+fathom|Fathom
+favro|Favro
+fbreader|FBReader
+feather|Feather
+fedistar|fedistar
+feed-the-beast|Feed the Beast
+feedflow|FeedFlow
+feishu|Feishu
+fellow|Fellow
+fender-universal-control|Universal Control
+fenn|Fenn
+ferdium|Ferdium
+ferdium@nightly|Ferdium Nightly
+festnetz-check|Festnetz-Check;Breitbandmessung
+fetch-app|Fetch
+ff-works|ff·Works
+fidelity-trader+|Fidelity Trader+
+fido2-manage|FIDO2.1 Security Key Management Tool
+figcraft|FigCraft
+figma|Figma
+figma@beta|Figma Beta
+file-juicer|File Juicer
+filebot|FileBot
+filefaker|FileFaker
+filefillet|FileFillet
+filemaker-pro|FileMaker Pro
+filemonitor|FileMonitor
+filen|Filen
+filepane|FilePane
+filmcraft|FilmCraft
+filo|FiloMail
+final-fantasy-xiv-online|Final Fantasy XIV
+finbar|Finbar
+finch|Finch
+find-any-file|Find Any File
+find-empty-folders|Find Empty Folders
+find-my-ports|find-my-ports
+finetune|FineTune
+fing|Fing Desktop
+finicky|Finicky
+firealpaca|Fire Alpaca
+firebird-emu|firebird
+firecamp|Firecamp
+firefly-iota-desktop|Firefly
+firefly-shimmer|Firefly Shimmer
+firefox|Mozilla Firefox
+firefox@beta|Mozilla Firefox Beta
+firefox@developer-edition|Mozilla Firefox Developer Edition
+firefox@esr|Mozilla Firefox ESR;Mozilla Firefox Extended Support Release
+firefox@nightly|Mozilla Firefox Nightly
+firestorm|Phoenix Firestorm viewer for Second Life
+fireworks|Fireworks
+firezone|Firezone
+fission|Fission
+fitbit-os-simulator|Fitbit OS Simulator
+fixkey|fixkey
+fl-studio|FL Studio
+flacon|Flacon
+flashspace|FlashSpace
+fldigi|fldigi
+fleet-desktop|Fleet Desktop
+flexoptix|FLEXOPTIX App
+flic|Flic
+flick|Flick
+flickr-uploadr|Flickr Uploadr
+flightgear|FlightGear
+fliqlo|Fliqlo
+flirc|Flirc
+flixtools|OpenSubtitles FlixTools Lite
+flock-app|Flock
+floe|Floe
+floodtide|Floodtide
+floorp|Floorp browser
+flow5|flow5
+flowdown|FlowDown
+flowvision|FlowVision
+flox|flox
+flrig|flrig
+fluent-reader|Fluent Reader
+fluid|Fluid
+fluidvoice|FluidVoice
+fluor|Fluor
+flutterflow|FlutterFlow
+flux-app|f.lux
+fluxdown|FluxDown
+fluxer|Fluxer
+flycut|Flycut
+flyenv|FlyEnv
+flying-carpet|Flying Carpet
+flykey|FlyKey
+fmail3|FMail3
+fman|fman
+fme|FME Form
+focu|Focu
+focus|Focus
+focusany|FocusAny
+focusatwill|Focus@Will
+focused|Focused
+focusrite-control-2|Focusrite Control 2
+focusrite-control|Focusrite Control
+folder-colorizer|Folder Colorizer
+folder-preview-pro|Folder Preview Pro
+folding-at-home|Folding@home
+folding-at-home@beta|Folding@home Client Beta
+foldit|Foldit
+folo|Folo
+folx|Folx
+fontbase|FontBase
+fontcreator|FontCreator
+fontfinagler|Font Finagler
+fontgoggles|FontGoggles
+fontlab|Fontlab
+fontra-pak|Fontra Pak
+fontsmoothingadjuster|Font Smoothing Adjuster
+fontstand|Fontstand
+foobar2000|foobar2000
+foqos|Foqos
+fore-studio-vitals|Vitals
+forecast|Forecast
+forel|Forel
+fork|Fork
+fork@dev|Fork
+forklift|ForkLift
+fotokasten|Fotokasten
+foxglove|Foxglove
+foxit-pdf-editor|Foxit PDF Editor
+foxitreader|Foxit Reader
+foxmail|Foxmail
+fractal-bot|Fractal Bot
+frame0|Frame0
+framer|Framer
+franz|Franz
+frappe-books|Frappe Books
+freac|fre:ac
+fredm-fuse|Fuse for Mac OS X
+free-download-manager|Free Download Manager
+free-podcast-transcription|Free Podcast Transcription
+free-ruler|Free Ruler
+free42-binary|Free42 Binary
+free42-decimal|Free42 Decimal
+freebuff|Freebuff
+freecad|FreeCAD
+freedom|Freedom
+freefilesync|FreeFileSync
+freelens|Freelens
+freelens@nightly|Freelens
+freellmapi|FreeLLMAPI
+freepdf|FreePDF
+freeplane|Freeplane
+freeshow|FreeShow
+freeshow@beta|FreeShow
+freetex|FreeTex
+freeyourmusic|FreeYourMusic
+freeze|Freeze
+frescobaldi|Frescobaldi
+fresh|Fresh
+frhelper|Frhelper
+front|Front
+fs-uae-emulator|FS-UAE
+fs-uae-launcher|FS-UAE Launcher
+fsmonitor|FSMonitor
+fsnotes|FSNotes
+fspy|fSpy
+ftdi-vcp-driver|FTDI VCP Driver
+ftop|ftop
+fujifilm-tether-app|FUJIFILM TETHER APP
+fujifilm-x-raw-studio|FUJIFILM X RAW STUDIO
+funter|Funter
+furtherance|Furtherance
+fuse-t|FUSE-T
+fuse|Fuse Studio;Fuse Open;Fuse Fusetools
+futubull|Futubull;FutuNiuniu
+futubull@legacy|Futubull Legacy For Mac;版富途牛牛 Mac 桌面经典版
+fuwari|Fuwari
+fxfactory|FxFactory
+gallery-remote|Gallery Remote
+gama-jdk|GAMA Platform with embedded JDK
+gama-platform|GAMA Platform
+gamehub|GameHub
+gamemaker|GameMaker
+gamemaker@beta|GameMaker Beta
+gamemaker@lts|
+gamma-control|Gamma Control
+gams|GAMS
+ganttproject|GanttProject
+gaphor|Gaphor
+garagesale|GarageSale
+gargoyle|Gargoyle
+garmin-basecamp|Garmin BaseCamp
+garmin-express|Garmin Express
+gather|Gather Town
+gb-studio|GB Studio
+gcc-aarch64-embedded|GCC ARM Embedded
+gcc-arm-embedded|GCC ARM Embedded
+gcs|gcs
+gdevelop|GDevelop
+geany|Geany
+gearboy|Gearboy
+gearsystem|Gearsystem
+geburtstagschecker|GeburtstagsChecker
+geekbench-ai|Geekbench AI
+geekbench|Geekbench
+geektool|GeekTool
+gemini|Gemini
+geneious-prime|Geneious Prime
+general-software-fresh|Fresh
+genesis-plus|Genesis Plus
+genesys-cloud|Genesys Cloud for macOS
+genoffice|GenOffice
+genymotion|Genymotion
+geoda|GeoDa
+geogebra@5|GeoGebra
+geolibre|GeoLibre Desktop
+geomap|GeoMapApp
+geotag-photos-pro|Geotag Photos Pro
+geotag|GeoTag
+geph|Geph
+gephi|Gephi
+get-api|GetAPI
+get-backup-pro|
+get-iplayer-automator|Get iPlayer Automator
+getoutline|Outline
+gfxcardstatus|gfxCardStatus
+gg|GG
+ghost-browser|Ghost Browser
+ghost-downloader|Ghost Downloader
+ghostex|Ghostex
+ghostpepper|GhostPepper
+ghostty|Ghostty
+ghostty@tip|Ghostty
+ghostvm|GhostVM
+gifox|gifox
+gimp|GIMP;GNU Image Manipulation Program
+gimp@dev|GIMP development version
+git-credential-manager|Git Credential Manager
+gitahead|GitAhead
+gitbutler|GitButler
+gitcomet|GitComet
+gitdifferent|GitDifferent
+gitfiend|GitFiend
+gitfinder|GitFinder
+gitfit|GitFit
+gitfox|Gitfox
+github-copilot-app|GitHub Copilot
+github-copilot-for-xcode|GitHub Copilot for Xcode
+github|GitHub Desktop
+github@beta|GitHub Desktop
+gitify|Gitify
+gitkraken-on-premise-serverless|GitKraken Serverless
+gitkraken|GitKraken
+gitlight|GitLight
+gitup-app|GitUp
+gitx|GitX
+glaze-app|Glaze
+glean|Glean Desktop
+glide-browser|Glide Browser
+glide|Glide
+glkvm|GLKVM
+gloom|Gloom
+gluemotion|GlueMotion
+glyphs|Glyphs
+gnome|Gnome
+gns3|GNS3;Graphical Network Simulator 3
+gnucash|GnuCash
+go2tv|Go2TV
+go64|Go64
+godot-mono|Godot Engine
+godot|Godot Engine
+godot@3|Godot Engine
+godspeed|Godspeed
+gog-galaxy|GOG Galaxy
+goland|Goland
+goldenpassport|GoldenPassport
+gologin|Gologin
+gonhanh|Gõ Nhanh
+goodsync|GoodSync
+google-ads-editor|Google Ads Editor
+google-analytics-opt-out|Google Analytics Opt Out
+google-chrome|Google Chrome
+google-chrome@beta|Google Chrome Beta
+google-chrome@canary|Google Chrome Canary
+google-chrome@dev|Google Chrome Dev
+google-drive|Google Drive
+google-earth-pro|Google Earth Pro
+google-gemini|Gemini
+google-japanese-ime|Google Japanese Input Method Editor
+google-japanese-ime@dev|Google Japanese Input Method Editor
+google-web-designer|Google Web Designer
+gopanda|GoPanda
+gopher64|Gopher64
+gotiengviet|GoTiengViet
+gotomeeting|GoToMeeting
+goxel|Goxel
+gp-connect|GP Connect
+gpg-suite-no-mail|GPG Suite (without GPG Mail)
+gpg-suite-pinentry|GPG Suite Pinentry
+gpg-suite|GPG Suite
+gpg-suite@nightly|GPG Suite Nightly
+gpgfrontend|GpgFrontend
+gplates|GPlates
+gqrx|Gqrx
+gram|Gram
+grammarly-desktop|Grammarly Desktop
+gramps|Gramps
+grandperspective|GrandPerspective
+grandtotal|GrandTotal
+granola|Granola
+graphicconverter|GraphicConverter
+gray|Gray
+grayjay|Grayjay desktop
+green-go-control|Green-GO Control
+greenery|Greenery
+greenfoot|Greenfoot
+greensignal|GreenSignal
+gretl|gretl
+greycard|greycard
+grid|Grid
+gridcraft|GridCraft
+grids|Grids
+gridtracker2|GridTracker2
+grok-bot|Grok Bot
+grok-build-app|Grok Build;Cursor
+groove-omnidialer|Groove OmniDialer
+grs-bluewallet|GRS BlueWallet
+guilded|Guilded
+gureumkim|
+gyazmail|GyazMail
+gyroflow|Gyroflow
+gzdoom|GZDoom
+ha-menu|HA Menu
+hackolade|Hackolade
+hagimimonitordirect|Hagimi Monitor
+halion-sonic|HALion Sonic
+halloy|Halloy
+hammerspoon|Hammerspoon
+hamrs-pro|HAMRS Pro
+hancom-docs|Hancom Docs
+hancom-word|Hacom Word Processor
+handbrake-app|HandBrake
+handy|Handy
+hapigo|HapiGo
+happ|Happ
+happymac|HappyMac
+hark|Hark
+harper-desktop|Harper Desktop
+harvest|Harvest
+hazel|Hazel
+hazeover|HazeOver
+hbuilderx|HBuilderX
+hdfview|HDFView
+hdhomerun|HDHomeRun
+headlamp|Headlamp
+headroom|Headroom
+headset|Headset
+heaven|Heaven Benchmark
+hedy|Hedy AI
+helio|Helio
+helium-browser|Helium
+helo|HELO
+helpwire-operator|HelpWire Operator
+heptabase|Hepta
+herd|Laravel Herd
+herdr-app|Herdr
+hermes-conduit|Hermes Conduit
+hermes-desktop|Hermes Agent Desktop
+heroic|Heroic Games Launcher
+hex-fiend|Hex Fiend
+hey-desktop|HEY
+heynote|Heynote
+hhkb-studio|Happy Hacking Keyboard Studio Keymap Tool
+hhkb|Happy Hacking Keyboard Keymap Tool
+hiarcs-chess-explorer|(Deep) HIARCS Chess Explorer
+hiddenbar|Hidden Bar
+hides|Hides
+hidock|HiDock
+highball|Highball
+highlight-ai|Highlight
+hightop|HighTop
+historyhound|HistoryHound
+hive-app|Hive
+hol-guard|HOL Guard
+holavpn|Hola VPN
+holst|Holst
+home-assistant|Home Assistant
+homebrew-app|Homebrew
+homerow|Homerow
+honto|honto view app;hontoビューアアプリ
+hookmark|Hook
+hop|HOP
+hopper-disassembler|Hopper Disassembler
+hoppscotch-selfhost|Hoppscotch SelfHost
+hoppscotch|Hoppscotch
+hoptodesk|HopToDesk
+hora-calendar|hora Calendar
+hot|Hot
+hotkeyclash|HotkeyClash
+hotovo-aider-desk|AiderDesk
+houdahspot|HoudahSpot
+hovrly|Hovrly
+hp-easy-admin|HP Easy Admin
+hp-easy-start|HP Easy Start
+hstracker|Hearthstone Deck Tracker
+http-toolkit|HTTP Toolkit
+httpie-desktop|HTTPie for Desktop
+hubstaff|Hubstaff
+huggingchat|HuggingChat
+hush|Hush
+hy-rpe2|HY-RPE2
+hype|Tumult Hype
+hyper|Hyper
+hyper@canary|Hyper
+hyperbackupexplorer|HyperBackupExplorer
+hyperconnect|HyperConnect
+hyperframes|HyperFrames
+hyperkey|Hyperkey
+hyperwhisper|HyperWhisper
+hyprmac|HyprMac
+hytale|Hytale
+i1profiler|i1Profiler;Eye-One Profiler;i1Publish
+ia-presenter|iA Presenter
+iaito|iaito
+ibabel|iBabel
+ibackup-viewer|iBackup Viewer
+ibettercharge|iBetterCharge
+ibm-aspera-connect|IBM Aspera Connect
+ibm-cloud-cli|IBM Cloud CLI
+ibm-notifier|IBM Notifier
+ibored|iBored
+icab|iCab
+icanhazshortcut|iCanHazShortcut
+icon-composer|Icon Composer
+icon-shelf|Icon Shelf
+iconchamp|IconChamp
+iconchanger|IconChanger
+iconjar|IconJar
+iconscout|Iconscout
+iconset|Iconset
+idagio|IDAGIO
+ideashell-cn|ideaShell CN
+ideashell|ideaShell
+idevice-pair|idevice_pair
+idrive|iDrive
+iem-plugin-suite|IEM Plug-in Suite
+iexplorer|iExplorer
+igv-desktop|Integrative Genomics Viewer (IGV)
+iina|IINA
+ik-product-manager|IK Product Manager
+iloader|iloader
+ilok-license-manager|iLok License Manager
+image-optimizer|Image Optimizer
+image2icon|Image2Icon
+imageoptim|ImageOptim
+imaging-edge-webcam|Sony Imaging Edge Webcam
+imaging-edge|Sony Imaging Edge Desktop
+imazing-converter|iMazing Converter
+imazing-profile-editor|iMazing Profile Editor
+imazing|iMazing
+imgotv|芒果TV
+impactor|Impactor
+incident-io|incident.io
+incy|INCY
+infinidesk|InfiniDesk
+infinity|Infinity
+infocert-sign|Infocert Sign Desktop International
+inform|Inform
+infra|infra
+inkdrop|Inkdrop
+inkscape|Inkscape
+inkstitch|Inkstitch
+inky|Inky
+inmusic-software-center|inMusic Software Center
+input-source-pro|Input Source Pro
+input0|Input 0
+inputconfig|InputConfig
+insomnia|Insomnia
+insomnia@alpha|Insomnia
+insta360-link-controller|Insta360 Link Controller
+insta360-studio|Insta360 Studio
+insta360-wave-controller|Insta360 Wave Controller
+install-disk-creator|Install Disk Creator
+instantview|SiliconMotion InstantView
+insync|Insync
+integrity|Integrity
+intellidock|IntelliDock
+intellij-idea-oss|IntelliJ IDEA OSS
+intellij-idea|IntelliJ IDEA Ultimate
+intellij-idea@eap|IntelliJ IDEA EAP
+internxt-drive|Internxt Drive
+interviewman|InterviewMan
+intiface-central|Intiface Central
+intune-company-portal|Company Portal
+invisor-lite|Invisor Lite
+invoker|Invoker
+ioquake3|ioquake3
+ios-app-signer|iOS App Signer
+ip-in-menu-bar|IP in menu bar
+ipaverse|ipaverse
+ipfs-desktop|IPFS Desktop
+iplay|iPlay
+ipremoteutility|Flanders IP Remote Utility
+ipsecuritas|IPSecuritas
+iptvnator|IPTVnator
+ipvanish-vpn|IPVanish
+irbis-zen|Zen
+ireal-pro|iReal Pro
+iris|Iris
+iriunwebcam|Iriun
+ishare|ishare
+ishowu-instant|iShowU Instant
+islide|iSlide
+istat-menus|iStats Menus
+istat-menus@5|iStats Menus
+istat-menus@6|iStats Menus
+istat-server|iStat Server
+istatistica-core|iStatistica Core
+istherenet|IsThereNet
+isubtitle|iSubtitle
+itau|Itau
+itch|itch
+iterm2|iTerm2
+iterm2@beta|iTerm2
+iterm2@nightly|iTerm2
+itermai|iTerm2 AI Plugin
+itermbrowserplugin|iTerm2 Browser Plugin
+itermcompanion|iTerm2 Companion Plugin
+itk-snap|ITK-SNAP
+itraffic|itraffic
+itsycal|Itsycal
+itsypad|Itsypad
+itsytv|Itsytv
+itunes-producer|iTunes Producer
+ivacy|Ivacy
+ivideonserver|Ivideon Client
+ivolume|iVolume
+ivpn|IVPN
+izip|iZip
+jabra-direct|Jabra Direct
+jabref|JabRef
+jaikoz|Jaikoz
+jalview|Jalview
+jami|Jami;Savoir-faire Linux Ring
+jamie|Jamie
+jamkazam|JamKazam
+jamovi|jamovi
+jamulus|Jamulus
+jan|Jan
+jandi-statusbar|jandi
+jandi|JANDI
+jasper-app|Jasper
+jayjay|JayJay
+jazzup|JazzUp
+jbrowse|JBrowse
+jclasslib-bytecode-viewer|jclasslib bytecode viewer
+jdk-mission-control|JDK Mission Control
+jedit-omega|Jedit Ω
+jellybeansoup-netflix|Netflix
+jellybox|JellyBox
+jellyfin-media-player|Jellyfin Media Player
+jellyfin|Jellyfin
+jetbrains-air|JetBrains Air
+jetbrains-gateway|jetbrains-gateway
+jetbrains-toolbox|JetBrains Toolbox
+jetdrive-toolbox|JetDrive Toolbox
+jettison|Jettison;St. Clair Software Jettison
+jgrasp|jgrasp
+jiba|JiBA
+jiggler|Jiggler
+jitouch|Jitouch
+jitsi-meet|Jitsi Meet
+jitsi|Jitsi
+jlcone|JLCONE
+jollysfastvnc|JollysFastVNC
+joplin|Joplin
+jordanbaird-ice|Ice
+jordanbaird-ice@beta|Ice
+josm|JOSM
+jottacloud|Jottacloud
+journey|Journey
+jpki|JPKI User Client Software
+jprofiler|JProfiler
+jslegendre-themeengine|ThemeEngine
+json-viewer|JSON Viewer
+jt-bridge|JT-Bridge
+jubler|Jubler
+juice|Juice
+juicy|Juicy
+jukebox|Jukebox
+julia-app|Julia
+julia-app@lts|Julia
+julia-app@nightly|Julia
+jump-desktop-connect|Jump Desktop Connect
+jump-desktop|Jump Desktop
+jumpcloud-password-manager|JumpCloud Password Manager
+jumpcut|Jumpcut
+jumpshare|Jumpshare
+jupyterlab-app|JupyterLab App
+juxtacode|JuxtaCode
+jyutping|Jyutping
+k6-studio|k6 Studio
+k8studio|K8studio
+kactus|Kactus
+kaku|Kaku
+kaleidoscope|Kaleidoscope
+kaleidoscope@2|Kaleidoscope v2
+kaleidoscope@3|Kaleidoscope v3
+kameleo|Kameleo
+kando|Kando
+kap|Kap
+karabiner-elements|Karabiner Elements
+karafun|KaraFun
+karing|Karing
+katalon-studio|Katalon Studio
+kate|Kate
+kde-connect|KDE Connect
+kdenlive|Kdenlive
+kdiff3|KDiff3
+kdocs|
+kdrive|kDrive
+keep-it|Keep It
+keepassxc|KeePassXC
+keepassxc@beta|KeePassXC
+keeper-password-manager|Keeper Password Manager
+keeperdb|KeeperDB
+keepingyouawake|KeepingYouAwake
+keet|keet
+keeweb|KeeWeb
+keka|Keka
+keka@beta|Keka
+kekaexternalhelper|Keka External Helper;KekaDefaultApp
+kero|Kero
+kettu|Kettu
+kextviewr|KextViewr
+key-codes|Key Codes
+keybase|Keybase
+keyboard-cleaner|Keyboard Cleaner
+keyboard-cowboy|Keyboard Cowboy
+keyboard-maestro|Keyboard Maestro
+keyboardcleantool|KeyboardCleanTool
+keyboop|Keyboop
+keycastr|KeyCastr
+keychron-assistant|Keychron Assistant
+keyclu|KeyClu
+keycombiner|KeyCombiner
+keycue|KeyCue
+keyecho|KeyEcho
+keyguard|Keyguard
+keymanager|KeyManager
+keymapp|Keymapp
+keypad-layout|Keypad Layout
+keyscreen|KeyScreen
+keysmith|Keysmith
+keystore-explorer|KeyStore Explorer
+keyty|Keyty
+khua|Khua Player
+kid3|Kid3
+kigb|KiGB
+kilohearts-installer|Kilohearts Installer
+kimi|kimi
+kimis|Kimis
+kindavim|kindaVim
+kindle-comic-converter|Kindle Comic Converter;KCC
+kindle-create|Kindle Create
+kindle-previewer|Kindle Previewer
+kiri|Kiri
+kiro|kiro
+kirocrew|Kiro Crew
+kitty|kitty
+kitty@nightly|kitty-nightly
+kiwi-for-gmail|Kiwi for Gmail
+kiwidesk|KiwiDesk
+kiwix|Kiwix
+kkbox|KKBOX
+kkterm|KKTerm
+klogg|Klogg
+klokki|Klokki
+kmeet|kMeet
+knime|KNIME Analytics Platform
+knockknock|KnockKnock
+kobo|Kobo
+kodelife|KodeLife
+kodi|Kodi
+koe|Koe
+kogiqa|kogiQA
+koharu|Koharu
+komet|Komet
+konica-minolta-bizhub-c750i-driver|Konica Minolta Bizhub C750i/C650i/C360i/C287i/C286i/C4050i/C4000i/C3320i Printer Driver
+konica-minolta-bizhub-c759-c658-c368-c287-c3851-driver|Konica Minolta Bizhub C759/C658/C368/C287/C3851 Series Printer
+kontur-talk|Kontur Talk
+kopiaui|KopiaUI
+kreya|Kreya
+krisp|Krisp
+krita|Krita
+ksnip|ksnip
+kstars|KStars
+kuaitie|kuaitie
+kubecontext|KubeContext
+kubernetic|Kubernetic
+kubetail-app|Kubetail
+kubeterm|Kubeterm
+kugelblitz|Kugelblitz
+kunkun|Kunkun
+kyokan-bob|Bob Wallet
+label-live|Label LIVE
+labplot|LabPlot
+labymod|LabyMod Launcher
+ladybird|Ladybird
+lagrange|Lagrange
+landrop|LANDrop
+langdock|Langdock
+langflow|Langflow Desktop
+languagetool-desktop|LanguageTool for Desktop
+lantern|Lantern
+lap|Lap
+lapce|Lapce
+lark|Lark
+laserpecker-design-space|LaserPecker Design Space
+lasso-app|Lasso
+last-window-quits|Last Window Quits
+lastpass|LastPass
+latest|Latest
+latexit|LaTeXiT
+lattice|Lattice
+launchbar|LaunchBar
+launchcontrol|LaunchControl
+launchie|Launchie
+launchos|LaunchOS
+launchpad-manager|Launchpad Manager
+layout-department|Layout Department
+lazycat|LazyCat
+leader-key|Leader Key
+leapp|Leapp
+lectrote|Lectrote
+ledger-wallet|Ledger Wallet
+leech|Leech
+legcord|Legcord
+lehreroffice|LehrerOffice
+leigod|LeiGod
+lemonade-server|Lemonade Server
+lens|Lens
+letos|Letos
+letter-opener|Letter Opener
+lexicon-dj|Lexicon
+lg-onscreen-control|LG OnScreen Control
+libation|Libation
+libifd-cyberjack|Reiner SCT cyberJack driver
+libndi|libNDI
+libreoffice-still|LibreOffice Still
+libreoffice|LibreOffice
+librepcb|LibrePCB
+librewolf|LibreWolf
+licecap|LICEcap
+licensed-app|Licensed
+liclipse|LiClipse
+lidanglesensor|LidAngleSensor
+lifesize|lifesize
+lightburn|LightBurn
+lightcraft|LightCraft
+lightkey|Lightkey
+lightworks|Lightworks
+linear|Linear
+linearmouse|LinearMouse
+linearmouse@beta|LinearMouse
+lingon-pro|Lingon Pro
+linguax|LinguaX
+linkandroid|LinkAndroid
+linphone|Linphone
+linqpad|LINQPad
+litecoin|Litecoin
+little-snitch|Little Snitch
+little-snitch@5|Little Snitch
+little-snitch@6|Little Snitch
+little-snitch@nightly|Little Snitch
+littlebird|Littlebird
+live-home-3d|Live Home 3D
+livebook|Livebook
+livebook@nightly|Livebook Nightly
+liviable|Liviable
+llama-app|Llama
+llamachat|LlamaChat
+lm-studio-bionic|LM Studio Bionic
+lm-studio|LM Studio
+loading|Loading
+loaf|Loaf
+lobehub|LobeHub
+local-studio|Local Studio
+local|Local
+local@beta|Local Beta
+localcan|LocalCan
+localsend|LocalSend
+localsr|LocalSR
+locationsimulator|LocationSimulator
+lockrattler|Lock Rattler
+locu|Locu
+lody|Lody
+loginputmac|LoginputMac
+logitech-camera-settings|Logitech Camera Settings
+logmein-client|LogMeIn Client
+logos|Logos
+logseq-og|Logseq OG
+logseq|Logseq
+lolgato|Lolgato
+longbridge-pro|Longbridge Pro
+longplay|Longplay
+look|Look
+lookaway|LookAway
+lookin|Lookin
+lookingglassstudio|Looking Glass Studio
+loom|Loom
+loomfy|Loomfy
+loop-messenger|Loop
+loop|Loop
+loopback|Loopback
+loopcraft|LoopCraft
+losslesscut|LosslessCut
+losslessswitcher|LosslessSwitcher
+lotus|Lotus
+loupedeck|Loupdeck
+low-profile|Low Profile
+lrtimelapse|LRTimelapse
+ltspice|LTspice
+ltx-desktop|LTX Desktop
+luanti|Luanti
+ludwig|ludwig
+lulu|LuLu
+lumide|Lumide
+luminance-hdr|Luminance HDR
+lumo|Lumo
+luna-display|Luna Display
+luna-secondary|Luna Secondary
+lunacy|Lunacy
+lunar-client|Lunar Client
+lunar|Lunar
+lunarbar|LunarBar
+lunatask|Lunatask
+luniistore|Luniistore
+luxury-yacht|Luxury Yacht
+lycheeslicer|Lychee Slicer
+lyn|Lyn
+lynx-whiteboard|LYNX Whiteboard by Clevertouch
+lyric-fever|Lyric Fever
+lyrics-master|Lyrics Master
+lyricsfinder|Lyrics Finder
+lyricsx|LyricsX
+m32-edit|M32 Edit
+m3unify|M3Unify
+maa|MAA
+mac-monitor|Mac Monitor
+mac-mouse-fix|Mac Mouse Fix
+mac-mouse-fix@2|Mac Mouse Fix
+mac-performance-monitor|Mac Performance Monitor
+mac-sai|Mac Sai
+macai|macai
+macbreakz|MacBreakZ
+maccy|Maccy
+macdirstat|MacDirStat
+macdive|MacDive
+macdown-3000|MacDown 3000
+macdroid|MacDroid
+mace|MACE;Mac Advanced Compliance Editor
+macforge|MacForge
+macfuse|macFUSE
+macfuse@dev|macFUSE
+macgamestore|MacGameStore
+macgdbp|MacGDBp
+macgesture|MacGesture
+maciasl|MaciASL
+macintoshjs|macintosh.js
+macloggerdx|MacLoggerDX
+macloggerdx@beta|MacLoggerDX
+macmd-viewer|MacMD Viewer
+macmediakeyforwarder|Mac Media Key Forwarder
+macpacker|MacPacker
+macparakeet|MacParakeet
+macpass|MacPass
+macpilot|MacPilot
+macpulse|MacPulse
+macrorecorder|Macro Recorder
+macs-fan-control|Macs Fan Control
+macshot-offline|macshot Offline
+macshot|macshot
+macskk|macSKK
+macsvg|macSVG
+macsymbolicator|MacSymbolicator
+macsyzones|MacsyZones
+mactex-no-gui|MacTeX
+mactex|MacTeX
+mactools|MacTools
+mactoy|Mactoy
+mactracker|Mactracker
+macupdater|MacUpdater
+macusb|macUSB
+macvim-app|MacVim
+macwhisper|MacWhisper
+macwinzipper|MacWinZipper
+macx-dvd-ripper-pro|MacX DVD Ripper Pro
+macx-video-converter-pro|MacX Video Converter Pro
+macx-youtube-downloader|MacX YouTube Downloader
+maczip|MacZip
+maestral|Maestral
+maestri|Maestri
+maestro|Maestro
+magicplot|MagicPlot
+magicquit|MagicQuit
+magnitude|Magnitude
+magpie|magpie
+mail-assistant|Mail Assistant
+mailbird|Mailbird
+mailbutler|Mailbutler
+mailmaster|NetEase Mail Master
+mailmate|MailMate
+mailmate@beta|MailMate
+mailplane|Mailplane
+mailspring|Mailspring
+mailsteward|MailSteward
+mailx|MailX
+maintenance|Maintenance
+makeracam|MakeraCAM
+maltego|Maltego
+malus|Malus
+malwarebytes|Malwarebytes for Mac
+mamp|MAMP
+mangodisk|MangoDisk
+manico|Manico
+manictime|ManicTime
+manila|Manila
+manus-cue|Cue
+manus|Manus
+marathon-2|Marathon 2
+marathon-infinity|Marathon Infinity
+marathon|Marathon
+marginnote|MarginNote
+markdown-preview|Markdown Preview
+marked-app|Marked
+markedit|MarkEdit
+markpad|Markpad
+markright|MarkRight
+markviewer|MarkViewer
+marsedit|MarsEdit
+marta|Marta File Manager
+maru-jan|Maru-Jan
+marvel|Marvel
+marvin|Amazing Marvin
+masscode|massCode
+massreplaceit|MassReplaceIt
+master-pdf-editor|Master PDF Editor
+mate-translate|Mate Translate
+mater|Mater
+material-maker|Material Maker
+materialcraft|MaterialCraft
+mathcha-notebook|Mathcha Notebook
+mathpix-snipping-tool|Mathpix Snipping Tool
+mattermost|Mattermost
+max-messages|MAX Messages
+mbed-studio|Mbed Studio
+mcloud|mcloud
+mcpbundler|MCP Bundler
+mcpsafari|MCPSafari
+mcreator|MCreator
+mdb-accdb-viewer|MDB/ACCDB Viewer
+mdhero|MDHero
+mdrp|Mac DVDRipper Pro
+mds|MDS
+media-center|JRiver Media Center
+media-converter|Media Converter
+mediahuman-audio-converter|MediaHuman Audio Converter
+mediahuman-youtube-downloader|MediaHuman YouTube Downloader
+mediainfo|MediaInfo
+mediamate|MediaMate
+mediathekview|MediathekView
+medibangpaintpro|MediBang Paint Pro
+medis|Medis
+meetily|Meetily
+meetingbar|MeetingBar
+meetingrecorder|MeetingRecorder
+meetmic|MeetMic
+mega|MEGA;Molecular Evolutionary Genetics Analysis
+megacmd-app|MEGAcmd
+megasync|MEGAsync
+meituxiuxiu|meituxiuxiu
+meld-studio|Meld Studio
+meld|Meld for macOS
+mellel|Mellel
+melodics|Melodics
+mem|Mem
+memory-cleaner|Memory Cleaner
+memory-meter-3|Memory Meter 3
+memory|Memory Tracker by Timely
+memoryanalyzer|Eclipse Memory Analyzer
+mendeley-reference-manager|Mendeley Reference Manager
+menu-bar-splitter|Menu Bar Splitter
+menubar-stats|MenuBar Stats
+menubarx|MenubarX
+menumeters|MenuMeters for El Capitan (and later)
+menuwhere|Menuwhere
+meridiem|Meridiem
+merlin-project|Merlin Project
+meru|Meru
+mesh|Mesh
+meshlab|MeshLab
+meta-quest-virtual-display|Meta Quest Virtual Display;Meta Quest Remote Desktop
+meta-vr-developer-hub|Meta VR Developer Hub;Meta Quest Developer Hub
+meta|Meta
+metaimage|MetaImage
+metamer|Metamer
+metarename|MetaRename
+metashape|Agisoft Metashape Standard Edition
+metashapepro|Agisoft Metashape Professional Edition
+metavideo|MetaVideo
+meteorologist|Meteorologist
+mgba-app|mGBA
+mi|mi
+mi@beta|mi
+mia-for-gmail|Mia for Gmail
+miaoyan|MiaoYan
+micro-snitch|Micro Snitch
+microblog|Micro.blog
+microsoft-auto-update|Microsoft Auto Update
+microsoft-azure-storage-explorer|Microsoft Azure Storage Explorer
+microsoft-copilot|Microsoft Copilot
+microsoft-edge|Microsoft Edge
+microsoft-edge@beta|Microsoft Edge Beta
+microsoft-edge@canary|Microsoft Edge Canary
+microsoft-edge@dev|Microsoft Edge Dev
+microsoft-excel|Microsoft Excel
+microsoft-office-businesspro|Microsoft Office BusinessPro
+microsoft-office|Microsoft Office
+microsoft-onenote|Microsoft OneNote
+microsoft-openjdk|Microsoft Build of OpenJDK
+microsoft-openjdk@11|Microsoft Build of OpenJDK
+microsoft-openjdk@17|Microsoft Build of OpenJDK
+microsoft-openjdk@21|Microsoft Build of OpenJDK
+microsoft-openjdk@25|Microsoft Build of OpenJDK
+microsoft-outlook|Microsoft Outlook
+microsoft-powerpoint|Microsoft PowerPoint
+microsoft-remote-help|Microsoft Remote Help
+microsoft-teams|Microsoft Teams
+microsoft-word|Microsoft Word
+middle|Middle
+middleclick|MiddleClick
+middledrag|MiddleDrag
+midi-monitor|MIDI Monitor
+midikeys|MidiKeys
+miditrail|MIDITrail
+midiview|Midi View
+mighty-mike|Mighty Mike
+miktex-console|MiKTeX
+milanote|Milanote
+millie|Millie
+miln-movie-splitter|Miln Movie Splitter
+mimecast|Mimecast for Mac
+mimestream|Mimestream
+mindmac|MindMac
+mindmanager|MindManager
+mindmaster-cn|MindMaster;亿图脑图MindMaster
+mindroom|MindRoom
+mindwtr|Mindwtr
+minecraft-education|Minecraft Education Edition
+minecraft|Minecraft
+mini-program-studio|Mini Program Studio
+mini-vmac|Mini vMac
+minisim|MiniSim
+minitube|Minitube
+miniwol|miniWOL
+minizincide|MiniZincIDE
+minmaxcal|MinMaxCal
+minstaller|mInstaller
+mints|Mints
+mipony|Mipony
+mirai|Mirai
+miro|Miro;RealtimeBoard
+mission-control-plus|Mission Control Plus
+missive|Missive
+mist|Mist
+mister-plimsoll|Mister Plimsoll
+mistral-vibe-app|Mistral Vibe
+mitti|Mitti
+mixed-in-key-live|Mixed In Key Live
+mixed-in-key|Mixed In Key
+mixin|Mixin Messenger Desktop
+mixing-station|Mixing Station
+mixxx|Mixxx
+mixxx@snapshot|Mixxx
+mkvtoolnix-app|MKVToolNix
+mkvtools|MKVtools
+mmex|Money Manager Ex
+mobirise|Mobirise
+mochi-diffusion|Mochi Diffusion
+mochi|Mochi
+mockoon|Mockoon
+mockuuups-studio|Mockuuups Studio
+modern-csv|Modern CSV
+modrinth|Modrinth App
+mole-app|Mole
+molotov|Molotov
+moment|Moment
+monal|Monal
+monal@beta|Monal
+monarch|Monarch
+monero-wallet|Monero Wallet
+monet|Monet
+moneydance|Moneydance
+moneymanager|MoneyManager
+moneymoney|MoneyMoney
+mongodb-compass-isolated-edition|MongoDB Compass Isolated
+mongodb-compass-readonly|MongoDB Compass Readonly
+mongodb-compass|MongoDB Compass
+mongodb-compass@beta|MongoDB Compass
+mongodb-realm-studio|Realm Studio
+mongrel|Mongrel
+monitorcontrol|MonitorControl
+mono-mdk|Mono
+monocle-app|Monocle
+monodraw|Monodraw
+monofocus|MonoFocus
+monokle|Monokle
+monolingual|Monolingual
+monologue|Monologue
+monotype|Monotype Desktop App
+moom|Moom
+moonfin|Moonfin
+moonlight|Moonlight
+moose|moose
+moradownloader|Mora Downloader
+morgen|Morgen
+morisawa-desktop-manager|Morisawa Desktop Manager
+mos|Mos
+mos@beta|Mos
+mosaic|Mosaic
+motion|Motion
+motionik|Motionik
+motrix|Motrix
+motty|Motty
+motu-m-series|Motu M-Series
+mountain-duck|Mountain Duck
+mountmate|MountMate
+mounty|Mounty for NTFS
+mouseless|Mouseless
+mouseless@preview|Mouseless preview channel
+mousepose|Mouseposé
+moves|Moves
+movist-pro|Movist Pro
+mozilla-vpn|Mozilla VPN
+mozregression-gui|mozregression-gui
+mp3gain-express|MP3Gain Express
+mp3tag|Mp3tag
+mp4tools|MP4tools
+mpluginmanager|MPluginManager
+mps|JetBrains MPS
+mqttfx|MQTT.fx
+mqttx|MQTTX
+mrbizarro-phosphene|Phosphene
+msgfiler|MsgFiler
+msty-handy|Msty Handy
+msty|Msty
+mstystudio|Msty Studio
+mtmr|My TouchBar. My rules
+mubu|Mubu
+mucommander|muCommander
+mudlet|Mudlet
+muesli|Muesli
+mujoco|MuJoCo
+mullvad-browser|Mullvad Browser
+mullvad-vpn|Mullvad VPN
+mullvad-vpn@beta|Mullvad VPN
+multi|Multi
+multidock|MultiDock
+multipass|Multipass
+multipatch|MultiPatch
+multitouch|Multitouch
+multiviewer|MultiViewer
+mumu-x|Mumu X
+mumu|Mumu
+mumuplayer|Mumu Player Pro;MuMu模拟器Pro
+munki|Munki
+munkiadmin|MunkiAdmin
+mural|MURAL
+murus|Murus Firewall
+museeks|Museeks
+musescore|MuseScore
+music-decoy|Music Decoy
+music-miniplayer|Music MiniPlayer
+music-presence|Music Presence
+music-remote|Music Remote
+music-widget|Music Widget
+musicbrainz-picard|MusicBrainz Picard
+musictube|Musictube
+musiver|StreamMusic
+muteme|MuteMe
+muzzle|Muzzle
+mweb-pro|MWeb Pro
+mx-power-gadget|Mx Power Gadget
+my-image-garden|Canon My Image Garden
+myagents|MyAgents
+mycard|MyCard
+mylio|Mylio
+mymonero|MyMonero
+mysql-shell|MySQL Shell
+mysqlworkbench|MySQL Workbench
+mysteriumdark|Mysterium VPN
+mythic|Mythic
+name-mangler|Name Mangler
+namechanger|NameChanger
+nani|Nani Translate
+nanoleaf|Nanoleaf Desktop
+nanosaur|Nanosaur
+nanosaur2|Nanosaur II: Hatchling
+nao|nao
+napari|napari
+naps2|NAPS2
+nativ|Nativ
+native-access|Native Access
+naver-whale|NAVER Whale
+navicat-data-modeler-essentials|Navicat Data Modeler Essentials
+navicat-data-modeler|Navicat Data Modeler
+navicat-for-mariadb|Navicat for MariaDB
+navicat-for-mysql|Navicat for MySQL
+navicat-for-oracle|Navicat for Oracle
+navicat-for-postgresql|Navicat for PostgreSQL
+navicat-for-sql-server|Navicat for SQL Server
+navicat-for-sqlite|Navicat for SQLite
+navicat-premium-lite|Navicat Premium Lite
+navicat-premium|Navicat Premium
+navicat-premium@15|Navicat Premium 15
+navigator|Navigator
+navigraph-charts|Navigraph Charts
+navigraph-simlink|Navigraph Simlink
+ndi-tools|NDI Tools
+neat-reader|Neat Reader
+neat|Neat
+neo-network-utility|Neo Network Utility
+neo4j-desktop|Neo4j Desktop
+neodisk|Neodisk
+neofinder|NeoFinder
+neohtop|NeoHtop
+neon-vision-editor|Neon Vision Editor
+neovide-app|Neovide
+nessie-app|Nessie
+nessus|Tenable Nessus
+nestopia|Nestopia
+netbeans|NetBeans IDE
+netbird-app|NetBird
+netdownloadhelpercoapp|Video DownloadHelper Companion App
+neteasemusic|NetEase cloud music
+nethlink|NethLink
+netiquette|Netiquette
+netnewswire|NetNewsWire
+netnewswire@beta|NetNewsWire
+netron|Netron
+netspot|NetSpot
+netviews|NetViews
+network-radar|Network Radar
+network-share-mounter|Network Share Mounter
+network-weather|Network Weather
+nexonplug|Nexon Plug
+nextcloud-office|Nextcloud Office
+nextcloud-talk|Nextcloud Talk Desktop
+nextcloud-vfs|Nextcloud Virtual Files
+nextcloud|Nextcloud
+nextdns-app|NextDNS
+nextpad++|Nextpad++
+nheko|Nheko
+nifty-file-lists|Nifty File Lists
+nifty|Nifty
+niftyman|Niftyman
+nightfall|Nightfall
+nightshade|Nightshade
+nimbalyst|Nimbalyst
+nimble-commander|Nimble Commander
+nimblenote|nimblenote
+ninja-download-manager-ndm|Ninja Download Manager
+nisus-thesaurus|Nisus Thesaurus
+nitro-pdf-pro|Nitro PDF Pro
+nkoda|nkoda
+nod|Nod
+nodebox|NodeBox
+nodeterm|nodeterm
+nomachine-player|NoMachine Player
+nomachine|NoMachine
+nook|Nook
+nordic-nrf-command-line-tools|nRF Command Line Tools
+nordlayer|NordLayer
+nordlocker|NordLocker
+nordpass|NordPass
+nordvpn|NordVPN
+northern-softworks-cache-cleaner|Northern Softworks Cache Cleaner
+nosql-workbench|NoSQL Workbench
+nosqlbooster-for-mongodb|NoSQLBooster for MongoDB
+nostalgiapp|NostalgiApp
+nota|Nota
+notational-velocity|Notational Velocity
+notchi|Notchi
+notebooks|Notebooks
+notepadexe|Notepad.exe
+notes-better|Notes
+notesnook|Notesnook
+notesollama|NotesOllama
+notion-calendar|Notion Calendar
+notion-mail|Notion Mail
+notion|Notion
+noto|Noto
+notomo|Notomo
+notunes|noTunes
+noun-project|Noun Project
+nova|Panic Nova
+novabench|Novabench
+novation-components|Novation Components
+now-tv-player|NOW TV Player
+nozbe|Nozbe
+nperf|nPerf
+nrf-connect|nRF Connect for Desktop
+nteract|nteract
+ntfstool-pro|NTFSTool Pro
+nucleo|Nucleo
+nuclino|Nuclino
+nudge|Nudge
+nugget|Nugget
+numara|Numara
+numi|Numi
+nuphyio|NuPhyIO
+nvalt|nvALT
+nvidia-geforce-now|NVIDIA GeForce NOW
+nvidia-nsight-compute|NVIDIA Nsight Compute
+nvidia-nsight-systems|NVIDIA Nsight Systems
+nvidia-pair|NVIDIA Personal AI Router;PAIR
+nvidia-sync|NVIDIA Sync
+nx-studio|NX Studio
+ob-xf|OB-Xf
+obelisk|Obelisk
+objectivesharpie|Objective Sharpie
+obs|OBS
+obs@beta|OBS
+obscura-vpn|Obscura VPN
+obsidian|Obsidian
+ocenaudio|ocenaudio
+octarine|Octarine
+octo-browser|Octo Browser
+october|October
+odbc-manager|ODBC Manager
+odrive|odrive
+offset-explorer|Offset Explorer;Kafka Tool
+ogdesign-eagle|Eagle
+ohmyshot|OhMyShot
+ok-json|OK JSON
+oka-unarchiver|Oka Unarchiver
+okta-advanced-server-access|Okta Advanced Server Access;ScaleFT
+okta-verify|Okta Verify
+oleafly|Oleafly
+ollama-app|Ollama
+ollamac|Ollamac
+omegat|OmegaT
+omegat@latest|OmegaT 5
+omlx|oMLX
+omni|Omni
+omnidisksweeper|OmniDiskSweeper
+omnifocus|OmniFocus
+omnigent|Omnigent
+omnigraffle|OmniGraffle
+omnioutliner|OmniOutliner
+omniplan|OmniPlan
+omnipresence|OmniPresence
+omnissa-horizon-client|Omnissa Horizon Client
+omniwm|OmniWM
+omniwm@canary|OmniWM Canary
+ondesoft-audiobook-converter|OndeSoft Audible Audiobook Converter
+one-switch|One Switch
+onecast|OneCast
+onedrive|OneDrive
+onekey|OneKey
+onexrayse|OneXray
+onionshare|OnionShare
+onit-sidekick|SideKick
+onlook|Onlook
+only-switch|OnlySwitch
+onlyoffice|ONLYOFFICE
+ontime|Ontime
+onyx|OnyX
+op-studio|OP Studio
+opal-app|Opal
+opal-composer|Opal Composer
+opcode|opcode
+open-data-editor|Open Data Editor
+open-design|Open Design
+open-eid|Open-EID
+open-island|Open Island
+open-science|Open Science
+open-screen-sharing|Open Screen Sharing
+open-video-downloader|Open Video Downloader
+open-webui|Open WebUI
+openaudible|OpenAudible
+openboard|OpenBoard
+opencat|OpenCat
+openchamber|OpenChamber
+openchrom|OpenChrom
+openclaw|OpenClaw
+openclip|OpenClip
+opencloud|OpenCloud Desktop
+opencode-desktop|OpenCode
+opencodex|OpenCodex
+opencomic|OpenComic
+opencore-patcher|OpenCore Legacy Patcher
+opencpn|OpenCPN
+opendisk|OpenDisk
+opendisplay-receiver|OpenDisplay Receiver
+opendisplay|OpenDisplay
+openframe-console|OpenFrame Console
+openhuman|OpenHuman
+openhv|OpenHV
+openin|OpenIn
+openineditor-lite|OpenInEditor-Lite
+openinterminal-lite|OpenInTerminal-Lite
+openinterminal|OpenInTerminal
+openlens|OpenLens
+openlist-app|OpenList Desktop
+openlogi|OpenLogi
+openmtp|OpenMTP
+openpencil|OpenPencil
+openpht|OpenPHT
+openplc-editor|OpenPLC Editor
+openra|OpenRA
+openra@playtest|OpenRA (playtest)
+openrefine|OpenRefine
+openrocket|OpenRocket
+opensc-app|OpenSC
+openscad@snapshot|OpenSCAD
+openscreen|OpenScreen
+openshot-video-editor|OpenShot Video Editor
+openshot-video-editor@daily|OpenShot Video Editor (Daily Build)
+opensong|OpenSong
+opensoundmeter|Open Sound Meter
+opensuperwhisper|OpenSuperWhisper
+openttd|OpenTTD
+openusage|OpenUsage
+openvpn-connect|OpenVPN Connect client
+openwhispr|OpenWhispr
+openwork|OpenWork
+openworker|OpenWorker
+openzfs|OpenZFS on OS X
+opera-air|Opera Air
+opera-gx|Opera GX
+opera|Opera
+opera@beta|Opera Beta
+opera@developer|Opera Developer
+opgg|OP.GG Desktop
+optimage|Optimage
+optimus-player|Optimus Player
+oracle-data-modeler|OracleDataModeler
+oracle-jdk|Oracle Java Standard Edition Development Kit
+oracle-jdk@21|Oracle Java Standard Edition Development Kit
+oracle-jdk@25|Oracle Java Standard Edition Development Kit
+orange|Orange
+orbit|Orbit for Mac
+orbstack|OrbStack
+orcasheets|OrcaSheets
+orcaslicer|Orca Slicer
+orcaslicer@nightly|Orca Slicer Nightly
+orchard|Orchard
+origami-studio|Origami Studio
+orion|Orion Browser
+orka-desktop|Orka Desktop
+orka-vm-tools|Orka VM TOOLS
+orka|Orka CLI
+orka3|Orka3 CLI
+osaurus|Osaurus
+oscar|OSCAR
+oscilloscope|Oscilloscope
+osmates|OSMates
+osquery|osquery
+ossapp|ossapp
+ossia-score|ossia score
+osu|osu!
+osu@tachyon|osu! (tachyon)
+otto-matic|Otto Matic
+otty|Otty
+outerbase-studio|Outerbase Studio Desktop
+outline-manager|Outline Manager
+outline|Outline
+output-factory|Output Factory
+outset|outset
+overflow|Overflow
+overlayed|Overlayed
+oversight|OverSight
+overt|Overt
+overview|Overview
+ovice|ovice
+ovito-pro|OVITO Pro
+ovito|OVITO
+owlocr|OwlOCR
+owncloud|ownCloud
+owocr|OwOCR
+oxideterm|OxideTerm
+p2p-kiwi|p2p.kiwi
+p4v|Perforce Helix Visual Client;P4Merge;P4V
+pacifist|Pacifist
+packages|Packages
+packetproxy|PacketProxy
+packetsender|Packet Sender
+padloc|Padloc
+pagico|Pagico
+paintbrush|Paintbrush
+paintcode|PaintCode
+pairpods|PairPods
+pake-app|Pake
+pale-moon|Pale Moon
+paletro|Paletro
+pallotron-yubiswitch|Yubiswitch
+pallycompanion|Pally Companion
+palmier-pro|Palmier Pro
+pandora|Pandora
+pangolin|Pangolin
+panoply|Panoply netCDF, HDF and GRIB Data Viewer
+paparazzi|Paparazzi!
+paper-design|Paper
+paper|pap.er
+paperback|Paperback
+papercut-mobility-print-client|PaperCut Mobility Print Client
+paperpile|Paperpile
+papers|ReadCube Papers
+paperspace|Paperspace
+paperweight|Paperweight
+paradev|Paradev;Superset
+paragon-camptune|Paragon CampTune
+paragon-extfs|extFS for Mac by Paragon Software
+parallel-code|Parallel Code
+parallels-client|Parallels Client
+parallels-virtualization-sdk|Parallels Virtualization SDK
+parallels|Parallels Desktop
+parallels@18|Parallels Desktop
+parallels@19|Parallels Desktop
+parallels@20|Parallels Desktop
+parallels@26|Parallels Desktop
+paranoia-file-text-encryption|Paranoia File & Text Encryption
+paraview|ParaView
+pareto-security|Pareto Security
+parsec|Parsec
+parsehub|ParseHub
+parsify|Parsify
+paseo|Paseo
+passenger-ide|Passenger
+passepartout|Passepartout
+paste|Paste
+pastebot|Pastebot
+pastebot@2|Pastebot
+pastenow|PasteNow
+patchy|Patchy
+path-finder|Path Finder
+paulxstretch|PaulXStretch
+pcoipclient|Teradici PCoIP Software Client for macOS
+pcsx2|PCSX2
+pd|Pd
+pdf-expert|PDF Expert
+pdf-expert@beta|PDF Expert
+pdf-over|PDF-Over
+pdf-pals|PDF Pals
+pdf-reader-pro|PDF Reader Pro
+pdf-squeezer|PDF Squeezer
+pdfcraft|PdfCraft
+pdfelement-express|PDFelement Express
+pdfelement|Wondershare PDFelement for Mac
+pdfextractor|PDFExtractor
+pdfify|PDFify
+pdfkey-pro|PDFKey Pro
+pdfsam-basic|PDFsam Basic
+pdl|PDL
+pearcleaner|Pearcleaner
+pecunia|Pecunia
+peel|Peel
+pen|Pen
+penc|Penc
+peninsula|Peninsula
+perimeter81|Perimeter 81
+permute|Permute
+perplexity|Perplexity AI
+petal|Petal
+petdex|Petdex
+petrichor|Petrichor
+pgadmin4|pgAdmin4
+pgen|pgen
+philips-hue-sync|Philips Hue Sync
+phocus|Hasselblad Phocus
+phoenix-code|Phoenix Code
+phoenix-slides|Phoenix Slides
+phoenix|Phoenix
+phosphene|Phosphene
+photocraft|PhotoCraft
+photoninja|Photo Ninja
+photosrevive|PhotosRevive
+photostickies|PhotoStickies
+photosweeper-x|PhotoSweeper X
+photosync|PhotoSync Companion
+photozoom-pro|PhotoZoom Pro
+phpstorm|JetBrains PhpStorm
+phtv|PHTV;Precision Hybrid Typing Vietnamese
+physics-101|Physics 101
+pi-roam|Pi Roam
+pia|Pia
+pibar|PiBar
+picfindr|PicFindr
+picgo|PicGo
+pichon|Pichon
+pickle-app|Pickle
+piclist|PicList
+picmal|Picmal
+picoscope|PicoScope
+picoscope@beta|PicoScope beta
+picsart-ai-playground|Picsart AI Playground
+pictogram|Pictogram
+pictureview|Picture View
+picview|PicView
+pieces-os|Pieces OS
+pieces|Pieces
+piezo|Piezo
+pika|Pika
+pika@beta|Pika
+pikpak|PikPak
+pile|Pile
+pimosa|Pimosa
+pinegrow|Pinegrow
+ping-island|Ping Island
+pingid|PingID
+pingnoo|pingnoo
+pingplotter|PingPlotter
+pinta|Pinta
+pinwheel|Pinwheel
+piphero|PiPHero
+pique|Pique
+pitch|Pitch
+pixcake|PixCake
+pixel-shift-combiner|Fujifilm Pixel Shift Combiner
+pixelsnap|PixelSnap
+pixieditor|PixiEditor
+pixpin|PixPin
+plamo-translate|PLaMo Translate;PLaMo翻訳
+plane|Plane
+planet|Planet
+plasticity|Plasticity
+platinum-notes|Platinum Notes
+plaud|Plaud
+playcover-community|PlayCover
+playdate-mirror|Playdate Mirror
+playdate-simulator|Playdate SDK
+playmemories-home|PlayMemories Home
+playonmac|PlayOnMac
+plex-htpc|Plex HTPC
+plex-media-server|Plex Media Server
+plex|Plex
+plexamp|Plexamp
+plezy|Plezy
+plistedit-pro|PlistEdit Pro
+plover|Plover
+plug|Plug
+plugdata|PlugData
+plugdata@nightly|PlugData
+pluginval|pluginval
+pluralplay-flclashx|FlClashX
+plus42-binary|Plus42 Binary
+plus42-decimal|Plus42 Decimal
+pock|Pock
+pocket-bard|Pocket Bard
+pocket-casts|Pocket Casts
+podman-desktop|Podman Desktop
+podolski|Podolski
+podpisuj|Podpisuj
+poe|Poe
+poedit|Poedit
+pokemon-tcg-live|Pokemon Trading Card Game Live
+poker-copilot|Poker Copilot
+pokerstars|PokerStars
+polymail|Polymail
+polypane|Polypane
+pomatez|Pomatez
+pomello|Pomello
+pop-app|Pop
+popchar|PopChar X
+popclip|PopClip
+popo|NetEase POPO
+popsql|PopSQL
+portalbox|PortalBox
+portfolioperformance|Portfolio Performance
+porting-kit|Porting Kit
+portkiller|PortKiller
+portx|portx
+positron|Positron
+post-haste|Post Haste
+postbird|Postbird
+postbox|Postbox
+postgres-app|Postgres
+postico|Postico
+postico@1|Postico 1
+postman-agent|Postman Agent
+postman|Postman
+posture-pal|Posture Pal
+pot|Pot
+power-manager|Power Manager
+power-monitor|Power Monitor
+powerpanel|CyberPower PowerPanel Personal
+powerphotos|PowerPhotos
+powershell@preview|PowerShell
+ppduck|PPDuck
+pppc-utility|PPPC Utility;Privacy Preferences Policy Control Utility
+ppsspp-emulator|PPSSPP
+praat|Praat
+precize|Precize
+preference-manager|Preference Manager
+preferencecleaner|PreferenceCleaner
+preform|PreForm
+prefs-editor|Prefs Editor
+prepros|Prepros
+presentation|Présentation
+presentify|Presentify
+prettyclean|PrettyClean
+pretzel|Pretzel
+prezi-video|Prezi Video
+principle|Principle
+printopia|Printopia
+prism|GraphPad Prism
+prisma-access-browser|Prisma Access Browser
+prisma-studio|Prisma Studio
+prismlauncher|Prism Launcher
+pritunl|Pritunl
+privacynotes|PrivacyNotes
+privadovpn|PrivadoVPN
+privileges|Privileges
+prizmo|Prizmo
+processing|Processing
+processmonitor|ProcessMonitor
+processspy|ProcessSpy
+proclaim|Proclaim
+productive|Productive
+profind|ProFind
+profit|Profit
+programmabletooltip|Programmable Tooltip
+progressive-downloader|Progressive Downloader
+projectlibre|ProjectLibre
+prolific-pl2303|Prolific USB to Serial Cable driver
+pronotes|ProNotes
+propresenter|ProPresenter
+propresenter@beta|ProPresenter
+proscoreboard|ProScoreboard
+protoio-overflow|Overflow
+protokol|protokol
+proton-drive|Proton Drive
+proton-mail-bridge|Proton Mail Bridge
+proton-mail|Proton Mail
+proton-meet|Proton Meet
+proton-pass|Proton Pass
+protonvpn|ProtonVPN
+protopie|ProtoPie
+provideoplayer|ProVideoPlayer
+provisionql|ProvisionQL
+prowritingaid|ProWritingAid
+proxifier|Proxifier
+proxy-audio-device|Proxy Audio Device
+proxybridge|ProxyBridge
+proxygen-app|Proxygen
+proxyman|Proxyman
+prudent|Prudent
+pruneo|Pruneo
+prusaslicer|PrusaSlicer
+prusaslicer@preview|PrusaSlicer Preview
+psiphon-conduit|Psiphon Conduit
+psychopy|PsychoPy
+psysonic|Psysonic
+ptpwebcam|PTP Webcam
+publii|Publii
+publish-or-perish|Harzing Publish or Perish
+pulsar|Pulsar
+pulse-sms|Pulse SMS
+pulse|Pulse
+punkto|Punkto
+purei-play|Play!
+puremac|PureMac
+purevpn|PureVPN
+purge|Purge
+pxplay|PXPlay
+pycharm-oss|PyCharm OSS
+pycharm|PyCharm;PyCharm Professional
+pym-player|PYM Player
+pyzo|Pyzo
+qbserve|Qbserve
+qcad|QCAD
+qctools|QCTools
+qdirstat|QDirStat
+qfinder-pro|Qnap Qfinder Pro
+qflipper|qFlipper
+qgis|QGIS
+qgis@ltr|QGIS LTR
+qgroundcontrol|QGroundControl
+qianwen|qianwen
+qidistudio|QIDI Studio
+qingg|QinggIM
+qlab|QLab
+qlc+|Q Light Controller+
+qlmarkdown|sbarex QLMarkdown
+qmk-toolbox|QMK Toolbox
+qobuz-downloader|Qobuz Downloader
+qobuz|Qobuz
+qoder-cn|Qoder CN
+qoder|Qoder
+qqlive|QQLive;TencentVideo
+qqmusic|QQ音乐
+qqnews|qqnews
+qr-journal|QR Journal
+qspace-pro|QSpace Pro
+qt-creator|Qt Creator
+qt-creator@dev|Qt Creator Dev
+qt-design-studio|Qt Design Studio
+quakenotch|QuakeNotch
+quarto|quarto
+quba|Quba-Viewer
+qudedup-extract-tool|Qnap QuDedup Extract Tool
+querious|
+quickbooks|QuickBooks Desktop
+quicken|Quicken
+quicklook-video|QuickLook Video
+quicksilver|Quicksilver
+quicktune|QuickTune
+quiet-md|Quiet
+quiet|Quiet
+quip|Quip
+quitall|QuitAll
+quitter|Quitter
+quo|Quo
+r-app|R
+r-rig-app|r-rig-app
+radar|Radar
+radial|Radial
+radio-silence|Radio Silence
+radiola|Radiola
+radix|Radix
+raiderio|Raider.io Client
+raindropio|Raindrop.io
+rambox|Rambox
+rancher|Rancher Desktop
+random-mouse-clicker|Random Mouse Clicker
+rapidapi|RapidAPI
+rapidweaver|RapidWeaver
+raspberry-pi-imager|Raspberry Pi Imager
+raven-reader|Raven Reader
+raw-photo-processor|Raw Photo Processor
+rawtherapee|RawTherapee
+ray|Ray
+raycast-agents|Raycast Agents
+raycast-glaze|Glaze
+raycast|Raycast
+rayon|Rayon
+raze|Raze
+razorsql|RazorSQL
+rclone-ui|Rclone UI
+rcloneview|RcloneView
+rcmd|rcmd
+react-native-debugger|React Native Debugger
+reactotron|Reactotron
+read-ai|Read AI
+readdle-spark|Spark
+reader|Readwise Reader
+readest|Readest
+readmoreading|Readmo Reading
+readwise-ibooks|Readwise iBooks
+readyapi|ReadyAPI Desktop
+realtek-rtl815x-ethernet|Realtek RTL815x Ethernet
+realvnc-connect-viewer|RealVNC Connect Viewer
+realvnc-connect|RealVNC Connect
+reamp|re:AMP
+reaper|REAPER
+receipts-space|Receipts Space
+receipts|Receipts
+recents|Recents
+recordly|Recordly
+rectangle-pro|Rectangle Pro
+rectangle|Rectangle
+recut|Recut
+redcine-x-pro|REDCINE-X PRO
+redis-insight|Redis Insight
+redot|Redot Engine
+refine|Refine
+reflect|Reflect Notes
+reflector|Reflector
+reflector@2|Reflector
+reflex-app|Reflex
+rekordbox|rekordbox
+relay|Relay
+remanager|reManager
+remember-the-milk|Remember The Milk
+reminders-menubar|Reminders MenuBar
+remnote|RemNote
+remote-buddy|Remote Buddy
+remote-desktop-manager|Remote Desktop Manager
+remote-wake-up|Remote Wake Up
+remotehamradio|RemoteHamRadio
+remoteviewer|Remote Viewer
+removebg|remove.bg
+removemacai|RemoveMacAI
+renameclick|RenameClick
+renamer|Renamer
+rencal|renCal
+reolink|Reolink Client
+repetier-host|Repetier-Host
+replacicon|Replacicon
+replaywebpage|ReplayWeb.page
+replicator|Replicator
+replit|Replit
+repo-prompt|Repo Prompt
+repobar|RepoBar
+reqable|Reqable
+requestly|Requestly
+rescuetime|RescueTime
+resilio-sync|Resilio Sync
+resolume-arena|Resolume Arena
+resolutionator|Resolutionator
+responsively|Responsively
+restapia|RestApia
+restfox|Restfox
+restic-browser|Restic Browser
+restream-chat|Restream Chat
+retcon|Retcon
+retrace|Retrace
+retro-virtual-machine|Retro Virtual Machine
+retroarch-metal|RetroArch
+retroarch-metal@nightly|RetroArch Metal Nightly
+retroarch|RetroArch
+retrobatch|Retrobatch
+retrospective|Retrospective
+reunion|Reunion
+reveal|Reveal
+reverso|Reverso
+revisionist|Revisionist
+revolver-office|Revolver Office
+revpdf-editor|RevPDF Editor
+rewritebar|RewriteBar
+rex-app|Rex
+rex-app@snapshot|Rex
+rhino-app|Rhinoceros
+ricochet-refresh|Ricochet Refresh
+ricoh-theta|RICOH THETA
+rider|JetBrains Rider
+ridibooks|Ridibooks
+rightfont|RightFont
+ringcentral-classic|RingCentral Classic
+ringcentral|RingCentral
+rio|Rio
+ripcord|Ripcord
+rippling|Rippling
+ripx|RipX
+rive|Rive
+riverscript|RiverScript
+riverside-studio|Riverside Studio
+rivet|Rivet
+rize|Rize
+rnote|Rnote
+roam-research|Roam Research
+roam|Roam
+roaringapps|RoaringApps
+robbietilton-compositor|Compositor
+roblox|Roblox
+robloxstudio|Roblox Studio
+robofont|RoboFont
+roboform|RoboForm
+rocket-chat|Rocket.Chat
+rocket-typist|Rocket Typist
+rocket|Rocket
+rocketman-choices-packager|Rocketman Choices Packager
+rode-central|Rode Central
+rode-connect|Rode Connect
+rode-unify|RØDE Unify
+rode-virtual-channels|RODE Virtual Channels
+rodecaster|RODECaster App
+roku-remote-tool|Roku Remote Tool
+roon|Roon
+roonbridge|Roon Bridge
+roslynpad|RoslynPad
+rotato|Rotato
+rotki|Rotki
+routine|Routine
+rouvy|ROUVY
+rowboat|Rowboat
+rowel|Rowel
+rowmote-helper|Rowmote Helper
+royal-tsx|Royal TSX
+royal-tsx@beta|Royal TSX
+rscode|RSCode
+rstudio|RStudio
+rstudio@daily|RStudio Daily
+rsyncui|RsyncUI
+rubymine|RubyMine
+ruffle|ruffle
+runcat-neo|RunCat Neo
+runelite|RuneLite
+runescape|RuneScape
+runjs|RunJS
+runtimeviewer|RuntimeViewer
+runway|Runway
+rustcast|Rustcast
+rustdesk|RustDesk
+rustgis|RustGIS
+rustrover|RustRover
+ruswitcher|RuSwitcher
+rwts-pdfwriter|RWTS PDFwriter
+sabaki|Sabaki
+sable|Sable
+sabnzbd|SABnzbd
+sacnview|sACNView
+saega|Saega
+safari-technology-preview|Safari Technology Preview
+safe-exam-browser|Safe Exam Browser
+sage|Sage
+sakura|SakuraLauncher
+saleae-logic|Saleae Logic2
+salt|Salt
+sameboy|SameBoy
+sandisk|SANDISK
+sanductor|Sanductor
+sanesidebuttons|SaneSideButtons
+santa|Santa
+satdump|SatDump
+satellite-eyes|Satellite Eyes
+satyrn|Satyrn
+sc-menu|SC Menu
+scansnap-home|ScanSnap Home
+scape|Scape
+scapple|Scapple
+scatter|Scatter
+scene-maestro|Scene Maestro
+scenebuilder|Scene Builder
+scenica-player|Scenica Player
+scidavis|SciDAVis
+scilab|Scilab
+scoot|Scoot
+scrapp|Scrapp
+scratch|Scratch
+screaming-frog-log-file-analyser|Screaming Frog Log File Analyser
+screaming-frog-seo-spider|Screaming Frog SEO Spider
+screen-studio|Screen Studio
+screendrop|Screendrop
+screenflick|Screenflick
+screenflow|ScreenFlow
+screenfocus|ScreenFocus
+screenkite|ScreenKite
+screenmemory|ScreenMemory
+screens-assist|Screens Assist
+screens-connect|Screens Connect
+screenshot-remote|Screenshot Remote
+scribus|Scribus
+scribus@devel|Scribus
+script-debugger|Script Debugger
+script-kit|Script Kit
+scrivener|Scrivener
+scroll-reverser|Scroll Reverser
+scroll|Scroll
+scrolla|Scrolla
+scrub-utility|Scrub
+sculptor|Sculptor
+scummvm-app|ScummVM
+sdformatter|SD Formatter
+sdm|sdm
+sdrmm-app|SDR--;sdrmm
+seadrive|Seadrive
+seafile-client|Seafile Client
+seam-app|Seam
+seamly2d|Seamly2D
+search-browser|Search
+second-life-viewer|Linden Lab Second Life Viewer
+secretive|Secretive
+secure-pipes|Secure Pipes
+securesafe|SecureSafe
+securityspy|SecuritySpy
+seekfast|SeekFast
+segger-embedded-studio|SEGGER Embedded Studio for Arm and RISC-V
+segger-jlink|Segger J-Link Command Line Tools
+segger-ozone|Segger Ozone J-Link Debugger
+sejda-pdf|Sejda PDF Desktop
+selfcontrol|SelfControl
+semeru-jdk-open|IBM Semeru Runtime (JDK) Open Edition
+semeru-jdk-open@11|IBM Semeru Runtime (JDK 11) Open Edition
+semeru-jdk-open@17|IBM Semeru Runtime (JDK 17) Open Edition
+semeru-jdk-open@21|IBM Semeru Runtime (JDK 21) Open Edition
+semeru-jdk-open@25|IBM Semeru Runtime (JDK 25) Open Edition
+semeru-jdk-open@8|IBM Semeru Runtime (JDK 8) Open Edition
+senadevicemanager|Sena Bluetooth Device Manager
+send-anywhere|Send Anywhere
+send-to-kindle|Send to Kindle
+sensei|Sensei
+sensiblesidebuttons|Sensible Side Buttons
+sequel-ace|Sequel Ace
+serial-studio|Serial Studio
+serial|Serial
+server-box|ServerBox
+serverbuddy|ServerBuddy
+serviio|Serviio
+session-manager-plugin|Session Manager Plugin for the AWS CLI
+session|Session
+sessionrestore|SessionRestore
+sessionwatcher|SessionWatcher
+setapp|Setapp
+setshot|SetShot
+sf-symbols|SF Symbols
+sfm|SFM
+shade|Shade
+shadow|Shadow
+shadow@beta|Shadow PC Beta
+shadowsocksx-ng-r|ShadowsocksX-NG-R
+shadowsocksx-ng|
+shadowsocksx|ShadowsocksX
+shapes|Shapes
+shapr3d|Shapr3D
+sharefile|ShareFile
+sharemouse|ShareMouse
+sharepod|Sharepod
+shattered-pixel-dungeon|Shattered Pixel Dungeon
+shearwater-cloud|Shearwater Cloud
+shell360|Shell360
+shellrs|ShellRS
+sherlock-app|Sherlock
+shichizip-zs|ShichiZip ZS
+shichizip|ShichiZip
+shield|Shield
+shift|Shift
+shifty|Shifty
+shimo|Shimo
+shimonote|Shimonote
+shop-different|Apple Store Time Machine
+shortcat|Sproutcube Shortcat
+shortcutor|Shortcutor
+shortwave|Shortwave
+shotcut|Shotcut
+shottr|Shottr
+showmeyourhotkeys|ShowMeYourHotKeys
+showyedge|ShowyEdge
+shureplus-motiv|ShurePlus MOTIV
+shutter-encoder|Shutter Encoder
+sidebarfavorites-manager|SidebarFavorites Manager
+sidenotes|SideNotes
+sidequest|SideQuest
+sidex|SideX
+sigil|Sigil
+sigmaos|SigmaOS
+signal|Signal
+signal@beta|Signal Beta
+signet|Signet
+silentknight|SilentKnight
+silhouette-studio|Silhouette Studio
+silicon-app|Silicon
+siliconscope|SiliconScope
+silkypix-developer-studio-se|
+silnite|silnite
+silo|Silo
+sim-daltonism|Sim Daltonism
+sim-genie|Sim Genie
+simple-comic|Simple Comic
+simple-web-server|Simple Web Server
+simpledemviewer|SimpleDEMViewer
+simplemind|SimpleMind
+simplenote|Simplenote
+simpletex|SimpleTex
+simplex|SimpleX Chat
+simplysign|SimplySign Desktop
+sina-finance|Sina Finance
+singlebox|Singlebox
+singlecrystal|SingleCrystal
+sip-app|Sip
+sipgate-softphone|Sipgate Softphone
+sipgate|sipgate
+sirimote|SiriMote
+sitala|Sitala
+sitesucker-pro|SiteSucker Pro
+sixtyforce|sixtyforce
+siyuan|SiYuan
+sizeup|SizeUp
+sizzy|Sizzy
+sjmcl|SJMCL
+sketch|Sketch
+sketch@beta|Sketch
+skills-manager|Skills Manager
+skim|Skim
+skint|Skint
+sky|Sky
+skyfall|Skyfall
+slab|Slab
+slack|Slack
+slack@beta|Slack
+slashy|Slashy
+sleek-app|sleek
+sleep-aid|Sleep Aid
+slicer|3D Slicer
+slidepad|Slidepad
+slidepilot|SlidePilot
+slideshower|Slideshower for macOS
+slippi-dolphin|Slippi
+slite|Slite
+sloth|Sloth
+smallstepagent|Smallstep Agent
+smart-converter-pro|Smart Converter Pro
+smartgit|SmartGit
+smartgit@preview|SmartGit
+smartreporter-free|SMARTReporter Free
+smartsheet|Smartsheet
+smartsvn|SmartSVN
+smartsynchronize|SmartSynchronize
+smcfancontrol|smcFanControl
+smcfancontrol@beta|smcFanControl
+smoothcapture|Smooth Capture;SmoothCapture
+smoothcsv|SmoothCSV
+smoothscroll|SmoothScroll
+smooze-pro|Smooze Pro
+sms-plus|SMS Plus
+smultron|Smultron
+snagit|Snagit
+snapline|Snapline
+snapmaker-luban|Snapmaker Luban
+snapmaker-orca|Snapmaker Orca
+snapmotion|SnapMotion
+snapndrag|SnapNDrag
+snapzy|Snapzy
+snes9x|Snes9x
+snipaste|Snipaste
+snippety|Snippety
+snowflake-odbc|Snowflake ODBC Driver
+snowflake-snowsql|SnowSQL
+snowhush|Snowhush
+snug|Snug
+socialstream|Social Stream;Social Stream Ninja
+sococo|Sococo
+sodamusic|SodaMusic
+sofa-server|Sofa
+softmaker-freeoffice|SoftMaker FreeOffice
+softorino-youtube-converter|Softorino YouTube Converter
+softraid|SoftRAID
+softube-central|Softube Central
+sokim|SokIM
+sol|Sol
+solidcraft|SolidCraft
+solidtime|solidtime
+solvespace|SolveSpace
+songkong|SongKong
+sonic-lineup|Sonic Lineup
+sonic-pi|Sonic Pi
+sonic-visualiser|Sonic Visualiser
+sonic3air|Sonic 3 A.I.R.
+sonobus|SonoBus
+sononym|Sononym
+sonos-s1-controller|Sonos S1
+sonos|Sonos S2
+sony-ps-remote-play|PS Remote Play
+soothe2|Soothe 2
+soqlxplorer|SoqlXplorer
+soulseek|Soulseek
+soulver|Soulver
+sound-control|Sound Control
+sound-siphon|SoundSiphon
+sound-studio|Sound Studio
+soundanchor|SoundAnchor
+soundcraft|SoundCraft
+soundsource|SoundSource
+soundsource@test|SoundSource
+soundtoys|Soundtoys
+sourcegit|SourceGit
+sourcenote|SourceNote
+sourcetree|Atlassian SourceTree
+sourcetree@beta|Atlassian Sourctree
+sozoro|Sozoro
+space-capsule|Space Capsule
+space-rabbit|Space Rabbit
+spacedrive|Spacedrive
+spacejump|SpaceJump
+spacelauncher|SpaceLauncher
+spaceman|Spaceman
+spacewalker|SpaceWalker
+spamsieve|SpamSieve
+spark-app|Spark
+sparkplate|Sparkplate
+sparrow|Sparrow Bitcoin Wallet
+sparsity|Sparsity
+spatterlight|Spatterlight
+specter|Specter
+spectra-app|Spectra
+spectrolite|Spectrolite
+speechify-voice-ai|Speechify AI Assistant
+speedcrunch|SpeedCrunch
+speedify|Speedify
+spencer|Spencer
+spike|Lego SPIKE
+spires|spires
+spitfire-audio|Spitfire Audio
+splashtop-business|Splashtop Business
+splashtop-personal|Splashtop Personal
+splashtop-streamer|Splashtop Streamer
+splayer|SPlayer
+splice|Splice
+spline|Spline
+spokenly|Spokenly
+spotify|Spotify
+spotmenu|SpotMenu
+springtoolsforeclipse|Spring Tools for Eclipse
+spundle|spundle
+spybuster|SpyBuster
+spyder|Spyder
+sqlectron|Sqlectron
+sqleditor|SQLEditor
+sqlitemanager|SQLiteManager
+sqlpro-for-mssql|SQLPro for MSSQL
+sqlpro-for-mysql|SQLPro for MySQL
+sqlpro-for-postgres|SQLPro for Postgres
+sqlpro-for-sqlite|SQLPro for SQLite
+sqlpro-studio|SQLPro Studio
+squash|squash
+squeak|Squeak
+squidman|SquidMan
+squirrel-app|Squirrel
+ssdreporter-free|SSDReporter Free
+ssh-config-editor|SSH Config Editor
+sshfs-mac|SSHFS
+ssl-360|SSL 360
+ssl-download-manager|SSL Download Manager
+stability-matrix|Stability Matrix
+stablebar|StableBar
+stack|STACK
+stand|Stand
+standard-notes|Standard Notes
+starnet2|starnet2
+start|START
+startupfolder|Startup Folder
+staruml|StarUML
+stash|Stash
+stashcat|Stashcat
+stashpad|Stashpad
+stationtv-link|StationTV® Link
+stats|Stats
+status-trio|Status Trio
+status|Status
+stay|Stay
+steam|Steam
+steelseries-gg|
+steermouse|SteerMouse
+steinberg-activation-manager|Steinberg Activation Manager
+steinberg-library-manager|Steinberg Library Manager
+steinberg-mediabay|Steinberg MediaBay
+stellarium|Stellarium
+stencil-tern|Tern
+stillcolor|Stillcolor
+stirling-pdf|Stirling PDF
+stockbit|Stockbit
+stoplight-studio|Stoplight Studio
+storyboarder|Wonder Unit Storyboarder
+strata-files|Strata Files
+stratoshark|Stratoshark
+strawberry|Strawberry
+streamlabs|Streamlabs Desktop
+stremio|Stremio
+stremio@beta|Stremio
+stremioservice|Stremio Service
+stringz|Stringz
+strongvpn|StrongVPN
+structuredlogviewer|Structured Log Viewer
+studio-3t-community|Studio 3T Community Edition
+studio-3t|Studio 3T
+studiolink|Studio Link Standalone
+subethaedit|SubEthaEdit
+subler|Subler
+sublime-merge|Sublime Merge
+sublime-merge@dev|Sublime Merge
+sublime-text|Sublime Text
+sublime-text@dev|Sublime Text
+submariner|Submariner
+subsurface|Subsurface
+subtitle-edit|Subtitle Edit
+subtitle-studio|Subtitle Studio
+sunlogincontrol|SunloginControl
+sunsama|Sunsama
+supacode|supacode
+supasidebar|SupaSidebar
+supaterm|Supaterm
+super-productivity|Super Productivity
+supercollider|SuperCollider
+superduper|SuperDuper!
+superhuman-docs|Superhuman Docs
+superhuman|Superhuman
+superkey|Superkey
+superlist|Superlist
+supernotes|Supernotes
+supertab|SuperTab
+supertuxkart|SuperTuxKart
+superwhisper|Superwhisper
+support|Support App
+supportcompanion|Support Companion
+supremo|Supremo
+surfshark|Surfshark
+surge-xt|Surge XT
+surge|Surge
+surge@4|Surge
+suspicious-package|Suspicious Package
+suuntodm5|Suunto DM5
+suzuri|Suzuri
+svp|
+swama|Swama
+sweet-home3d|Sweet Home 3D
+swi-prolog-app|SWI-Prolog
+swift-im|Swift
+swift-publisher|Swift Publisher
+swift-quit|Swift Quit
+swift-shift|Swift Shift
+swiftbar|SwiftBar
+swiftcord|Swiftcord
+swiftdialog|swiftDialog
+swiftformat-for-xcode|SwiftFormat for Xcode
+swiftplantumlapp|SwiftPlantUMLApp
+swiftpm-catalog|SwiftPM Catalog
+swinsian|Swinsian
+swish|Swish
+switch|Switch Audio Converter
+switchbar|Switchbar
+switchhosts|SwitchHosts
+switchresx|SwitchResX
+switchy|Switchy
+sxitch|Sxitch
+synalyze-it-pro|Synalyze It! Pro
+sync-my-l2p|Sync-my-L2P
+sync|Sync
+syncmate|SyncMate
+syncovery|Syncovery
+syncroom|SYNCROOM
+syncthing-app|Syncthing
+synology-chat|Synology Chat
+synology-drive|Synology Drive
+synology-image-assistant|Synology Image Assistant
+synology-note-station-client|Synology Note Station Client
+synology-surveillance-station-client|Synology Surveillance Station Client
+synologyassistant|Synology Assistant
+syntax-highlight|Syntax Highlight
+synthesia|Synthesia
+sys-pc-tool|SYS PC Tool
+sysex-librarian|SysEx Librarian
+systhist|SystHist
+t3-code|T3 Code
+t3-code@nightly|T3 Code Nightly
+tab-finder|Tab Finder
+tabby|Tabby;Terminus
+table-tool|Table Tool
+tableau-prep|Tableau Prep;Tableau Prep Builder
+tableau-public|Tableau Public
+tableau-reader|Tableau Reader
+tableau|Tableau Desktop
+tablecruncher|Tablecruncher
+tableflip|TableFlip
+tableplus|TablePlus
+tablepro|TablePro
+tabletist|Tabletist
+tabtab|TabTab
+tabula|Tabula
+tabularis|Tabularis
+tabularis@nightly|Tabularis Nightly
+taccy|Taccy
+tactile|Tactile
+tad|Tad
+tag-app|Tag
+tageditor|Tag Editor
+tagspaces|TagSpaces
+tailscale-app|Tailscale
+tal-drum|TAL-Drum
+tally-arbiter|TallyArbiter
+talon|Talon
+tamery|Tamery
+tana|Tana
+tandem|Tandem
+taobao|taobao
+tap-forms|Tap Forms 5
+taperlabs-shadow|Shadow
+taphouse|Taphouse
+tapmap|TapMap
+tartelet|Tartelet
+task-manager-tmog|Task Manager TMOG
+taskade|Taskade
+taskbar|Taskbar
+taskexplorer|TaskExplorer
+taskpaper|TaskPaper
+tastytrade|tastytrade
+tauon|Tauon
+tauritavern|TauriTavern
+tavotto|Tavotto
+tcp-viewer|TCP Viewer
+tdr-kotelnikov|TDR Kotelnikov
+tdr-molotok|TDR Molotok
+tdr-nova|TDR Nova
+tdr-prism|TDR Prism
+tdr-vos-slickeq|TDR VOS SlickEQ
+teacode|TeaCode
+teambition|Teambition
+teamspeak-client|TeamSpeak Client
+teamviewer-host|TeamViewer Host
+teamviewer-quickjoin|TeamViewer QuickJoin;TeamViewer QJ
+teamviewer-quicksupport|TeamViewer QuickSupport;TeamViewer QS
+teamviewer|TeamViewer
+teamviewermeeting|TeamViewerMeeting
+teensy|Teensy
+telari|Telari
+telegram-a|Telegram A
+telegram-desktop|Telegram Desktop
+telegram-desktop@beta|Telegram Desktop
+telegram|Telegram for macOS
+telegram@beta|Telegram for macOS
+teleport-connect|Teleport Connect
+teleport-suite|Teleport
+tella|Tella
+temurin|Eclipse Temurin Java Development Kit
+temurin@11|Eclipse Temurin 11
+temurin@17|Eclipse Temurin Java Development Kit
+temurin@21|Eclipse Temurin 21
+temurin@25|Eclipse Temurin 25
+temurin@8|Eclipse Temurin 8
+tenable-nessus-agent|Tenable Nessus Agent
+tencent-lemon|Tencent Lemon Cleaner
+tencent-meeting|Tencent Meeting
+tencent-ugit|UGit
+tencent-yingyongbao|
+tendedero|Tendedero
+tentacle-sync-studio|Tentacle Sync Studio
+terax|Terax
+termius|Termius
+termius@beta|Termius Beta
+termora|Termora
+testfully|Testfully
+tev|tev
+tex-live-utility|TeX Live Utility
+texifier|Texifier
+texmacs|GNU TeXmacs
+texpile|Texpile
+texshop|TeXShop
+textbuddy|TextBuddy
+textexpander|TextExpander
+textgrabber2|TextGrabber2
+textmate|TextMate
+textream|Textream
+textsniper|TextSniper
+textual|Textual
+texturecraft|TextureCraft
+texturepacker|TexturePacker
+textus|Textus
+tg-pro|TG Pro
+thaw|Thaw
+thaw@beta|Thaw
+the-archive-browser|The Archive Browser
+the-archive|The Archive
+the-battle-for-wesnoth|The Battle for Wesnoth
+the-clock|The Clock
+the-unarchiver|The Unarchiver
+thebrain|TheBrain
+thebrowsercompany-dia|Dia
+thecommander|TheCommander
+thedesk|TheDesk
+theiaide|TheiaIDE
+thelowtechguys-cling|The low-tech guys Cling
+there|There
+thetimemachinemechanic|The Time Machine Mechanic;T2M2
+thingsmacsandboxhelper|Things Helper
+thinkrail|ThinkRail
+thinlinc-client|ThinLinc
+thonny|Thonny
+thor|Thor
+thorium|Thorium Reader
+thoughtdag|ThoughtDAG
+threat-dragon|Threat Dragon
+threema-work|Threema Work
+threema-work@beta|Threema Work
+threema|Threema
+threema@beta|Threema
+ths|Straight Flush
+thumbhost3mf|ThumbHost3mf
+thumbsup|ThumbsUp
+thunder|Thunder
+thunderbird|Mozilla Thunderbird
+thunderbird@beta|Mozilla Thunderbird Beta
+thunderbird@daily|Mozilla Thunderbird Daily
+thunderbird@esr|Mozilla Thunderbird ESR;Mozilla Thunderbird Extended Support Release
+ti-connect-ce|TI Connect™ CE
+ti-smartview-ce-for-the-ti-84-plus-family|TI SmartView CE Emulator Software for the TI-84 Plus Family
+tickernotch|TickerNotch
+ticktick|TickTick
+tidal|TIDAL
+tiger-trade|Tiger Trade
+tigervnc|TigerVNC
+tight-studio|Tight Studio
+tikz-editor|TikZ Editor
+tiled|Tiled
+tiles|Sempliva Tiles
+time-messenger|Time
+time-out|Time Out
+time-sink|Time Sink
+timecamp|TimeCamp
+timelane|Timelane
+timemachineeditor|TimeMachineEditor
+timemachinestatus|TimeMachineStatus
+timemator|Timemator
+timescribe|TimeScribe
+timeular|Timeular
+timing|Timing;Timing 2
+tinderbox|Tinderbox
+tine|Tine
+tinkerwell|Tinkerwell
+tint|Tint
+tiny-player|Tiny Player for Mac
+tiny-shield|Tiny Shield
+tinycast|Tinycast
+tinycast@beta|Tinycast Beta
+tinyhand|TinyHand
+tinymediamanager|tinyMediaManager
+tiptoi-manager|tiptoi Manager
+tldraw|tldraw office
+tldv|tl dv
+tm-error-logger|TM Error Logger
+tmpdisk|TmpDisk
+tnas-pc|TNAS PC
+tnefs-enough|TNEF's Enough
+tng-digital-mini-program-studio|TnG Digital Mini Program Studio
+to-audio-converter|To Audio Converter
+todoist-app|Todoist
+tofu|Tofu
+token-monitor|Token Monitor
+tolaria|Tolaria
+tone3000|TONE3000
+toneprint|TonePrint
+toolhive-studio|ToolHive
+toolreleases|ToolReleases
+toontown-rewritten|Toontown Rewritten;Toontown Launcher
+topaz-gigapixel|Topaz Gigapixel
+topaz-photo|Topaz Photo
+topaz-video|Topaz Video
+topcat|TOPCAT
+topnotch|TopNotch
+tor-browser|Tor Browser
+tor-browser@alpha|Tor Browser
+torguard|TorGuard
+toshiba-color-mfp|Toshiba ColorMFP Drivers
+touch-portal|Touch Portal
+touchdesigner|Derivative TouchDesigner
+touchosc-bridge|TouchOSC Bridge
+touchosc-editor|TouchOSC Editor
+touchosc|touchosc
+touchswitcher|TouchSwitcher
+tourbox-console|TourBox Console
+tower|Tower
+tpvirtual|TrainingPeaks Virtual
+tqsl|Trusted QSL
+tradingview|TradingView Desktop
+trae-cn|Trae CN
+trae|Trae
+trailer|Trailer
+trainerroad|TrainerRoad
+transcribe|Transcribe!
+transcribex|TranscribeX
+transfer|Transfer
+transmission|Transmission
+transmission@beta|Transmission
+transmit|Transmit
+transnomino|Transnomino
+transocks|Transocks
+tree-outliner|Tree Outliner
+treeviewer|TreeViewer
+tresorit|Tresorit
+trex|TRex
+trezor-bridge-app|TREZOR Bridge
+trezor-suite|TREZOR Suite
+trickster|Trickster
+triggerflo|TriggerFlo
+trilium-notes|TriliumNext Notes
+trim-enabler|Trim Enabler
+trimmy|Trimmy
+triplecheese|Triple Cheese
+tripmode|TripMode
+trivial|Trivial
+tropy|Tropy
+truhu|TruHu
+tuna|Tuna
+tunarr|tunarr
+tunein|TuneIn
+tuneinstructor|Tune•Instructor
+tunetag|TuneTag
+tungsten-edge|Tungsten Edge
+tunnelbear|TunnelBear
+tunnelblick|Tunnelblick
+tunnelblick@beta|Tunnelblick
+tuple|Tuple
+turbo-boost-switcher|Turbo Boost Switcher
+turbotax-2024|TurboTax 2024
+turbovnc-viewer|TurboVNC
+tuta-mail|Tuta Mail
+tutti|Tutti
+tuxera-ntfs|Tuxera NTFS
+twake|Twake Desktop
+twine-app|Twine
+twingate|Twingate
+twist|Twist
+twobird|Twobird
+twonkyserver|Twonky Server
+tyme|Tyme
+typeface|Typeface
+typefully|Typefully
+typeit4me|TypeIt4Me
+typeless|Typeless
+typewhisper|TypeWhisper
+typinator|Typinator
+typora|Typora
+typora@dev|Typora
+ua-connect|UA Connect
+ua-midi-control|UA Midi Control
+ubar|uBar
+ubersicht|Übersicht
+uefitool|UEFITool
+ugg|U GG
+uhk-agent|Ultimate Hacking Keyboard Agent;UHK Agent
+ui-tars|UI-TARS Desktop
+ukelele|Ukelele
+ulaa|Ulaa Browser
+ulbow|Ulbow
+ultdata|UltData
+ultimaker-cura|UltiMaker Cura;Cura
+unblocked|Unblocked
+unclack|Unclack
+unclutter|Unclutter
+understand|SciTools Understand
+ungoogled-chromium|Ungoogled Chromium
+uniclipboard|UniClipboard
+unicodechecker|UnicodeChecker
+unifi-identity-endpoint|UniFi Identity Endpoint
+unifi-identity-enterprise|UniFi Identity Enterprise
+unified-remote|Unified Remote
+uninstallpkg|UninstallPKG
+unipro-ugene|Ugene
+unite|Unite
+unity-hub|Unity Hub
+unity-hub@beta|Unity Hub
+unity-ios-support-for-editor|Unity iOS Build Support
+unity-version-control|Unity Version Control;Unity VCS;UVCS
+unity-webgl-support-for-editor|Unity WebGL Build Support
+unity-windows-support-for-editor|Unity Windows (Mono) Build Support
+unity|Unity Editor
+universal-media-server|Universal Media Server
+unnaturalscrollwheels|UnnaturalScrollWheels
+unpkg|unpkg
+unraid-usb-creator|Unraid USB Creator
+unshaky|Unshaky
+unsloth|Unsloth Desktop
+updatest|Updatest
+updf|UPDF
+upload-remote|Upload Remote
+upscayl|Upscayl
+usage-app|Usage
+usb-overdrive|USB Overdrive
+usenapp|Usenapp
+usmart-trade|uSMART Trade
+utm|UTM
+utm@beta|UTM
+utools|uTools
+utterly|Utterly
+uu-booster|UU Booster
+uuremote|UU Remote;网易UU远程
+vagrant-vmware-utility|Vagrant VMware Utility
+vagrant|Vagrant
+valhalla-freq-echo|Valhalla Freq Echo
+valhalla-space-modulator|Valhalla Space Modulator
+valhalla-supermassive|Valhalla Supermassive
+valkey-admin|Valkey Admin
+vallum|Vallum
+vamiga|vAmiga
+vanilla|Vanilla
+vapor-app|VAPOR
+vb-cable|VB-CABLE Virtual Audio Device
+vbrokers|VBrokers
+vcam|VCam
+vcamapp|VCam
+vcmi|VCMI
+vcv-rack|VCV Rack
+vectorcraft|VectorCraft
+veepn|VeePN
+velaterm|VelaTerm
+vellum|Vellum
+veracrypt-fuse-t|VeraCrypt Fuse-T
+veracrypt|VeraCrypt
+vernier-graphical-analysis|Vernier Graphical Analysis
+vernier-instrumental-analysis|Vernier Instrumental Analysis
+vernier-spectral-analysis|Vernier Spectral Analysis
+vero|VERO
+versatility|Versatility
+versions|Versions
+vesktop|Vesktop
+vesta|VESTA
+vezer|Vezér
+viable|Viable
+viables|ViableS
+vibe-island|Vibe Island
+vibe-notch|Vibe Notch
+vibeproxy|VibeProxy
+viber|Viber
+vibetunnel|VibeTunnel
+vicinae|Vicinae
+videoduke|VideoDuke
+videofusion|VideoFusion;Jianying Pro
+vidl|ViDL for Mac
+vienna-assistant|Vienna Assistant
+vienna|Vienna
+vimcal|Vimcal
+vimr|VimR
+vimy|Vimy
+vip-access|Symantec VIP Access
+virtual-desktop-streamer|Virtual Desktop Streamer
+virtualbox|Oracle VirtualBox
+virtualbox@beta|Oracle VirtualBox
+virtualbuddy|VirtualBuddy
+virtualbuddy@beta|VirtualBuddy
+virtualc64|VirtualC64
+virtualdj|VirtualDJ
+virtualgl|VirtualGL
+virtualhere|VirtualHere
+virtualhereserver|VirtualHereServer
+viscosity|Viscosity
+visit|VisIt
+viso|Viso
+visual-studio-code|Microsoft Visual Studio Code;VS Code
+visual-studio-code@insiders|Microsoft Visual Studio Code Insiders;VS Code Insiders
+visualboyadvance-m|Visual Boy Advance - M
+visualdiffer|VisualDiffer
+visualvm|VisualVM
+vitalsource-bookshelf|VitalSource Bookshelf
+vitamin-r|Vitamin-R
+vivaldi|Vivaldi
+vivaldi@snapshot|Vivaldi Snapshot
+vivid-app|Vivid
+viz|Viz
+vk-calls|VK Calls
+vk-messenger|VK Messenger
+vlc-setup|VLC Remote Setup Helper
+vlc|VLC media player
+vlcstreamer|VLC Streamer
+vmlx|vMLX
+vmpal|VMPal
+vnc-server|Real VNC Server
+vocaster-hub|Vocaster Hub
+vocevista-basic|VoceVista Basic
+vocevista-pro|VoceVista Pro
+vocevista-video|VoceVista Video
+voiceink|VoiceInk
+voicemod|Voicemod
+voicenotes|Voicenotes
+voicepeak|VOICEPEAK
+void|Void
+voiden|Voiden
+voiden@beta|Voiden Beta
+volanta|Volanta
+volume-control|Volume Control
+volumehud|volumeHUD
+voodoopad|VoodooPad
+voov-meeting|VooV Meeting;Tencent Meeting International Version
+vorssaint|Vorssaint
+vorta|Vorta
+vox|VOX
+vpn-tracker-365|VPN Tracker 365
+vrampro|VRAM Pro
+vrew|Vrew
+vscodium|VSCodium
+vscodium@insiders|VSCodium;VSCodium Insiders
+vsd-viewer|Nektony VSD Viewer
+vsdx-annotator|Nektony VSDX Annotator
+vsee|VSee
+vuescan|VueScan
+vv|VV
+vyprvpn|VyprVPN
+vysor|Vysor
+wacom-inkspace|Wacom Inkspace
+wacom-tablet|Wacom Tablet
+wailbrew|WailBrew
+wakatime|Wakatime
+waku|Waku
+wallpaper-wizard|Wallpaper Wizard
+wallpapermachine|WallpaperMachine
+wallspace|Wallspace
+waltr-heic-converter|WALTR HEIC Converter
+waltr-pro|WALTR PRO
+waltr|WALTR
+warcraft-logs-uploader|Warcraft Logs Uploader
+warp|Warp
+warp@preview|Warp Preview
+warsaw|Warsaw
+wasabi-wallet|Wasabi Wallet
+waterfox|Waterfox
+wave|Wave Terminal;WaveTerm
+wavebox|Wavebox
+waveforms|WaveForms
+waves-central|Waves Central
+wblock|wBlock
+wch-ch34x-usb-serial-driver|WCH USB serial driver for CH340/CH341/CH342/CH343/CH344/CH9101/CH9102/CH9103/CH9143
+wealthfolio|Wealthfolio
+weasis|Weasis
+webcatalog|WebCatalog
+webex-meetings|Webex Meetings
+webex|Webex
+webkinz|Webkinz Classic
+website-audit|Website Audit
+website-watchman|Website Watchman
+webspace|Webspace
+webstorm|WebStorm
+webtorrent|WebTorrent Desktop
+webull|Webull
+wechat|WeChat for Mac;微信 Mac 版
+wechatwebdevtools|Wechat DevTools
+wechatwork|WeChat Work
+weftcut|WeftCut
+weiyun|Weiyun
+wezterm|WezTerm
+wezterm@nightly|WezTerm
+whalebird|Whalebird
+whatcable|WhatCable
+whatroute|WhatRoute
+whatsapp|WhatsApp
+whatsize|WhatSize
+wheelwizard|Wheel Wizard
+whichspace|WhichSpace
+whimsical|Whimsical
+whispering|Whispering;Epicenter Whispering
+white-rabbit|White Rabbit
+whodb|WhoDB
+whyfi|WhyFi
+widgettoggler|WidgetToggler
+wifi-explorer-pro|WiFi Explorer Pro
+wifi-explorer|WiFi Explorer
+wifiman|WiFiman Desktop
+wifispoof|WiFiSpoof
+willow-voice|Willow Voice
+winbox|WinBox
+winc|Winc
+winclone|Winclone
+windowkeys|WindowKeys
+windows-app|Windows App
+windows95|Windows 95
+wing-personal|Wing Personal
+wins|Wins
+winx-hd-video-converter|Winx HD Video Converter
+winzip|WinZip
+wirecast|Wirecast
+wireless-workbench|Wireless Workbench
+wireshark-app|Wireshark
+wireshark-chmodbpf|Wireshark-ChmodBPF
+wiso-steuer-2020|WISO Steuer 2020
+wiso-steuer-2021|WISO Steuer 2021
+wiso-steuer-2022|WISO Steuer 2022
+wiso-steuer-2023|WISO Steuer 2023
+wiso-steuer-2024|WISO Steuer 2024
+wiso-steuer-2025|WISO Steuer 2025
+wiso-steuer-2026|WISO Steuer 2026
+wiso-steuer-2027|WISO Steuer 2027
+wispr-flow|Wispr Flow
+witsy|Witsy
+wiznote|WizNote
+wljs-notebook|WLJS Notebook
+wolai|wolai for mac
+wolfram-engine|Wolfram Engine
+wondershare-edrawmax|EdrawMax
+wondershare-filmora|Wondershare Filmora
+wondershare-uniconverter|UniConverter
+wooshy|Wooshy
+wootility|Wootility
+wordcraft|WordCraft
+wordpress-studio|WordPress Studio
+wordpresscom|WordPress.com
+wordservice|WordService
+work-louder-input|Input
+workbench|Workbench
+workbuddy-ai|WorkBuddy AI
+workbuddy-cn|WorkBuddy
+workflowy|WorkFlowy
+worksheetcrafter|WorksheetCrafter
+workspace-one-intelligent-hub|Workspace ONE Intelligent Hub
+workspaces|Workspaces
+wowup-cf|WowUp-CF
+wowup|WowUp
+wox|Wox
+wpsoffice-cn|WPS Office
+wpsoffice|WPS Office
+wrike|Wrike
+writemapper|WriteMapper
+writer|Writer
+wrkspace|Wrkspace
+wsl-manager|WSL Manager
+wwdc|WWDC
+wxmacmolplt|wxMacMolPlt
+x-air-edit|X AIR Edit
+x-swiftformat|X-SwiftFormat
+x32-edit|X32 Edit
+xattred|xattred
+xbar|xbar
+xca|XCA
+xcasca|Xcasca
+xcodepilot|XcodePilot
+xcodes-app|Xcodes
+xdeck|XDeck
+xee|Xee³
+xemu|Xemu
+xiaomi-cloud|Xiaomi Cloud
+ximalaya|ximalaya
+xiv-on-mac|XIV on Mac
+xkey|XKey
+xliff-editor|Xliff Editor
+xlplayer|XLPlayer for Mac;迅雷影音 for Mac
+xmenu|XMenu
+xmind|XMind
+xmind@beta|XMind
+xmlmind-editor|XMLMind XML Editor
+xmplify|Xmplify
+xnapper|Xnapper
+xnconvert|XnSoft XnConvert
+xnviewmp|XnViewMP
+xppen-pentablet|XPPen PenTablet
+xprocheck|XProCheck
+xquartz|XQuartz
+xrg|XRG
+xscope|xScope
+xscreensaver|XScreenSaver
+xsplit-vcam|XSplit VCam
+xtool-studio|xTool Studio
+yaak|Yaak
+yaak@beta|Yaak Beta
+yab|Yab;Yet Another Browser
+yacreader|YACReader
+yakit|Yakit
+yam-display|Yam Display
+yandex-disk|Yandex.Disk
+yandex-document|Yandex Document
+yandex-music-unofficial|Yandex Music Unofficial
+yandex-music|Yandex Music
+yandex|Yandex.Browser
+yandextelemost|Yandex Telemost
+yap-app|Yap
+yate|Yate
+yattee|Yattee
+yealink-meeting|Yealink Meeting
+yed|yWorks yEd
+yellowdot|Yellow Dot
+yep|Yep
+yes24-ebook|YES24eBook
+yesplaymusic|YesPlayMusic
+yingfu-online|Yingfu Online
+yinxiangbiji|Evernote
+yogurt|Yogurt
+yoink|Yoink
+yojam|Yojam
+yojimbo|Yojimbo
+yosei|Yosei
+youdaodict|YoudaoDict
+youdaonote|youdaonote
+youku|Youku
+youlean-loudness-meter|Youlean Loudness Meter
+yousician|Yousician
+youtube-to-mp3|MediaHuman YouTube to MP3 Converter
+yt-music|YouTube Music
+yuanbao|Yuanbao
+yubico-authenticator|Yubico Authenticator
+yubihsm2-sdk|YubiHSM 2 SDK
+yuque|Yuque
+yuzeguitarist-deck|Deck
+zalo|Zalo
+zap|Zed Attack Proxy;ZAP
+zcode|ZCode
+zed-delta|Delta
+zed|Zed
+zed@preview|Zed Preview
+zedis|Zedis
+zeitgeist|Zeitgeist
+zen|Zen Browser
+zen@twilight|Zen Twilight
+zenbeats|Zenbeats
+zentty|Zentty
+zephium|Zephium
+zeplin|Zeplin
+zerobranestudio|ZeroBrane Studio
+zerotier-one|ZeroTier One
+zettlr|Zettlr
+zight|Zight
+zipic|Zipic
+znote|Znote
+zo|Zo
+zoc|ZOC
+zoho-cliq|Zoho Cliq
+zoho-workdrive|Zoho WorkDrive
+zoo-design-studio|Zoo Design Studio
+zoom-for-it-admins|Zoom for IT Admins
+zoom-m3-edit-and-play|ZOOM M3 Edit & Play
+zoom|Zoom
+zotero|Zotero
+zotero@beta|Zotero Beta
+zspace|zspace
+zui|Zui
+zulip|Zulip
+zulu|Azul Zulu Java Standard Edition Development Kit
+zulu@11|Azul Zulu Java Standard Edition Development Kit
+zulu@17|Azul Zulu Java Standard Edition Development Kit
+zulu@21|Azul Zulu Java Standard Edition Development Kit
+zulu@25|Azul Zulu Java Standard Edition Development Kit
+zulu@8|Azul Zulu Java 8 Standard Edition Development Kit
+zulufx|ZuluFX
+zush|Zush
+zwift|Zwift
+zxpinstaller|ZXPInstaller
