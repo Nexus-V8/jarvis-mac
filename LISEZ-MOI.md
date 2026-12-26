@@ -184,6 +184,14 @@ Le chef donne du travail tout seul, sans te déranger : « Vérifie s'il y a des
 - **Ils se reposent** : dans un groupe, le travail va à celle qui a fini depuis le plus longtemps.
 - **La nuit** : le Mac doit être branché et ouvert ; l'écran peut s'éteindre. Au retour, JARVIS raconte. Capot fermé, le Mac dort et l'équipe aussi.
 
+### Quand un travail est fini
+Tu as demandé un jeu à Roxane ? Quand il est prêt, JARVIS te dit « Roxane a terminé », glisse à droite de l'écran, s'étire, puis ouvre le résultat.
+- Une page s'ouvre dans le navigateur, un film dans QuickTime. Un programme Python s'ouvre comme du texte : JARVIS ne le lance jamais.
+- Il attend la fin de votre conversation. Si tu l'appelles pendant l'animation, il n'ouvre rien : dis « montre-moi » quand tu veux.
+- En plein écran (film, jeu), ou si tu n'es pas là, il n'ouvre rien : il te le dit seulement.
+- Plusieurs travaux finis en même temps : il les montre un par un. Ce qu'elles font sans ta demande ne s'ouvre jamais tout seul.
+- Pour l'éteindre : Bureau → Réglages → « Ouvrir un travail fini ». Si ton Mac réduit les animations, il n'y a pas de mouvement.
+
 ### Leur temps libre
 Quand personne n'a de mission, l'une d'elles fait ce qu'elle veut, toutes les vingt minutes environ, ou toutes les minutes et demie quand tu regardes le bureau : ne rien faire, écrire sur le mur, discuter avec une autre (elles choisissent leur façon de parler et peuvent se couper), changer de chapeau, de couleur ou d'objet, dessiner son fanion, demander quelqu'un en mariage, lire une page sur Internet, demander au chef de changer l'espace, ou proposer une idée. Le chef dit oui ou non **tout seul**. Si c'est oui, l'autrice écrit son texte elle-même.
 - **Elles choisissent elles-mêmes** : rien n'est tiré au sort. Chacune a son tour, celle qui attend depuis le plus longtemps d'abord. Elle voit toutes les choses possibles et tous ses collègues, se dit de quoi elle a envie, puis choisit. Si elle ne nomme personne, elle ne va voir personne. Sa dernière envie est écrite dans sa fiche : « A pensé : … ».

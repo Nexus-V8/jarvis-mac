@@ -38,6 +38,8 @@
 @property(nonatomic) BOOL verrouille,insiste,agit,meuble;   // agit : il ouvre, clique ou écrit, et « stop » doit marcher
 @property(nonatomic) double derniereVoix;
 @property(nonatomic) NSUInteger tache;
+@property(nonatomic,strong) NSMutableArray *finis;   // travaux finis qui attendent d’être montrés, un par un
+@property(nonatomic) BOOL montre;
 @property(nonatomic) EventHotKeyRef raccourci;
 -(void)appeler;
 @end
@@ -236,18 +238,23 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
             @"facteur":@([Reglages oui:@"veilleMails"]||[Reglages oui:@"veilleMessages"]),@"mails":[Reglages lire:@"veilleMails"],@"messages":[Reglages lire:@"veilleMessages"],@"rangeur":[Reglages lire:@"veilleFichiers"],@"gardien":[Reglages lire:@"veilleProblemes"],
             @"agenda":[Reglages lire:@"agentAgenda"],@"codeur":[Reglages lire:@"agentCodeur"],@"createur":[Reglages lire:@"agentCreateur"],@"chercheur":[Reglages lire:@"agentChercheur"],
             @"chineur":[Reglages lire:@"agentChineur"],@"quoi":[Reglages lire:@"chineurQuoi"],@"prix":[Reglages lire:@"chineurPrix"],@"telephone":[Reglages lire:@"telephone"],@"mailsSeul":[Reglages lire:@"mailsSeul"],@"matin":[Reglages lire:@"matin"],
-            @"imprimante":[Reglages lire:@"imprimante"],@"chatgpt":@([Esprit relaisPret]),@"petit":[Reglages lire:@"petit"],@"local":@([Esprit petitPret]),@"libre":[Reglages lire:@"tempsLibre"],@"libreWeb":[Reglages lire:@"tempsWeb"],@"niveaux":[Esprit niveaux]};
+            @"imprimante":[Reglages lire:@"imprimante"],@"chatgpt":@([Esprit relaisPret]),@"petit":[Reglages lire:@"petit"],@"local":@([Esprit petitPret]),@"libre":[Reglages lire:@"tempsLibre"],@"libreWeb":[Reglages lire:@"tempsWeb"],@"montrer":[Reglages lire:@"montrerFini"],@"niveaux":[Esprit niveaux]};
     };
     self.js[@"hoteDelai"]=^(double ms,JSValue *f){dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(ms*NSEC_PER_MSEC)),dispatch_get_main_queue(),^{[f callWithArguments:@[@"trop long"]];});};
     self.js[@"hoteDire"]=^(NSString *s){dispatch_async(dispatch_get_main_queue(),^{
         [w.moteur invokeMethod:@"noter" withArguments:@[s]];   // pour pouvoir en reparler ensuite
         [w annoncer:s essais:40];
     });};
+    self.js[@"hotePresenter"]=^(NSDictionary *d){dispatch_async(dispatch_get_main_queue(),^{
+        [w.moteur invokeMethod:@"noter" withArguments:@[Texte(d[@"sans"])]];
+        if(!w.finis)w.finis=[NSMutableArray new];
+        [w.finis addObject:d];if(!w.montre){w.montre=YES;[w montrerFini:40];}
+    });};
     self.js[@"hoteChange"]=^{dispatch_async(dispatch_get_main_queue(),^{if(w.page&&w.equipe)[w pousser:@"equipe" valeur:[w.equipe invokeMethod:@"etat" withArguments:@[]].toDictionary];});};
     [self.js evaluateScript:@"const promesse=f=>d=>new Promise((ok,ko)=>f(d,ok,m=>ko(new Error(m))));"
       "var hote={fond:promesse((d,o,k)=>hoteReflechir({...d,equipe:true,agent:'memoire'},o,k)),meubler:()=>hoteMeubler(),reglages:()=>hoteReglages(),prenom:s=>hotePrenom(s),montrer:s=>hoteMontrer(s),ouvertes:()=>hoteOuvertes(),memoire:()=>hoteMemoire(),garder:s=>hoteGarder(s),voir:tout=>new Promise((ok,ko)=>hoteVoir(!!tout,ok,m=>ko(new Error(m)))),agir:promesse((d,o,k)=>hoteAgir(d,o,k)),penser:promesse((d,o,k)=>hotePenser(d,o,k))};var moteur=Cerveau.creerMoteur(hote);"
       "var tour=Ecoute.creerEcoute({pret:s=>Cerveau.pret(s)});var regard=Regard.creerRegard();"
-      "var equipe=Equipe.creerEquipe({reglages:()=>hoteEquipe(),agir:promesse((d,o,k)=>hoteTravailler(d,o,k)),penser:promesse((d,o,k)=>hoteReflechir(d,o,k)),dire:s=>hoteDire(s),garder:s=>hoteCarnetGarder(s),memoire:()=>hoteCarnet(),moi:()=>moteur.moi(),change:()=>hoteChange(),delai:(n,f)=>hoteDelai(n,()=>f(new Error('trop long'))),installer:n=>moteur.installe(n)});"
+      "var equipe=Equipe.creerEquipe({reglages:()=>hoteEquipe(),agir:promesse((d,o,k)=>hoteTravailler(d,o,k)),penser:promesse((d,o,k)=>hoteReflechir(d,o,k)),dire:s=>hoteDire(s),presenter:d=>hotePresenter(d),garder:s=>hoteCarnetGarder(s),memoire:()=>hoteCarnet(),moi:()=>moteur.moi(),change:()=>hoteChange(),delai:(n,f)=>hoteDelai(n,()=>f(new Error('trop long'))),installer:n=>moteur.installe(n)});"
       "hote.equipe=equipe;"
       // L’iPhone a son propre fil de réflexion : écrire de loin ne coupe jamais la conversation à voix haute. La mémoire est la même.
       "hote.partage={n:0};var hoteTel={telephone:true,partage:hote.partage,reglages:hote.reglages,montrer(){},ouvertes:hote.ouvertes,memoire:hote.memoire,garder:hote.garder,agir:promesse((d,o,k)=>hoteTravailler(d,o,k)),penser:promesse((d,o,k)=>hoteReflechir({...d,agent:'telephone'},o,k)),equipe,fond:hote.fond};"
@@ -500,6 +507,46 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     self.oreille.sourde=YES;
     void (^f)(void)=^{if([[self.tour[@"etat"] toString] isEqual:@"veille"]){self.oreille.enParole=NO;self.oreille.sourde=NO;[self.bulle fermerDans:3];}};
     if([Reglages oui:@"parler"])[self.bouche dire:s fin:f];else f();
+}
+
+/* Un film, un jeu ou une présentation en plein écran : on n’ouvre rien par-dessus. Seulement la taille des fenêtres, jamais ce qu’elles montrent. */
+static BOOL pleinEcran(void){
+    pid_t pid=devant().processIdentifier;NSArray *l=CFBridgingRelease(CGWindowListCopyWindowInfo(kCGWindowListOptionOnScreenOnly|kCGWindowListExcludeDesktopElements,kCGNullWindowID));
+    for(NSDictionary *f in l){
+        CGRect r;if([f[(id)kCGWindowOwnerPID] intValue]!=pid||[f[(id)kCGWindowLayer] intValue]!=0||!CGRectMakeWithDictionaryRepresentation((CFDictionaryRef)f[(id)kCGWindowBounds],&r))continue;
+        for(NSScreen *e in NSScreen.screens)if(r.size.width>=e.frame.size.width&&r.size.height>=e.frame.size.height-e.safeAreaInsets.top)return YES;
+    }
+    return NO;
+}
+/* Un travail demandé est fini : JARVIS le dit, glisse à droite, s’étire, et ouvre le résultat. Chacun son tour.
+   Il attend la fin de la conversation en cours. Si on lui parle pendant ce temps, il n’ouvre rien : « montre-moi » est toujours là. */
+-(void)montrerFini:(int)essais{
+    NSDictionary *d=self.finis.firstObject;if(!d){self.montre=NO;return;}
+    BOOL (^calme)(void)=^BOOL{return [[self.tour[@"etat"] toString] isEqual:@"veille"];};
+    if(essais>0&&(!calme()||self.bouche.parle)){dispatch_after(dispatch_time(DISPATCH_TIME_NOW,1500*NSEC_PER_MSEC),dispatch_get_main_queue(),^{[self montrerFini:essais-1];});return;}
+    [self.finis removeObjectAtIndex:0];
+    void (^suivant)(double)=^(double s){dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(s*NSEC_PER_SEC)),dispatch_get_main_queue(),^{[self montrerFini:40];});};
+    if(!calme()||self.verrouille||pleinEcran()){[self annoncer:Texte(d[@"sans"])];suivant(4);return;}
+    NSUInteger n=self.tache;NSString *s=Texte(d[@"texte"]);__block BOOL fait=NO;
+    [self.bulle titre:@"C’est prêt" texte:s boutons:nil];self.oreille.sourde=YES;
+    void (^apres)(void)=^{
+        if(fait)return;fait=YES;
+        if(n!=self.tache||!calme()){suivant(2);return;}   // il a repris la parole
+        self.oreille.enParole=NO;self.oreille.sourde=NO;
+        [self.bulle montrer:@"Je te l’ouvre" texte:Texte(d[@"titre"]) ouvre:^{
+            if(n!=self.tache||!calme()||self.verrouille)return;
+            [self.js[@"ordreEquipe"] callWithArguments:@[@"ouvrir",Texte(d[@"id"]),@"",^(JSValue *v){},^(JSValue *e){NSString *x=[e toString];dispatch_async(dispatch_get_main_queue(),^{[self annoncer:x essais:10];});}]];
+            [self.bulle fermerDans:3.5];
+        }];
+        suivant(7);
+    };
+    if([Reglages oui:@"parler"]){[self.bouche dire:s fin:apres];[self guetter:apres silences:0 essais:90];}   // une voix coupée n’annonce jamais sa fin
+    else dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(2.5*NSEC_PER_SEC)),dispatch_get_main_queue(),apres);
+}
+/* Trois secondes sans voix, ou une minute et demie en tout : on passe à la suite, pour que le prochain travail fini soit montré lui aussi. */
+-(void)guetter:(void (^)(void))suite silences:(int)k essais:(int)n{
+    if(k>=3||n<=0){suite();return;}
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW,NSEC_PER_SEC),dispatch_get_main_queue(),^{[self guetter:suite silences:self.bouche.parle?0:k+1 essais:n-1];});
 }
 
 -(void)preparerVoix{[self.bouche preparer:[[self.js[@"Cerveau"] invokeMethod:@"accueils" withArguments:@[]] toArray]];}

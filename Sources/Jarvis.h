@@ -85,6 +85,8 @@ NSString *plier(NSString *s);            /* minuscules, sans accent ni ponctuati
 -(void)titre:(NSString *)titre texte:(NSString *)texte boutons:(NSArray *)boutons;   /* [[titre, mot], …] ou nil */
 -(void)niveau:(float)niveau;
 -(void)fermerDans:(NSTimeInterval)delai;
+/* Un travail est fini : elle glisse à droite, s’étire comme au réveil, s’ouvre, et c’est là que ouvre() est appelé, une seule fois. Une autre parole entre-temps l’annule. */
+-(void)montrer:(NSString *)titre texte:(NSString *)texte ouvre:(void (^)(void))ouvre;
 @end
 
 /* L’esprit : le compte Claude de l’utilisateur via Claude Code, Gemini, Ollama, ou une clé Claude. */

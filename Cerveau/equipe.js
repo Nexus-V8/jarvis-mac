@@ -104,6 +104,9 @@ function creerEquipe(hote){
   const nomme=c=>c==='chef'?'Le grand chef':c==='toi'?lui()||'Toi':m.vie.prenoms[c]||K.membre(c)?.nom||'';
   const max=()=>BUDGET[hote.reglages().budget]||BUDGET.normal;
   const dire=s=>{if(!s)return;if(absent){m.plusTard.push({t:maintenant,texte:s});m.plusTard=m.plusTard.slice(-12);sauver()}else hote.dire(s)};
+  /* Un travail que l'utilisateur a demandé est fini : JARVIS vient le dire, se range à droite, s'étire et l'ouvre.
+     Personne devant l'écran, ou l'interrupteur coupé : il le dit seulement, et « montre-moi » l'ouvrira. Ouvrir, c'est regarder : un programme s'ouvre comme du texte, il n'est jamais lancé. */
+  const presenter=(s,c)=>{const sans=s+' Dis « montre-moi » pour l’ouvrir.';if(absent||!c||!hote.presenter||hote.reglages().montrer===false)return dire(sans);hote.presenter({texte:s+' Regarde, je te l’ouvre.',sans,titre:c.titre,id:c.id})};
   const cle=()=>maintenant.toString(36)+(++numero).toString(36);
   class Repos extends Error{}
   class Arrete extends Error{}
@@ -401,7 +404,7 @@ function creerEquipe(hote){
     const c={id:cle(),t:maintenant,agent:id,membre:cleAgent,titre,fichier,resume:(propre(j.resume,240)+(dit?' '+dit:'')+(plus?' '+plus:'')).trim(),...(source?{source}:{}),...(verif?{verifie:verif.niveau}:{}),...(j.mot?{mot:propre(j.mot,240)}:{}),...marque};
     m.creations.unshift(c);m.creations=m.creations.slice(0,60);noter(cleAgent,'Terminé : '+titre+'. '+c.resume);
     if(tel)await joindre('Le '+nomDe(id)+' a terminé : '+titre+'. '+c.resume+(j.points?'\n'+j.points.slice(0,4).map(x=>'• '+propre(x.titre,80)+' : '+propre(x.texte,220)).join(' '):'')+' C’est sur ton Mac, dans le dossier JARVIS.',nomDe(id)+' a terminé : '+titre);
-    if(mission&&!(tel&&absent))dire(nomDe(id)+' a terminé : '+titre+'. '+c.resume+' Dis « montre-moi » pour l’ouvrir.');
+    if(mission&&!(tel&&absent))presenter((m.vie.prenoms[cleAgent]||nomDe(id))+' a terminé : '+titre+'. '+c.resume,c);   // « Roxane a terminé »
     return c;
   }
   const sansBalises=s=>{const x=/```[^\n]*\n([\s\S]*?)```/.exec(s);return (x?x[1]:s).trim()};
@@ -531,7 +534,7 @@ function creerEquipe(hote){
       if(!refaire){dire('J’ai fini de regarder la vidéo. '+v.resume+(v.doute?' Je n’ai pas tout bien vu : c’est écrit dans la fiche.':'')+' Dis « refais-la » si tu veux ta version, en mieux.');return}
       vif.videaste.quoi='Fait ta version de « '+v.titre+' »';hote.change?.();
       const c=await maVersion(v,voeu);
-      dire('J’ai fini. '+v.resume+' J’en ai fait ta version : '+c.titre+'. '+c.resume+' Dis « montre-moi » pour l’ouvrir.');
+      presenter('J’ai fini. '+v.resume+' J’en ai fait ta version : '+c.titre+'. '+c.resume,c);
     }catch(e){await oublier();dire('Pour la vidéo, ça n’a pas marché. '+(e&&e.message||''));throw e}
   }
   /* Une vraie recherche, en trois temps : l'IA choisit les pages, JARVIS les ouvre, l'IA les compare et JARVIS retrouve chaque citation dans la page.
@@ -672,7 +675,7 @@ function creerEquipe(hote){
   /* Une étape finie ou ratée : le projet avance, se termine, ou s'arrête en disant pourquoi. */
   async function suivre(p){
     if(!p||p.etat!=='travail')return;
-    const l=m.missions.filter(x=>x.projet===p.id),rate=l.find(x=>x.etat==='rate'&&x.agent!=='chercheur')||(l.every(x=>x.etat==='rate')?l[0]:null);let s='';
+    const l=m.missions.filter(x=>x.projet===p.id),rate=l.find(x=>x.etat==='rate'&&x.agent!=='chercheur')||(l.every(x=>x.etat==='rate')?l[0]:null);let s='',fini=null;
     if(rate){
       p.etat='rate';p.fin=maintenant;for(const x of l)if(x.etat==='attente')x.etat='rate';
       s='Le projet « '+p.nom+' » s’est arrêté : le '+nomDe(rate.agent)+' n’a pas réussi. '+propre(rate.souci,160)+(l.some(x=>x.creation)?' Ce qui était déjà fini reste dans l’équipe.':'');
@@ -680,10 +683,10 @@ function creerEquipe(hote){
       p.etat='fini';p.fin=maintenant;const d=l.filter(x=>x.etat==='fini').sort((a,b)=>b.n-a.n)[0],c=d&&m.creations.find(c=>c.id===d.creation);
       if(c){p.creation=c.id;m.creations=[c,...m.creations.filter(x=>x!==c)]}   // « montre-moi » ouvre le résultat du projet
       if(d)parler(d.membre||d.agent,'chef','Chef, « '+p.nom+' » est fini.',p.id,{porte:true});
-      s='Le projet « '+p.nom+' » est fini. '+(c?c.titre+'. '+c.resume+await regardDuChef(p,c)+' Dis « montre-moi » pour l’ouvrir.':'');
+      s='Le projet « '+p.nom+' » est fini. '+(c?c.titre+'. '+c.resume+await regardDuChef(p,c):'');if(c)fini=c;
     }
     if(!s)return;
-    noter('chef',s);sauver();if(p.tel)await joindre(s,'« '+p.nom+' » : '+(p.etat==='fini'?'fini':'arrêté'));if(!(p.tel&&absent))dire(s);
+    noter('chef',s);sauver();if(p.tel)await joindre(s,'« '+p.nom+' » : '+(p.etat==='fini'?'fini':'arrêté'));if(!(p.tel&&absent))fini?presenter(s,fini):dire(s);
   }
   function missions(){
     if(!hote.reglages().ia||!hote.reglages().equipe)return;
@@ -1117,7 +1120,7 @@ function creerEquipe(hote){
     refaire(voeu){
       maintenant=Math.max(maintenant,Date.now());const v=m.video;if(!v.t)throw Error('Montre-moi d’abord une vidéo, et dis « analyse cette vidéo ».');
       if(vif.videaste)return 'Je suis déjà sur une vidéo.';
-      travailler('videaste','Fait ta version de « '+v.titre+' »',async()=>{try{const c=await maVersion(v,propre(voeu,600));dire('Ta version est prête : '+c.titre+'. '+c.resume+' Dis « montre-moi » pour l’ouvrir.')}catch(e){dire('Ta version de la vidéo n’a pas marché. '+e.message);throw e}});
+      travailler('videaste','Fait ta version de « '+v.titre+' »',async()=>{try{const c=await maVersion(v,propre(voeu,600));presenter('Ta version est prête : '+c.titre+'. '+c.resume,c)}catch(e){dire('Ta version de la vidéo n’a pas marché. '+e.message);throw e}});
       return 'Je commence ta version de « '+v.titre+' ».';
     },
     /* Bouton « Au travail » dans l’application. */

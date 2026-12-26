@@ -16,18 +16,20 @@
 @property(nonatomic) NSUInteger ticket;
 @property(nonatomic,strong) NSTimer *horloge;
 @property(nonatomic) NSTimeInterval dernier,depuis;
-@property(nonatomic) int acte;       // 0 posée, 1 la goutte tombe, 2 elle se referme, 3 elle remonte
+@property(nonatomic) int acte;       // 0 posée, 1 la goutte tombe, 2 elle se referme, 3 elle remonte ; pour montrer : 4 elle redevient ronde, 5 elle glisse à droite, 6 elle s’étire en hauteur, 7 en largeur
+@property(nonatomic,copy) void (^ouvre)(void);
+@property(nonatomic) BOOL aDroite;
 @property(nonatomic) CGFloat visible,contenu,texteH,titreL,texteL,finL,finH;
 @property(nonatomic) BOOL grand;
 @end
-static const CGFloat LARGE=440,PILULE=52,TEXTE=60;
+static const CGFloat LARGE=440,PILULE=52,TEXTE=60,BAS=70;   // BAS : sa hauteur quand elle montre un travail, sous les notifications du Mac
 static NSColor *teinte(CGFloat r,CGFloat v,CGFloat b,CGFloat a){return [NSColor colorWithSRGBRed:r green:v blue:b alpha:a];}
 static BOOL calme(void){return NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion;}
 /* Un ressort physique : on peut changer sa cible en plein mouvement, il s’y rend sans à-coup. */
 typedef struct{CGFloat x,v,but;} Ressort;
 static void avancer(Ressort *r,CGFloat raideur,CGFloat frein,CGFloat dt){r->v+=(raideur*(r->but-r->x)-frein*r->v)*dt;r->x+=r->v*dt;}
 static BOOL pose(Ressort r){return fabs(r.but-r.x)<.3&&fabs(r.v)<4;}
-@implementation Bulle{Ressort large_,haut_,chute_;}   // largeur, hauteur, distance sous la barre des menus
+@implementation Bulle{Ressort large_,haut_,chute_,cote_;}   // largeur, hauteur, distance sous la barre des menus, distance au milieu de l’écran
 -(NSTextField *)etiquette:(NSFont *)f couleur:(NSColor *)c{
     NSTextField *t=[NSTextField wrappingLabelWithString:@""];
     t.font=f;t.textColor=c;t.selectable=NO;return t;
@@ -132,10 +134,11 @@ static BOOL pose(Ressort r){return fabs(r.but-r.x)<.3&&fabs(r.v)<4;}
 -(void)dessiner{
     // En tombant ou en remontant, elle s’allonge ; en se posant, elle s’aplatit, comme de l’eau.
     CGFloat etire=self.acte==1||self.acte==3?MAX(-7,MIN(12,fabs(chute_.v)*.035)):0;
-    CGFloat W=MAX(6,large_.x-etire*.6),H=MAX(6,haut_.x+etire),rayon=MIN(MIN(W,H)/2,28);
+    CGFloat file=self.acte==5?MIN(34,fabs(cote_.v)*.022):0;   // en glissant, elle s’allonge dans le sens de la course
+    CGFloat W=MAX(6,large_.x-etire*.6+file),H=MAX(6,haut_.x+etire-file*.35),rayon=MIN(MIN(W,H)/2,28);
     NSScreen *ecran=NSScreen.mainScreen?:NSScreen.screens.firstObject;NSRect zone=ecran.visibleFrame;
     [CATransaction begin];[CATransaction setDisableActions:YES];
-    [self.panneau setFrame:NSMakeRect(NSMidX(zone)-W/2,NSMaxY(zone)-chute_.x-H,W,H) display:YES];
+    [self.panneau setFrame:NSMakeRect(NSMidX(zone)-W/2+cote_.x,NSMaxY(zone)-chute_.x-H,W,H) display:YES];
     if(self.vrai)[self.verre setValue:@(rayon) forKey:@"cornerRadius"];
     else{self.verre.layer.cornerRadius=rayon;self.liseret.frame=CGRectMake(0,0,W,H);}
     self.panneau.alphaValue=self.visible;
@@ -143,7 +146,8 @@ static BOOL pose(Ressort r){return fabs(r.but-r.x)<.3&&fabs(r.v)<4;}
     // La bille est au centre de la goutte, puis glisse à gauche quand elle s’étire.
     CGFloat cy=H<60?H/2:H-30,cx=MIN(30,W/2),e=MIN(1,MIN(W,H)/PILULE);
     self.orbe.frame=NSMakeRect(cx-(PILULE-8)/2,cy-PILULE/2,PILULE-8,PILULE);
-    self.orbe.layer.sublayerTransform=CATransform3DMakeScale(e,e,1);
+    // Le petit format se fait autour du centre de la bille : macOS, lui, part du coin.
+    CGPoint a=self.orbe.layer.anchorPoint;self.orbe.layer.sublayerTransform=CATransform3DScale(CATransform3DMakeTranslation((.5-a.x)*(PILULE-8)*(1-e),(.5-a.y)*PILULE*(1-e),0),e,e,1);
     CGFloat y=self.grand?H-14-15:H-PILULE/2-9,l=self.texteL;
     self.haut.frame=NSMakeRect(TEXTE,y,self.titreL,self.grand?15:19);
     self.bas.frame=NSMakeRect(TEXTE,y-self.texteH-3,l,self.texteH);
@@ -159,24 +163,33 @@ static BOOL pose(Ressort r){return fabs(r.but-r.x)<.3&&fabs(r.v)<4;}
         self.acte=0;large_.but=self.finL;haut_.but=self.finH;chute_.but=8;
     }else if(self.acte==2&&age>.2){   // redevenue ronde : elle remonte dans l’encoche
         self.acte=3;self.depuis=t;large_.but=haut_.but=12;chute_.but=-14;
+    }else if(self.acte==4&&age>.2){   // ronde : elle file à droite, un peu plus bas
+        self.acte=5;self.depuis=t;cote_.but=[self droite];chute_.but=BAS;
+    }else if(self.acte==5&&(age>1.2||(age>.3&&fabs(cote_.but-cote_.x)<6))){   // arrivée : elle s’étire vers le haut, comme au réveil
+        self.acte=6;self.depuis=t;large_.but=34;haut_.but=220;
+    }else if(self.acte==6&&age>.5){   // puis en largeur
+        self.acte=7;self.depuis=t;large_.but=330;haut_.but=34;
+    }else if(self.acte==7&&age>.42){   // et elle s’ouvre : le travail apparaît à ce moment-là
+        self.acte=0;large_.but=self.finL;haut_.but=self.finH;[self ouvrir];
     }
     BOOL naissance=self.acte==1;
     for(int i=0;i<4;i++){
+        avancer(&cote_,150,21,dt/4);
         avancer(&chute_,naissance?330:260,naissance?19:26,dt/4);
         avancer(&large_,280,naissance?22:23,dt/4);avancer(&haut_,280,naissance?22:25,dt/4);
     }
     CGFloat vu=self.acte==3?0:1,mots=self.acte==0&&large_.x>self.finL*.9?1:0;
     self.visible+=(vu-self.visible)*MIN(1,dt*(self.acte==3?16:22));
     self.contenu+=(mots-self.contenu)*MIN(1,dt*(mots?14:30));
-    if(self.acte==3&&(self.visible<.03||age>.5)){[self arreter];[self.panneau orderOut:nil];self.humeur=nil;return;}
-    if(self.acte==0&&pose(large_)&&pose(haut_)&&pose(chute_)&&self.contenu>.99&&self.visible>.99){
+    if(self.acte==3&&(self.visible<.03||age>.5)){[self arreter];[self.panneau orderOut:nil];self.humeur=nil;[self recentrer];return;}
+    if(self.acte==0&&pose(cote_)&&pose(large_)&&pose(haut_)&&pose(chute_)&&self.contenu>.99&&self.visible>.99){
         [self arreter];[self figer];return;
     }
     [self dessiner];
 }
 -(void)arreter{[self.horloge invalidate];self.horloge=nil;}
 -(void)figer{
-    self.acte=0;large_.x=large_.but=self.finL;haut_.x=haut_.but=self.finH;chute_.x=chute_.but=8;large_.v=haut_.v=chute_.v=0;
+    self.acte=0;cote_.x=cote_.but=self.aDroite?[self droite]:0;cote_.v=0;large_.x=large_.but=self.finL;haut_.x=haut_.but=self.finH;chute_.x=chute_.but=self.aDroite?BAS:8;large_.v=haut_.v=chute_.v=0;
     self.visible=self.contenu=1;[self dessiner];[self.panneau invalidateShadow];
 }
 -(void)animer{
@@ -185,7 +198,31 @@ static BOOL pose(Ressort r){return fabs(r.but-r.x)<.3&&fabs(r.v)<4;}
     self.horloge=[NSTimer timerWithTimeInterval:1/60.0 target:self selector:@selector(battre) userInfo:nil repeats:YES];
     [NSRunLoop.mainRunLoop addTimer:self.horloge forMode:NSRunLoopCommonModes];
 }
+/* Le milieu de la goutte ouverte, quand elle est rangée à droite de l’écran. */
+-(CGFloat)droite{NSRect z=(NSScreen.mainScreen?:NSScreen.screens.firstObject).visibleFrame;return MAX(0,NSWidth(z)/2-MAX(self.finL,330)/2-24);}
+-(void)ouvrir{void (^f)(void)=self.ouvre;self.ouvre=nil;if(f)f();}
+-(void)recentrer{self.aDroite=NO;cote_=(Ressort){0,0,0};}
 -(void)titre:(NSString *)titre texte:(NSString *)texte boutons:(NSArray *)boutons{
+    self.ouvre=nil;self.aDroite=NO;   // une nouvelle parole passe devant : rien ne s’ouvre dans son dos
+    [self remplir:titre texte:texte boutons:boutons];
+    BOOL neuve=!self.panneau.visible;
+    if(calme()){[self arreter];[self figer];[self.panneau orderFrontRegardless];return;}
+    if(neuve){   // une petite goutte sort de l’encoche, tombe, rebondit, puis s’ouvre
+        self.acte=1;self.depuis=NSProcessInfo.processInfo.systemUptime;self.visible=self.contenu=0;[self recentrer];
+        large_=haut_=(Ressort){12,0,PILULE};chute_=(Ressort){-14,0,16};
+    }else if(self.acte!=1){self.acte=0;large_.but=self.finL;haut_.but=self.finH;chute_.but=8;cote_.but=0;}
+    [self dessiner];[self.panneau orderFrontRegardless];[self animer];
+}
+-(void)montrer:(NSString *)titre texte:(NSString *)texte ouvre:(void (^)(void))ouvre{
+    if(!self.panneau.visible||calme()){   // sans animation : elle est à droite, et le travail s’ouvre
+        [self titre:titre texte:texte boutons:nil];self.aDroite=YES;[self arreter];[self figer];if(ouvre)ouvre();return;
+    }
+    [self remplir:titre texte:texte boutons:nil];
+    self.ouvre=ouvre;self.aDroite=YES;self.contenu=0;self.acte=4;self.depuis=NSProcessInfo.processInfo.systemUptime;
+    large_.but=haut_.but=PILULE;[self animer];
+}
+/* Les mots de la bulle, et la place qu’il leur faut. */
+-(void)remplir:(NSString *)titre texte:(NSString *)texte boutons:(NSArray *)boutons{
     BOOL c=boutons.count>0;
     if(!self.panneau)[self construire];
     self.ticket++;titre=titre?:@"";texte=texte?:@"";
@@ -217,13 +254,6 @@ static BOOL pose(Ressort r){return fabs(r.but-r.x)<.3&&fabs(r.v)<4;}
     self.finL=MIN(LARGE,TEXTE+droite+MAX(MAX(MIN(nt,l),MIN(nb,l)),c?gauche-TEXTE:0));
     self.finH=grand?MAX(PILULE+8,14+15+(h?h+3:0)+(c?44:0)+14):PILULE;
     [self vivre:ecoute?@"ecoute":pense?@"pense":@"parle"];
-    BOOL neuve=!self.panneau.visible;
-    if(calme()){[self arreter];[self figer];[self.panneau orderFrontRegardless];return;}
-    if(neuve){   // une petite goutte sort de l’encoche, tombe, rebondit, puis s’ouvre
-        self.acte=1;self.depuis=NSProcessInfo.processInfo.systemUptime;self.visible=self.contenu=0;
-        large_=haut_=(Ressort){12,0,PILULE};chute_=(Ressort){-14,0,16};
-    }else if(self.acte!=1){self.acte=0;large_.but=self.finL;haut_.but=self.finH;chute_.but=8;}
-    [self dessiner];[self.panneau orderFrontRegardless];[self animer];
 }
 -(void)niveau:(float)n{
     if(!self.panneau.visible||![self.humeur isEqual:@"ecoute"])return;
@@ -242,9 +272,10 @@ static BOOL pose(Ressort r){return fabs(r.but-r.x)<.3&&fabs(r.v)<4;}
     NSUInteger t=++self.ticket;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(delai*NSEC_PER_SEC)),dispatch_get_main_queue(),^{
         if(t!=self.ticket||!self.panneau.visible)return;
-        if(calme()){[self arreter];[self.panneau orderOut:nil];self.humeur=nil;return;}
+        self.ouvre=nil;
+        if(calme()){[self arreter];[self.panneau orderOut:nil];self.humeur=nil;[self recentrer];return;}
         self.acte=2;self.depuis=NSProcessInfo.processInfo.systemUptime;
-        large_.but=haut_.but=PILULE;chute_.but=10;[self animer];
+        large_.but=haut_.but=PILULE;chute_.but=self.aDroite?BAS:10;[self animer];
     });
 }
 @end
