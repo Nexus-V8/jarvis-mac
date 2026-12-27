@@ -88,7 +88,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     self.mains.installeur.progres=^(NSString *s){w.icone.length=s?NSVariableStatusItemLength:NSSquareStatusItemLength;w.icone.button.imagePosition=s?NSImageLeft:NSImageOnly;w.icone.button.title=s?[@" " stringByAppendingString:s]:@"";};
     self.mains.installeur.fini=^(NSString *s){[[NSSound soundNamed:@"Glass"] play];[w annoncer:s essais:40];};
     self.mains.equipe=^(NSString *k,NSString *a){
-        if([k isEqual:@"equipeMontrer"])[w ouvrirEquipe];
+        if([k isEqual:@"equipeMontrer"]){if([a isEqual:@"ajouts"])[w ouvrirPage:@"ajouts"];else [w ouvrirEquipe];}
         else{[Reglages regler:@"equipe" valeur:@(a.length>0)];[w appliquer];}
     };
     self.mains.pause=^{[Reglages regler:@"ecoute" valeur:@NO];};
@@ -166,7 +166,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
 -(BOOL)chargerCerveau{
     self.js=[JSContext new];
     self.js.exceptionHandler=^(JSContext *c,JSValue *e){c.exception=e;NSLog(@"JARVIS cerveau : %@",e);};
-    for(NSString *f in @[@"lien",@"prenom",@"ecoute",@"mblock",@"regard",@"installer",@"etatreel",@"memoire",@"courrier",@"veille",@"messagerie",@"imprimante",@"sante",@"studio",@"atelier",@"recherche",@"promenade",@"chef",@"outils",@"equipe",@"cerveau"]){
+    for(NSString *f in @[@"lien",@"prenom",@"ecoute",@"mblock",@"regard",@"installer",@"etatreel",@"memoire",@"courrier",@"veille",@"messagerie",@"imprimante",@"sante",@"studio",@"atelier",@"recherche",@"promenade",@"chef",@"outils",@"ajouts",@"equipe",@"cerveau"]){
         NSURL *u=[NSBundle.mainBundle.resourceURL URLByAppendingPathComponent:[NSString stringWithFormat:@"Cerveau/%@.js",f]];
         NSString *s=[NSString stringWithContentsOfURL:u encoding:NSUTF8StringEncoding error:NULL];
         if(!s)return NO;
@@ -307,7 +307,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     if([avant isEqual:@"reflexion"]){
         if(self.dites)[self.moteur invokeMethod:@"coupe" withArguments:@[self.derniereDemande?:@"",self.bouche.enCours]];
         [self.moteur invokeMethod:@"annuler" withArguments:@[]];[self.esprit arreter];[self.mains arreter];
-    }
+    }else [self.moteur invokeMethod:@"aToi" withArguments:@[]];   // il répond avant la fin de la question
     self.dites=0;
     if(self.proposition){[self.regard invokeMethod:@"refuse" withArguments:@[@(ms())]];self.proposition=NO;}
     [self.bouche taire];[self.oreille garder];
@@ -404,7 +404,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     NSUInteger n=self.tache;
     void (^apres)(void)=^{
         if(n!=self.tache)return;
-        if(suite){[self.bulle titre:choix?@"À toi de choisir":@"Je t’écoute" texte:s boutons:choix];[self effets:[self.tour invokeMethod:@"parole" withArguments:@[@(ms()),@YES,@(choix!=nil)]]];}
+        if(suite){[self.moteur invokeMethod:@"aToi" withArguments:@[]];[self.bulle titre:choix?@"À toi de choisir":@"Je t’écoute" texte:s boutons:choix];[self effets:[self.tour invokeMethod:@"parole" withArguments:@[@(ms()),@YES,@(choix!=nil)]]];}
         else{[self.tour invokeMethod:@"parole" withArguments:@[@(ms()),@NO]];[self repos:MIN(6,1.2+s.length*0.02)];}
     };
     BOOL parle=[Reglages oui:@"parler"]&&s.length;
@@ -424,7 +424,8 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
         else if(!veut&&self.eveil){[NSProcessInfo.processInfo endActivity:self.eveil];self.eveil=nil;}
     });
 }
--(void)ouvrirEquipe{self.pageVoulue=@"equipe";[self ouvrirReglages];[self pousser:@"page" valeur:@"equipe"];}
+-(void)ouvrirPage:(NSString *)nom{self.pageVoulue=nom;[self ouvrirReglages];[self pousser:@"page" valeur:nom];}
+-(void)ouvrirEquipe{[self ouvrirPage:@"equipe"];}
 -(BOOL)regarde{return [Reglages oui:@"regard"]&&[Oeil autorise];}
 -(void)regarder{
     if(![self regarde]||self.verrouille||![Esprit pret]||![[self.tour[@"etat"] toString] isEqual:@"veille"])return;
@@ -475,7 +476,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     [self.bulle titre:@"Besoin d’un coup de main ?" texte:s boutons:nil];
     void (^suite)(void)=^{
         if(n!=self.tache)return;
-        [self.bulle titre:@"Besoin d’un coup de main ?" texte:s boutons:self.boutons];
+        [self.moteur invokeMethod:@"aToi" withArguments:@[]];[self.bulle titre:@"Besoin d’un coup de main ?" texte:s boutons:self.boutons];
         if([Reglages oui:@"ecoute"])[self effets:[self.tour invokeMethod:@"accueilli" withArguments:@[@(ms())]]];
         else{[self.tour invokeMethod:@"accueilli" withArguments:@[@(ms())]];}   // en pause, seuls les boutons répondent
     };
@@ -490,7 +491,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     }
     NSUInteger n=++self.tache;NSString *s=[[self.moteur invokeMethod:@"connaitre" withArguments:@[]] toString];
     self.oreille.sourde=YES;[self.bulle titre:@"Faisons connaissance" texte:s boutons:nil];
-    void (^suite)(void)=^{if(n==self.tache)[self effets:[self.tour invokeMethod:@"accueilli" withArguments:@[@(ms())]]];};
+    void (^suite)(void)=^{if(n!=self.tache)return;[self.moteur invokeMethod:@"aToi" withArguments:@[]];[self effets:[self.tour invokeMethod:@"accueilli" withArguments:@[@(ms())]]];};
     if([Reglages oui:@"parler"])[self.bouche dire:s fin:^{dispatch_after(dispatch_time(DISPATCH_TIME_NOW,200*NSEC_PER_MSEC),dispatch_get_main_queue(),suite);}];
     else suite();
 }
@@ -688,9 +689,9 @@ static BOOL pleinEcran(void){
         return;
     }
     if([op isEqual:@"equipeVue"]){r(@([[self.equipe invokeMethod:@"regarde" withArguments:@[@(round(NSDate.date.timeIntervalSince1970*1000))]] toBool]),nil);return;}   // le bureau est sous ses yeux
-    if([@[@"equipe",@"equipeOrdre",@"equipeValider",@"equipeOuvrir",@"equipeMission",@"equipeChantier",@"equipeArreter",@"equipeGroupe",@"equipeImages",@"equipeCanva"] containsObject:op]){
+    if([@[@"equipe",@"equipeOrdre",@"equipeValider",@"equipeOuvrir",@"equipeMission",@"equipeChantier",@"equipeArreter",@"equipeGroupe",@"equipeImages",@"equipeCanva",@"equipeAjouts",@"equipeConnecter",@"equipeRelier",@"equipeSkillFichier",@"equipeSkillLire",@"equipeModeles"] containsObject:op]){
         if([op isEqual:@"equipe"]){__weak App *w=self;[Esprit lireNiveauGPT:300 fin:^{[w.js[@"hoteChange"] callWithArguments:@[]];}];r([self.equipe invokeMethod:@"etat" withArguments:@[]].toDictionary?:@{},nil);return;}
-        NSString *f=@{@"equipeOrdre":@"ordre",@"equipeValider":@"valider",@"equipeOuvrir":@"ouvrir",@"equipeMission":@"mission",@"equipeChantier":@"chantier",@"equipeArreter":@"arreterProjet",@"equipeGroupe":@"groupe",@"equipeImages":@"images",@"equipeCanva":@"canva"}[op];
+        NSString *f=@{@"equipeOrdre":@"ordre",@"equipeValider":@"valider",@"equipeOuvrir":@"ouvrir",@"equipeMission":@"mission",@"equipeChantier":@"chantier",@"equipeArreter":@"arreterProjet",@"equipeGroupe":@"groupe",@"equipeImages":@"images",@"equipeCanva":@"canva",@"equipeAjouts":@"ajouter",@"equipeConnecter":@"connecter",@"equipeRelier":@"relier",@"equipeSkillFichier":@"skillFichier",@"equipeSkillLire":@"skillLire",@"equipeModeles":@"modeles3D"}[op];
         id second=[op isEqual:@"equipeGroupe"]?(id)Texte(d[@"valeur"]):(id)@([d[@"oui"] boolValue]);   // les réglages d’une équipe arrivent en JSON, relus par Cerveau/outils.js
         void (^ok)(JSValue *)=^(JSValue *v){NSString *s=v.toString;dispatch_async(dispatch_get_main_queue(),^{r(s,nil);});};
         void (^ko)(JSValue *)=^(JSValue *v){NSString *s=v.toString;dispatch_async(dispatch_get_main_queue(),^{r(nil,s);});};

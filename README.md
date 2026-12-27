@@ -10,6 +10,8 @@ Un assistant vocal pour Mac, en français. Tu dis « Jarvis », tu parles, il ag
 - **Écouter et répondre** à voix haute, sans bouton. Tu peux le couper en parlant.
 - **Agir sur le Mac** : ouvrir des applications, écrire, ranger, chercher, gérer la musique.
 - **Travailler en équipe** : un grand chef fait un plan, des petites IA cherchent, écrivent, codent, testent.
+- **Apprendre** : ajoute tes skills et tes connecteurs (MCP), équipe par équipe.
+- **Tourner de petits films** en 3D avec Blender, si tu l'as.
 - **Aider à la maison** : programmes pour le robot mBot2, imprimante Creality K1, raccourcis d'Apple, Home Assistant.
 - **Rester prudent** : il relit et attend ton « oui » avant d'envoyer un message. Il ne supprime rien et ne paie rien.
 

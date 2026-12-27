@@ -25,7 +25,7 @@ test('Identifiants uniques et réglages connus du Mac',()=>{
   assert.equal(ids.length,new Set(ids).size);
   for(const x of j.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(x[1]),x[1]);
   for(const x of h.matchAll(/data-cle="([^"]+)"/g))assert.ok(r.includes('@"'+x[1]+'"'),x[1]);
-  const m=lire('Sources/main.m');for(const x of j.matchAll(/appeler\('(\w+)'/g))assert.ok(m.includes('isEqual:@"'+x[1]+'"'),x[1]);
+  const m=lire('Sources/main.m');for(const x of j.matchAll(/appeler\('(\w+)'/g))assert.ok(m.includes('isEqual:@"'+x[1]+'"')||m.includes('@"'+x[1]+'":@"'),x[1]);
   assert.ok(m.includes('invokeMethod:@"oral"'));for(const f of ['oral','accueil','patience','flux','pret','consigne'])assert.equal(typeof require('../Cerveau/cerveau.js')[f],'function');
   for(const x of h.matchAll(/data-ouvrir="([^"]+)"/g))assert.ok(m.includes('@"'+x[1]+'":@"'),x[1]);
 });

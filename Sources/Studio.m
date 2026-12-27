@@ -49,9 +49,45 @@ static NSString *album(NSString *d,NSUInteger n){
     return l.count?[Photographe garder:l]:@"";
 }
 
+/* Le dossier « Modèles 3D », à côté des ateliers : l'utilisateur y pose ses fichiers. JARVIS recopie ceux qu'un script demande par leur nom, dans le
+   dossier du projet ; le script ne voit jamais ce dossier. Un lien n'est pas suivi : la bulle interdit de lire ce qu'il montre. */
+static NSString *dossierModeles(void){return [[Atelier racine].stringByDeletingLastPathComponent stringByAppendingPathComponent:@"Modèles 3D"];}
+static BOOL estModele(NSString *p,BOOL images){
+    NSString *x=p.pathExtension.lowercaseString;
+    return [@[@"blend",@"glb",@"gltf",@"fbx",@"obj",@"stl",@"ply",@"usdz",@"usd",@"usdc"] containsObject:x]||(images&&[@[@"jpg",@"jpeg",@"png",@"tif"] containsObject:x]);
+}
+static NSArray *listeModeles(void){
+    NSString *d=dossierModeles();NSFileManager *f=NSFileManager.defaultManager;NSMutableArray *l=[NSMutableArray new];
+    for(NSString *n in [[f contentsOfDirectoryAtPath:d error:NULL] sortedArrayUsingSelector:@selector(localizedStandardCompare:)]){
+        NSString *p=[d stringByAppendingPathComponent:n];struct stat s;
+        if([n hasPrefix:@"."]||n.length>120||lstat(p.fileSystemRepresentation,&s)||l.count>=60)continue;
+        if(S_ISREG(s.st_mode)&&s.st_size>0&&s.st_size<=(off_t)2<<30&&estModele(n,YES))[l addObject:n];
+        else if(S_ISDIR(s.st_mode)){   // un dossier téléchargé : la scène et ses images à côté
+            off_t t=0;NSUInteger k=0;BOOL la=NO;
+            for(NSString *x in [f enumeratorAtPath:p]){struct stat u;if(++k>400||t>(off_t)2<<30)break;if(!lstat([p stringByAppendingPathComponent:x].fileSystemRepresentation,&u)&&S_ISREG(u.st_mode)){t+=u.st_size;if(estModele(x,NO))la=YES;}}
+            if(la&&k<=400&&t<=(off_t)2<<30)[l addObject:n];
+        }
+    }
+    return l;
+}
+/* Le même choix que realiste.py : le nom exact, puis sans la fin du nom, puis un nom qui le contient. */
+static NSString *trouverModele(NSArray *l,NSString *voulu){
+    NSString *v=voulu.lowercaseString.precomposedStringWithCanonicalMapping;if(!v.length)return nil;
+    for(int tour=0;tour<3;tour++)for(NSString *n in l){NSString *m=n.lowercaseString.precomposedStringWithCanonicalMapping;if(tour==0?[m isEqual:v]:tour==1?[m.stringByDeletingPathExtension isEqual:v]:[m containsString:v])return n;}
+    return nil;
+}
+static void poserModeles(NSString *d,id voulus){
+    if(![voulus isKindOfClass:NSArray.class]||![voulus count])return;
+    NSFileManager *f=NSFileManager.defaultManager;NSString *la=[d stringByAppendingPathComponent:@"modeles"];struct stat s;
+    [f createDirectoryAtPath:la withIntermediateDirectories:NO attributes:nil error:NULL];
+    if(lstat(la.fileSystemRepresentation,&s)||!S_ISDIR(s.st_mode))return;   // un script a pu laisser un lien à cette place
+    NSArray *l=listeModeles();NSUInteger k=0;
+    for(id v in voulus){NSString *n=k++<8?trouverModele(l,Texte(v)):nil;if(n)[f copyItemAtPath:[dossierModeles() stringByAppendingPathComponent:n] toPath:[la stringByAppendingPathComponent:n] error:NULL];}
+}
+
 @implementation Studio
 +(BOOL)pret{return blender()!=nil;}
-+(NSArray *)actions{return @[@"studioPret",@"studioPhotos",@"studioFilmer",@"studioMonter",@"studioLivrer"];}
++(NSArray *)actions{return @[@"studioPret",@"studioModeles",@"studioDossier",@"studioPhotos",@"studioFilmer",@"studioMonter",@"studioLivrer"];}
 +(void)blender:(NSString *)app sources:(NSString *)dossier{blenderEssai=app;sourcesEssai=dossier;}
 /* Là où macOS range les dessins préparés pour Blender. */
 static NSString *cache(void){
@@ -117,13 +153,19 @@ static BOOL rate(NSDictionary *x,Reponse r){
 }
 +(void)agir:(NSString *)k valeur:(NSString *)a second:(NSString *)b reponse:(Reponse)r{
     if([k isEqual:@"studioPret"]){rendreJson(r,@{@"pret":@(blender()!=nil)});return;}
+    if([k isEqual:@"studioModeles"]){dispatch_async(file(),^{rendreJson(r,@{@"modeles":listeModeles()});});return;}
+    if([k isEqual:@"studioDossier"]){   // le bouton de la fenêtre : le dossier s'ouvre dans le Finder, prêt à recevoir des fichiers
+        NSString *m=dossierModeles();
+        if([NSFileManager.defaultManager createDirectoryAtPath:m withIntermediateDirectories:YES attributes:nil error:NULL]&&[NSWorkspace.sharedWorkspace openURL:[NSURL fileURLWithPath:m isDirectory:YES]])r(@"Pose tes modèles 3D dans ce dossier.",nil);else r(nil,@"Je n’ai pas pu ouvrir le dossier.");
+        return;
+    }
     NSString *d=[Atelier dossier:a];id c=[NSJSONSerialization JSONObjectWithData:[b dataUsingEncoding:NSUTF8StringEncoding]?:NSData.data options:0 error:NULL];
     if(!d||![[self actions] containsObject:k]){r(nil,@"Ce studio n’existe pas.");return;}
     if([k isEqual:@"studioLivrer"]){[self livrer:d titre:[c isKindOfClass:NSDictionary.class]?Texte(c[@"titre"]):@"" reponse:r];return;}
     dispatch_async(file(),^{
         if([k isEqual:@"studioPhotos"]){
-            NSData *f=[NSData dataWithContentsOfFile:ressource(@"figurines.py")];
-            if(!f||![f writeToFile:[d stringByAppendingPathComponent:@"figurines.py"] atomically:YES]){rendre(r,nil,@"Il me manque la boîte à outils du studio.");return;}
+            for(NSString *n in @[@"figurines.py",@"realiste.py"]){NSData *f=[NSData dataWithContentsOfFile:ressource(n)];if(!f||![f writeToFile:[d stringByAppendingPathComponent:n] atomically:YES]){rendre(r,nil,@"Il me manque la boîte à outils du studio.");return;}}
+            poserModeles(d,[c isKindOfClass:NSDictionary.class]?c[@"modeles"]:nil);
             NSDictionary *x=[self lancer:@[@"construire"] bulle:@"studio.sb" dossier:d delai:nombre(c,@"delai",20,240)];if(rate(x,r))return;
             if([x[@"j"][@"soucis"] isKindOfClass:NSArray.class]&&[x[@"j"][@"soucis"] count]){rendreJson(r,x[@"j"]);return;}
             int f2=ouvrirSur(d,@"scene.blend",(off_t)1<<30,NULL);if(f2<0){rendre(r,nil,@"La scène n’a pas été enregistrée.");return;}close(f2);
@@ -138,7 +180,7 @@ static BOOL rate(NSDictionary *x,Reponse r){
         if([k isEqual:@"studioFilmer"]){
             double s=nombre(c,@"secondes",5,90);
             BOOL rapide=![Texte(c[@"moteur"]) isEqual:@"sur"];
-            NSDictionary *x=[self lancer:@[@"filmer",rapide?@"rapide":@"sur",@(de).stringValue,@(fin).stringValue,@(pas).stringValue,@((int)nombre(c,@"largeur",320,1920)).stringValue,@((int)nombre(c,@"hauteur",180,1080)).stringValue,@((int)nombre(c,@"echantillons",4,64)).stringValue,@((int)s).stringValue] bulle:rapide?@"studio-images.sb":@"studio.sb" dossier:d delai:s+90];
+            NSDictionary *x=[self lancer:@[@"filmer",rapide?@"rapide":@"sur",@(de).stringValue,@(fin).stringValue,@(pas).stringValue,@((int)nombre(c,@"largeur",320,1920)).stringValue,@((int)nombre(c,@"hauteur",180,1920)).stringValue,@((int)nombre(c,@"echantillons",4,64)).stringValue,@((int)s).stringValue] bulle:rapide?@"studio-images.sb":@"studio.sb" dossier:d delai:s+90];
             if(!rate(x,r))rendreJson(r,x[@"j"]);return;
         }
         NSDictionary *x=[self lancer:@[@"monter",@(de).stringValue,@(fin).stringValue,@(pas).stringValue,@((int)nombre(c,@"ips",1,60)).stringValue] bulle:@"studio.sb" dossier:d delai:180];if(rate(x,r))return;

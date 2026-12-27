@@ -45,11 +45,21 @@ def chemin(nom):
     return os.path.join(ICI, nom)
 
 
+def forme(s):   # le format voulu par le Vidéaste : debout pour un téléphone, carré, ou couché
+    l, h = s.render.resolution_x, s.render.resolution_y
+    return 'vertical' if h > l else 'carre' if h == l else 'paysage'
+
+
+def tailler(f, grand, petit):
+    return {'vertical': (petit, grand), 'carre': (petit, petit)}.get(f, (grand, petit))
+
+
 def regler(s, moteur, largeur, hauteur, echantillons):
     r = s.render
     r.resolution_x, r.resolution_y, r.resolution_percentage = largeur, hauteur, 100
     r.pixel_aspect_x = r.pixel_aspect_y = 1
-    r.use_border = r.use_compositing = r.use_sequencer = False
+    r.use_border = r.use_sequencer = False
+    r.use_compositing = bool(s.compositing_node_group)   # la lueur autour de ce qui brille
     r.film_transparent = False
     r.image_settings.media_type = 'IMAGE'
     r.image_settings.file_format = 'JPEG'
@@ -88,7 +98,7 @@ def pixels(nom):
 
 def reduire(p):
     import numpy as np
-    x = max(1, round(p.shape[1] / 640))
+    x = max(1, round(max(p.shape[:2]) / 640))
     h, l = p.shape[0] // x * x, p.shape[1] // x * x
     return np.ascontiguousarray(p[:h, :l].reshape(h // x, x, l // x, x, 4).mean(axis=(1, 3)))
 
@@ -161,7 +171,7 @@ def construire():
     if soucis:
         rendre(soucis=soucis)
         sortir(0)
-    regler(s, 'rapide', 1920, 1080, 32)
+    regler(s, 'rapide', *tailler(forme(s), 1920, 1080), 32)
     bpy.ops.wm.save_as_mainfile(filepath=chemin('scene.blend'), compress=True)
     rendre(soucis=[])
 
@@ -176,29 +186,31 @@ def photos(moteur):   # ce qu'on photographie est ce qui sera filmé et donné �
     soucis, ips = [], s.render.fps / (s.render.fps_base or 1)
     secondes = (s.frame_end - s.frame_start + 1) / ips
     l, bouge, avant, tuiles, legendes, cout = plans(s), set(), {}, [], [], []
-    regler(s, moteur, *((1280, 720, 32) if moteur == 'rapide' else (640, 360, 16)))
+    f = forme(s)
+    regler(s, moteur, *(tailler(f, 1280, 720) + (32,) if moteur == 'rapide' else tailler(f, 640, 360) + (16,)))
     for numero, image in moments(l):
         a = time.time()
         photographier(s, image, 'tuile.jpg')
         cout.append(time.time() - a)
         p = reduire(pixels('tuile.jpg'))
         seconde = (image - s.frame_start) / ips
-        if float(p[..., :3].mean()) < .012:
+        if float(p[..., :3].mean()) < .012 and float((p[..., :3].max(axis=2) > .35).mean()) < .0015:   # un plan de nuit peut être sombre, s’il y a quelque chose à voir
             soucis.append('À %.1f s (plan %d), l’image est toute noire : ajoute de la lumière, ou vérifie où regarde la caméra.' % (seconde, numero))
-        elif float(p[..., :3].std()) < .006:
+        elif float(p[..., :3].std()) < .006 and float(p[..., :3].max()) < .35:
             soucis.append('À %.1f s (plan %d), on ne voit qu’une couleur unie : la caméra ne regarde pas la scène, ou elle est dans un objet.' % (seconde, numero))
         tuiles.append(p)
         legendes.append('plan %d à %.1f s' % (numero, seconde))
         for o in s.objects:
             k = tuple(round(v, 3) for r in o.matrix_world for v in r)
-            if o.type != 'CAMERA' and avant.get(o.name, k) != k:
+            loin = max(abs(x - y) for x, y in zip(avant.setdefault(o.name, k), k))
+            # Une image de cinéma peut montrer un objet immobile autour duquel la caméra avance. Son petit tremblement « à la main » ne compte pas.
+            if loin > .12 if o.type == 'CAMERA' and s.get('cinema') else loin and o.type != 'CAMERA':
                 bouge.add(o.name)
-            avant[o.name] = k
     if not bouge:
         soucis.append('Rien ne bouge : aucun objet n’est animé. Pose des images clés.')
     vues = planches(tuiles, legendes)
     cout = sorted(cout[1:] or cout)   # la première image prépare la carte graphique : elle ne dit rien de la vitesse
-    rendre(soucis=soucis[:6], moteur=moteur, vues=vues, plans=len(l), de=s.frame_start, a=s.frame_end, ips=round(ips, 3), secondes=round(secondes, 1),
+    rendre(soucis=soucis[:6], moteur=moteur, vues=vues, plans=len(l), de=s.frame_start, a=s.frame_end, ips=round(ips, 3), secondes=round(secondes, 1), format=f,
            objets=len(s.objects), bouge=len(bouge), cout=round(cout[len(cout) // 2], 3), ms=int((time.time() - DEBUT) * 1000))
 
 

@@ -36,6 +36,7 @@ static NSString *const AMORCE_COMPILER=@"import sys\nf=sys.argv[1]\ncompile(open
 
 @implementation Atelier
 +(NSArray *)actions{return @[@"atelierEcrire",@"atelierEssayer"];}
++(NSString *)racine{return racine();}
 +(NSString *)dossier:(NSString *)projet{return dossierProjet(projet,NO);}
 +(void)racine:(NSString *)chemin modele:(NSString *)modele{racineEssai=chemin;modeleEssai=modele;}
 

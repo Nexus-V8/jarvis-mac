@@ -597,6 +597,7 @@ static void basculerCentre(void){
     if([[Intendant actions] containsObject:k]){[self.intendant agir:k valeur:a second:b reponse:r];return;}
     if([[Atelier actions] containsObject:k]){[Atelier agir:k valeur:a second:b reponse:r];return;}
     if([[Studio actions] containsObject:k]){[Studio agir:k valeur:a second:b reponse:r];return;}
+    if([[Ajouts actions] containsObject:k]){[Ajouts agir:k valeur:a second:b reponse:r];return;}
     if([[Photographe actions] containsObject:k]){[Photographe agir:k valeur:a second:b reponse:r];return;}
     if([[Lecteur actions] containsObject:k]){[Lecteur agir:k valeur:a second:b reponse:r];return;}
     if([[Messagerie actions] containsObject:k]){[self.messagerie agir:k valeur:a second:b reponse:r];return;}
@@ -605,7 +606,7 @@ static void basculerCentre(void){
     if([[Videaste actions] containsObject:k]){[self.videaste agir:k valeur:a second:b reponse:r];return;}
     if([k isEqual:@"fermerFenetres"]){[self fermerFenetres:a onglet:b.length>0 reponse:r];return;}
     if([@[@"petitCerveau",@"petitEtat",@"petitModele"] containsObject:k]){self.petit(k,r);return;}
-    if([k isEqual:@"equipeMontrer"]){self.equipe(k,a);r(@"J’ouvre la page de ton équipe.",nil);return;}
+    if([k isEqual:@"equipeMontrer"]){self.equipe(k,a);r([a isEqual:@"ajouts"]?@"J’ouvre la page « Connecteurs et skills ». C’est là que tu les ajoutes.":@"J’ouvre la page de ton équipe.",nil);return;}
     if([k isEqual:@"equipePause"]){self.equipe(k,a);r(a.length?@"L’équipe se remet au travail.":@"L’équipe est en pause.",nil);return;}
     if([k isEqual:@"quitterTout"]){[self toutFermer:a reponse:r];return;}
     if([k isEqual:@"notifications"]){[self notifications:r];return;}

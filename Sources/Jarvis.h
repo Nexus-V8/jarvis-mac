@@ -233,14 +233,26 @@ NSString *plier(NSString *s);            /* minuscules, sans accent ni ponctuati
 +(NSArray *)actions;
 +(void)agir:(NSString *)k valeur:(NSString *)a second:(NSString *)b reponse:(Reponse)r;
 +(NSString *)profil:(NSString *)modele projet:(NSString *)p python:(NSString *)py outils:(NSString *)o;   /* le modèle Cerveau/bulle.sb, rempli */
++(NSString *)racine;                       /* le dossier de tous les ateliers */
 +(NSString *)dossier:(NSString *)projet;   /* le vrai dossier d’un projet déjà créé, ou rien si le nom ne convient pas */
 +(void)racine:(NSString *)chemin modele:(NSString *)modele;   /* pour les essais seulement : un autre dossier, un autre modèle */
+@end
+
+/* Ce que l'utilisateur ajoute : un skill, seulement lu ; un connecteur (un service MCP), dont JARVIS demande et appelle les outils. La clé vit dans le Trousseau. */
+@interface Ajouts : NSObject
++(NSDictionary *)skillDans:(NSURL *)u erreur:(NSString **)e;                            /* {fichier, contenu} */
++(NSArray *)actions;
++(void)agir:(NSString *)k valeur:(NSString *)a second:(NSString *)b reponse:(Reponse)r;
++(NSString *)verifier:(NSString *)adresse;                                              /* nil si l'adresse convient, sinon pourquoi ; attend le réseau */
++(BOOL)garderCle:(NSString *)cle pour:(NSString *)id adresse:(NSString *)adresse;
++(void)oublierCle:(NSString *)id;
 @end
 
 /* Le lecteur du Chercheur : ouvre une page https d'un site public et rend son HTML. Ni ton réseau chez toi, ni ce Mac, ni cookie. */
 @interface Lecteur : NSObject
 +(NSArray *)actions;
 +(void)agir:(NSString *)k valeur:(NSString *)a second:(NSString *)b reponse:(Reponse)r;
++(BOOL)sitePublic:(NSURL *)u;   /* https et un vrai site public, nom et adresse réseau compris : attend le réseau */
 +(void)modeEssai:(BOOL)oui;   /* pour les essais seulement : accepte localhost et un certificat de test */
 +(BOOL)adresseAcceptee:(NSString *)u;   /* la forme de l'adresse seulement, sans réseau : pour les essais */
 +(BOOL)ipPublique:(NSString *)ip;   /* faux pour ce Mac, ton réseau chez toi et les adresses réservées */

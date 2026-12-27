@@ -1,4 +1,4 @@
-/* Les réglages de chaque équipe : ensemble ou séparément, connecteurs, savoir-faire, consigne ; et la nouvelle équipe Réseaux sociaux.
+/* Les réglages de chaque équipe : ensemble ou séparément, connecteurs, skills, consigne ; et la nouvelle équipe Réseaux sociaux.
    Aucune IA n'est appelée : un faux cerveau répond, et on regarde ce que chaque petite IA a vraiment reçu. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const E=require('../Cerveau/equipe.js'),O=require('../Cerveau/outils.js'),K=require('../Cerveau/chef.js'),C=require('../Cerveau/cerveau.js');
@@ -56,7 +56,7 @@ test('Testeurs : séparés au départ, ensemble si Camille le veut',async()=>{
   const b=banc();b.q.facon('createurs','separe');assert.equal(regl(b,'testeurs').travail,'separe');b.q.mission('écris un poème','createur');await fini(b);assert.equal(b.de('conseil').length,0);
   const c=banc();c.q.facon('createurs','separe');assert.match(c.q.facon('testeurs','ensemble'),/Testeurs : ils travaillent ensemble/);c.q.mission('écris un poème','createur');await fini(c);assert.equal(c.de('conseil').length,2);assert.ok(c.de('conseil').every(d=>/^testeur/.test(d.agent)));
 });
-test('Chaque équipe a ses connecteurs et ses savoir-faire ; ce qui est coupé disparaît vraiment de la consigne',async()=>{
+test('Chaque équipe a ses connecteurs et ses skills ; ce qui est coupé disparaît vraiment de la consigne',async()=>{
   for(const g of K.GROUPES){const d=O.decrire({},g.id);assert.ok(d.outils.length,g.nom+' a au moins un connecteur');for(const x of [...d.outils,...d.savoirs])assert.ok(x.nom&&x.dit&&x.oui,g.id)}
   assert.ok(O.decrire({},'videastes').outils.some(x=>x.id==='blender'));assert.ok(O.decrire({},'reseaux').outils.some(x=>x.id==='canva'));
   const b=banc();b.q.facon('toutes','separe');b.q.mission('écris un poème','createur');await fini(b);assert.match(b.de('oeuvre')[0].systeme,/Une histoire : dès le début/);

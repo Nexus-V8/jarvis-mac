@@ -689,7 +689,7 @@ function studio(plus={}){let n=0;const vus=[];return Object.assign(async x=>{vus
 const videaste=(st,o={})=>banc({studio:st,...o,penser:(d,t,n)=>o.penser?.(d,t,n)??(t==='plan'?plan('Film des mondes',['videaste','Fais le film',[],'opus']):t==='oeuvre'?oeuvre('Les mondes cachés',SCENE,'python'):undefined)});
 test('Un film : construit, montré aux testeurs, tourné en entier, puis « montre-moi » lance la vidéo',async()=>{
   const st=studio(),quoi=new Set();const b=videaste(st,{change:q=>{const x=q?.etat().groupes.flatMap(g=>g.membres).find(x=>/^Tourne/.test(x.quoi));if(x)quoi.add(x.quoi)}});b.q.chantier('un film sur les mondes');await b.jusque(()=>b.dits.some(x=>/est fini/.test(x)));
-  assert.deepEqual(st.vus.map(x=>x.k),['studioPret','studioPhotos','studioFilmer','studioFilmer','studioMonter','studioLivrer']);
+  assert.deepEqual(st.vus.map(x=>x.k),['studioModeles','studioPret','studioPhotos','studioFilmer','studioFilmer','studioMonter','studioLivrer']);
   const t=b.de('teste')[0];assert.match(t.demande,/PHOTOS DU FILM/);assert.match(t.demande,/comme au cinéma/);assert.deepEqual(t.images,'photo-1','le testeur voit les images');assert.ok(!b.faits.some(x=>x.k==='atelierEssayer'),'pas d’essai Python pour un film');
   const c=b.q.etat().creations[0];assert.match(c.film,/Les mondes cachés\.mp4$/);assert.match(c.fichier,/\.py$/);assert.match(b.dits.join(' '),/Le film dure 16 secondes, sans le son/);assert.match(b.dits.join(' '),/en regardant les images/);assert.ok([...quoi].some(x=>/image 200 sur 384/.test(x)),[...quoi].join());
   assert.match(await b.q.ouvrir(),/Je lance le film/);assert.equal(b.faits.at(-1).a,c.film);

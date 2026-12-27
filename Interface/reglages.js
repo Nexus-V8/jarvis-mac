@@ -26,7 +26,7 @@ Object.assign(exemple.equipe,{ensemble:3,ensembleMax:4,libre:true,chef:{quoi:'',
  niveaux:{claude:{cinq:.37,cinqRetour:Date.now()+2*36e5,semaine:.59,semaineRetour:Date.now()+50*36e5},chatgpt:{cinq:.02,cinqRetour:Date.now()+3*36e5,semaine:0,semaineRetour:0}}});exemple.reglages.tempsLibre=exemple.reglages.tempsWeb=exemple.reglages.montrerFini=true;
  const noms='Oscar Lucienne Basile Olympe Simone Violette Marguerite Hector Ninon Gaston Roxane Barnabé Félix Colette Octave Max Edgar Perle Raoul Ulysse Achille Gustave Suzanne Arsène Rosalie Victor Firmin Anatole Igor Casimir'.split(' '),ou=[['etang','regarder','Je compte les poissons'],0,['bureau','lire','Un vieux livre m’attend'],['hamac','dormir','J’ai rêvé trop fort cette nuit'],['banc','lire','Pour relire mes répliques'],['herbe','regarder','La lumière est belle ici'],0,['pingpong','regarder','Je vais gagner'],['collegue','regarder','J’aime ses idées','createur3'],['piste','regarder','Trois tours, et je me sens léger'],0,['cafe','boire','Un café et ça repart'],['hamac','dormir','Le film était long'],['bureau','regarder','Je finis mon idée'],['musique','danser','Cette chanson !'],0,['pingpong','regarder','Je le bats toujours'],['etang','lire','Le calme'],['halteres','regarder','Je soulève plus lourd que mon robot'],['bureau','lire','Mes vis sont bien rangées'],['etang','regarder','Zen'],['cafe','boire','Entre deux lettres'],['bureau','regarder','Je suis bien ici'],['collegue','regarder','Pour lui dire bonjour','chef'],['herbe','danser','J’ai flairé le soleil'],['banc','asseoir','Mes jambes ont tout vu'],['bureau','regarder','Je me méfie du jardin'],['musique','danser','Ça se range en rythme'],['hamac','dormir','D’un œil seulement'],['herbe','regarder','Je veille d’ici']];
  exemple.equipe.groupes.flatMap(g=>g.membres).forEach((x,i)=>{x.prenom=noms[i];const o=ou[i];x.corps=o?{lieu:o[0],geste:o[1],pourquoi:o[2],...(o[3]?{qui:o[3],chez:o[3]==='chef'?'Le grand chef':'Violette'}:{}),allure:'flane',t:ILYA(3),fin:Date.now()+(4+i%9)*6e4}:null;if(x.couple)x.couple=x.couple==='Dessinatrice'?'Violette':'Simone';if(i%3===0)x.envie='J’ai envie de rire un peu avec quelqu’un qui parle lentement.'});
- exemple.equipe.groupes.forEach(g=>{g.reglages=globalThis.REGLAGES_EXEMPLE?.[g.id]});   // Outils/assembler.cjs les prend dans le vrai Cerveau/outils.js
+ exemple.equipe.groupes.forEach(g=>{g.reglages=globalThis.REGLAGES_EXEMPLE?.[g.id]});exemple.equipe.ajouts=globalThis.AJOUTS_EXEMPLE;   // Outils/assembler.cjs les prend dans le vrai Cerveau/outils.js et le vrai Cerveau/ajouts.js
  exemple.equipe.mur.forEach(p=>{p.nom=noms[p.qui==='chercheur'?0:4];p.texte=p.texte.replace('Dialoguiste','Simone').replace('Dessinatrice','Violette')});
  exemple.equipe.espace={sols:{robot3d:170},objets:['fontaine','lampadaire','parasol','potager','feu','tente','statue','fleurs','sapin','trampoline','bibliotheque','cabane'].map((quoi,n)=>({quoi,n,par:'Oscar'}))};
  exemple.equipe.sondage={t:ILYA(6),question:'Est-ce que tu t’ennuies ?',fini:true,reponses:[['Gaston','non','Pas du tout, je range mes idées par taille.'],['Violette','peu','Un peu, il manque du bleu dans ma journée.'],['Achille','non','Non, je regarde les couches monter.'],['Félix','oui','Oui ! Donne-moi un film à regarder.']].map(([nom,avis,texte])=>({nom,avis,texte}))}}
@@ -61,6 +61,7 @@ function page(nom){
   for(const s of tous('main>section'))s.hidden=s.id!=='p-'+nom;
   document.querySelector('main').scrollTop=0;
   if(nom==='equipe'){onglet('direct');peindreEquipe();vue()}
+  if(nom==='ajouts'){ajoutsVus='';peindreAjouts()}
   if(nom==='cerveau'){modeles();compte()}
   if(nom==='maison')appeler('raccourcis').then(l=>$('lRaccourcis').replaceChildren(...l.map(x=>{const o=el('option');o.value=x;return o}))).catch(()=>{});
 }
@@ -178,29 +179,100 @@ function fiche(q){
   const file=q.missions.filter(x=>x.agent===g.agent&&x.etat==='attente').map(x=>{const l=el('div','note');l.append(el('time','','à faire'),el('span','',x.texte));return l});
   return [h,...membres,...regles,...file,...agents.flatMap(a=>a.journal).sort((a,b)=>b.t-a.t).slice(0,10).map(note)];
 }
+/* Les connecteurs et les skills d'une équipe : les siens, puis ceux que l'utilisateur a ajoutés pour elle. Les mêmes lignes dans sa fiche et sur la page « Connecteurs et skills ». */
+function interrupteur(nom,dit,oui,fait,cle){
+  const n=el('label','ligne'),t=el('span','',nom),i=el('input');t.append(el('small','',dit));i.type='checkbox';i.setAttribute('role','switch');i.dataset.reglage=cle;i.checked=oui;i.onchange=()=>fait(i.checked,i);n.append(t,i);return n;
+}
+function deLEquipe(g,a,garder){
+  const r=g.reglages,l=[],sien=a?.equipes.find(x=>x.id===g.id),bloc=(titre,liste,champ,ajoutes,quoi)=>{
+    const c=el('div','groupe');c.append(...liste.map(o=>{if(!o.fixe)return interrupteur(o.nom,o.dit,o.oui,(v,i)=>garder({[champ]:[o.id,v]},i),champ+'-'+o.id);const n=el('div','ligne'),t=el('span','',o.nom);t.append(el('small','',o.dit));n.append(t,el('span','fixe','Toujours'));return n}),
+      ...ajoutes.map(o=>interrupteur(o.nom,'Ajouté par toi'+(o.oui?'':', coupé pour tout le monde')+(o.dit?'. '+o.dit:''),o.groupes.includes(g.id),(v,i)=>ordre('equipeAjouts',{id:JSON.stringify({[quoi]:[o.id,g.id,v]})},i),quoi+'-'+o.id)));
+    if(c.childNodes.length)l.push(el('h3','',titre),c)};
+  bloc('Connecteurs',r.outils,'outil',sien?.connecteurs?a.connecteurs.map(c=>({...c,dit:c.hote})):[],'connecteurGroupe');bloc('Skills',r.savoirs,'savoir',sien?.skills?a.skills:[],'skillGroupe');
+  return l;
+}
 /* Les réglages de l'équipe choisie. Refaits seulement s'ils ont changé : ta consigne ne s'efface pas pendant que tu l'écris. */
 let reglagesVus='';
 function reglagesGroupe(q){
   const g=q.groupes?.find(x=>x.id===choisi),r=g?.reglages,b=$('reglagesGroupe');b.hidden=!r;if(!r){reglagesVus='';return}
-  const vu=g.id+JSON.stringify(r);if(vu===reglagesVus)return;
-  const memeEquipe=reglagesVus.startsWith(g.id+'{'),ecrit=memeEquipe&&document.activeElement?.id==='saConsigne'?document.activeElement.value:null,foyer=memeEquipe?document.activeElement?.dataset?.reglage:'';reglagesVus=vu;
+  const vu=g.id+JSON.stringify([r,q.ajouts]);if(vu===reglagesVus)return;
+  const memeEquipe=reglagesVus.startsWith(g.id+'['),ecrit=memeEquipe&&document.activeElement?.id==='saConsigne'?document.activeElement.value:null,foyer=memeEquipe?document.activeElement?.dataset?.reglage:'';reglagesVus=vu;
   const garder=(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(bien=>{if(!bien){reglagesVus='';peindreEquipe()}}),l=[];
   if(r.modes.length){
     const c=el('div','groupe'),s=el('div','segments');c.id='facon';s.setAttribute('role','radiogroup');s.setAttribute('aria-label','Comment les trois travaillent');
     s.append(...r.modes.map(m=>{const x=el('button','',m.nom);x.setAttribute('role','radio');x.dataset.reglage='mode-'+m.id;x.setAttribute('aria-checked',String(m.id===r.travail));x.onclick=()=>garder({travail:m.id},x);return x}));
     c.append(s,el('p','',r.modes.find(m=>m.id===r.travail)?.dit||''));l.push(el('h3','','Comment les trois travaillent'),c);
   }
-  const lignes=(titre,liste,champ)=>{if(!liste.length)return;const c=el('div','groupe');c.append(...liste.map(o=>{
-    const n=el(o.fixe?'div':'label','ligne'),t=el('span','',o.nom);t.append(el('small','',o.dit));n.append(t);
-    if(o.fixe){n.append(el('span','fixe','Toujours'));return n}
-    const i=el('input');i.type='checkbox';i.setAttribute('role','switch');i.dataset.reglage=champ+'-'+o.id;i.checked=o.oui;i.onchange=()=>garder({[champ]:[o.id,i.checked]},i);n.append(i);return n}));l.push(el('h3','',titre),c)};
-  lignes('Connecteurs',r.outils,'outil');lignes('Savoir-faire',r.savoirs,'savoir');
+  l.push(...deLEquipe(g,q.ajouts,garder));
   if(r.consigne!=null){
     const c=el('div','groupe consigne'),z=el('textarea'),d=el('div','row'),x=el('button','primary','Garder');z.id='saConsigne';z.maxLength=400;z.value=ecrit??r.consigne;z.placeholder='Par exemple : toujours en bleu, et des phrases très courtes.';z.setAttribute('aria-label','Ta consigne pour cette équipe');
     x.onclick=()=>garder({consigne:z.value},x);d.append(el('small','','Suivie à chaque travail. Vide la case pour l’enlever.'),x);c.append(z,d);l.push(el('h3','','Ta consigne'),c);
   }
+  const plus=el('button','','Ajouter un connecteur ou un skill');plus.dataset.reglage='plus';plus.onclick=()=>{equipeVue=g.id;page('ajouts')};l.push(plus);
   b.replaceChildren(...l);if(ecrit!=null)b.querySelector('textarea').focus();else if(foyer)b.querySelector('[data-reglage="'+foyer+'"]')?.focus();
 }
+/* ---------- la page « Connecteurs et skills » ---------- */
+/* Des services essayés pour de vrai le 27 décembre 2026 : ils répondaient sans compte ni clé. */
+const IDEES=[['Context7','https://mcp.context7.com/mcp',['codeurs','videastes'],'les modes d’emploi à jour, Blender compris'],['Exa','https://mcp.exa.ai/mcp',['createurs','reseaux'],'chercher sur Internet'],['DeepWiki','https://mcp.deepwiki.com/mcp',['codeurs'],'comprendre un projet GitHub']];
+let ajoutsVus='',equipeVue='videastes',skillOuvert='',outilsOuverts='';
+const nomsEquipes=(a,l)=>l.length?l.map(g=>a.equipes.find(x=>x.id===g)?.nom).join(', '):'aucune équipe';
+const ajout=(p,b)=>ordre('equipeAjouts',{id:JSON.stringify(p)},b).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}return ok});
+/* Retirer demande deux clics : le premier pose la question. */
+function retirer(nom,fait){
+  const b=el('button','croix');b.append(croix());b.setAttribute('aria-label','Retirer '+nom);
+  b.onclick=()=>{if(b.dataset.sur)return fait(b);b.dataset.sur='1';b.className='';b.textContent='Retirer ?';b.setAttribute('aria-label','Oui, retirer '+nom);setTimeout(()=>{if(b.isConnected&&b.dataset.sur){delete b.dataset.sur;b.className='croix';b.replaceChildren(croix());b.setAttribute('aria-label','Retirer '+nom)}},5000)};return b;
+}
+const puces=(id,l,choisies)=>$(id).replaceChildren(...l.map(g=>{const n=el('label'),i=el('input');i.type='checkbox';i.value=g.id;i.checked=choisies.includes(g.id);n.append(i,document.createTextNode(g.nom));return n}));
+const cochees=id=>[...$(id).querySelectorAll('input:checked')].map(i=>i.value);
+function peindreAjouts(){
+  const q=etat.equipe,a=q?.ajouts;if(!a||$('p-ajouts').hidden)return;
+  const vu=equipeVue+outilsOuverts+JSON.stringify([a,q.groupes.map(g=>g.reglages)]);if(vu===ajoutsVus)return;ajoutsVus=vu;
+  const foyer=$('p-ajouts').contains(document.activeElement)?document.activeElement.dataset?.reglage:'';
+  const ligne=(x,dit,champ,...boutons)=>{
+    const n=el('div','ligne ajoute'),t=el('span','',x.nom),r=el('div','row'),i=el('input');t.append(...dit.map(s=>el('small','',s)));i.type='checkbox';i.setAttribute('role','switch');i.setAttribute('aria-label',x.nom+' allumé');i.dataset.reglage=champ+'-'+x.id;i.checked=x.oui;i.onchange=()=>ajout({[champ]:[x.id,i.checked]},i);
+    r.append(...boutons,i);n.append(t,r);return n};
+  $('mesSkills').replaceChildren(...(a.skills.length?a.skills.map(s=>{
+    const m=el('button','','Modifier');m.setAttribute('aria-label','Modifier '+s.nom);m.dataset.reglage='modifier-'+s.id;m.onclick=()=>appeler('equipeSkillLire',{id:s.id}).then(x=>ouvrirSkill(JSON.parse(x))).catch(erreur);
+    return ligne(s,[s.dit,'Pour : '+nomsEquipes(a,s.groupes)].filter(Boolean),'skillOui',m,retirer(s.nom,b=>ajout({retirerSkill:s.id},b)));
+  }):[el('div','vide','Aucun pour l’instant. Écris le premier, ou choisis un fichier SKILL.md.')]));
+  $('mesConnecteurs').replaceChildren(...(a.connecteurs.length?a.connecteurs.flatMap(c=>{
+    const on=c.outils.filter(o=>o.oui).length,b=el('button','','Outils'),ouvert=outilsOuverts===c.id;b.setAttribute('aria-expanded',String(ouvert));b.setAttribute('aria-label','Outils de '+c.nom);b.dataset.reglage='outils-'+c.id;b.onclick=()=>{outilsOuverts=ouvert?'':c.id;peindreAjouts()};
+    const l=[ligne(c,[c.hote+', '+(on?on+(on>1?' outils allumés':' outil allumé')+' sur '+c.outils.length:'aucun outil allumé sur '+c.outils.length+' : clique sur « Outils » pour choisir'),'Pour : '+nomsEquipes(a,c.groupes)],'connecteurOui',b,retirer(c.nom,x=>ajout({retirerConnecteur:c.id},x)))];
+    if(ouvert){
+      const d=el('div','outils'),maj=el('button','','Mettre à jour la liste');maj.dataset.reglage='maj-'+c.id;maj.onclick=()=>ordre('equipeRelier',{id:c.id},maj);
+      d.append(...c.outils.map(o=>{const dit=(o.sorte==='lecture'?'Il ne fait que lire. ':o.sorte==='inconnu'?'Ce service ne dit pas s’il modifie quelque chose. Allume-le si tu lui fais confiance. ':'Bloqué : il peut envoyer, modifier ou supprimer. ')+(o.dit.length>160?o.dit.slice(0,157)+'…':o.dit);
+        if(o.sorte!=='bloque')return interrupteur(o.nom,dit,o.oui,(v,i)=>ajout({outil:[c.id,o.nom,v]},i),'outil-'+c.id+o.nom);const n=el('div','ligne'),t=el('span','',o.nom);t.append(el('small','',dit));n.append(t,el('span','fixe','Bloqué'));return n}),maj);l.push(d);
+    }
+    return l;
+  }):[el('div','vide','Aucun pour l’instant.')]));
+  $('choixEquipe').replaceChildren(...q.groupes.filter(g=>g.reglages.outils.length||g.reglages.savoirs.length).map(g=>{const b=el('button','',g.nom);b.dataset.reglage='equipe-'+g.id;b.setAttribute('aria-pressed',String(g.id===equipeVue));b.onclick=()=>{equipeVue=g.id;peindreAjouts()};return b}));
+  const g=q.groupes.find(x=>x.id===equipeVue)||q.groupes[0];
+  $('dansEquipe').replaceChildren(...deLEquipe(g,a,(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}})));
+  if(foyer)$('p-ajouts').querySelector('[data-reglage="'+CSS.escape(foyer)+'"]')?.focus();
+}
+/* Le formulaire d'un skill : vide, rempli par un fichier, ou pour en modifier un. */
+function ouvrirSkill(s={}){
+  const a=etat.equipe.ajouts,l=a.equipes.filter(g=>g.skills);skillOuvert=s.id||'';$('titreSkill').textContent=s.id?'Modifier « '+s.nom+' »':'Nouveau skill';
+  $('skillNom').value=s.nom||'';$('skillDit').value=s.dit||'';$('skillGuide').value=s.guide||'';puces('skillEquipes',l,s.groupes||(l.some(g=>g.id===equipeVue)?[equipeVue]:[]));
+  const note=[s.coupe?'Ce fichier est très long : j’ai gardé le début.':'',s.programmes?'Il parle de programmes livrés avec lui. JARVIS ne les lance pas : seule la méthode écrite servira.':''].filter(Boolean).join(' ');$('skillNote').textContent=note;$('skillNote').hidden=!note;
+  $('formSkill').hidden=false;$('boutonsSkill').hidden=true;$('formSkill').scrollIntoView({block:'nearest'});$('skillNom').focus();
+}
+const fermerSkill=()=>{$('formSkill').hidden=true;$('boutonsSkill').hidden=false;skillOuvert=''};
+$('nouveauSkill').onclick=()=>ouvrirSkill();$('annulerSkill').onclick=fermerSkill;
+$('fichierSkill').onclick=e=>{const b=e.currentTarget;b.disabled=true;appeler('equipeSkillFichier').then(s=>{if(s)ouvrirSkill(JSON.parse(s))}).catch(erreur).finally(()=>{b.disabled=false})};
+$('formSkill').onsubmit=e=>{e.preventDefault();ajout({skill:{id:skillOuvert,nom:$('skillNom').value,dit:$('skillDit').value,guide:$('skillGuide').value,groupes:cochees('skillEquipes')}},$('garderSkill')).then(ok=>{if(ok)fermerSkill()})};
+function ouvrirConnecteur(){
+  const l=etat.equipe.ajouts.equipes.filter(g=>g.connecteurs);$('connecteurNom').value=$('connecteurUrl').value='';$('connecteurCle').checked=false;puces('connecteurEquipes',l,l.some(g=>g.id===equipeVue)?[equipeVue]:[]);
+  $('connecteurIdees').replaceChildren(...IDEES.map(([nom,url,pour,dit])=>{const b=el('button','',nom+' : '+dit);b.type='button';b.onclick=()=>{$('connecteurNom').value=nom;$('connecteurUrl').value=url;$('connecteurCle').checked=false;puces('connecteurEquipes',l,pour)};return b}));
+  $('formConnecteur').hidden=false;$('boutonsConnecteur').hidden=true;$('formConnecteur').scrollIntoView({block:'nearest'});$('connecteurNom').focus();
+}
+const fermerConnecteur=()=>{$('formConnecteur').hidden=true;$('boutonsConnecteur').hidden=false};
+$('nouveauConnecteur').onclick=ouvrirConnecteur;$('annulerConnecteur').onclick=fermerConnecteur;
+$('formConnecteur').onsubmit=e=>{
+  e.preventDefault();const b=$('relierConnecteur');b.textContent='Je le contacte…';
+  ordre('equipeConnecter',{id:JSON.stringify({nom:$('connecteurNom').value,url:$('connecteurUrl').value,cle:$('connecteurCle').checked,groupes:cochees('connecteurEquipes')})},b).then(ok=>{b.textContent='Relier';if(ok)fermerConnecteur()});
+};
+$('dossierModeles').onclick=e=>ordre('equipeModeles',{},e.currentTarget);
 function peindreEquipe(){
   const q=etat.equipe;if(!q||!q.agents)return;
   if(!salle)salle=Bureau.creerBureau($('salle'),{calme:matchMedia('(prefers-reduced-motion: reduce)').matches,choisir,visible:()=>!document.hidden&&!$('p-equipe').hidden,dit:p=>{dits.add(p.id);peindreDires()}});
@@ -217,6 +289,7 @@ function peindreEquipe(){
     const b=el('button',g.membres.some(x=>x.etat==='travaille')?'vif':'',g.nom);b.dataset.groupe=g.id;b.setAttribute('aria-pressed',String(g.id===choisi));b.onclick=()=>choisir(g.id);return b;
   }));
   if(foyer)document.querySelector('[data-groupe='+foyer+']')?.focus();
+  peindreAjouts();
   $('attente').replaceChildren(...q.avalider.map(x=>{
     const d=el('div','valider'),r=el('div','row'),oui=el('button','primary','Envoyer'),non=el('button','','Jeter');
     oui.onclick=()=>ordre('equipeValider',{id:x.id,oui:true},oui);non.onclick=()=>ordre('equipeValider',{id:x.id,oui:false},non);

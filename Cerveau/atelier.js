@@ -14,7 +14,7 @@ const slug=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 const nomProjet=(titre,suffixe)=>(slug(titre)+'-'+String(suffixe||'').toLowerCase().replace(/[^a-z0-9]/g,'')).replace(/-+$/,'').slice(0,50);
 const ROBOT=/^[ \t]*(?:import|from)[ \t]+(?:cyberpi|mbot2|mbuild|event|gamepad)\b/m;
 const ECRAN=/^[ \t]*(?:import|from)[ \t]+(?:tkinter|turtle|pygame|pyglet|kivy|wx|PyQt\d?|PySide\d?)\b/m;
-const BLENDER=/^[ \t]*(?:import|from)[ \t]+bpy\b/m,FIGURINES=/^[ \t]*(?:import|from)[ \t]+figurines\b/m;
+const BLENDER=/^[ \t]*(?:import|from)[ \t]+bpy\b/m,FIGURINES=/^[ \t]*(?:import|from)[ \t]+(?:figurines|realiste)\b/m;
 /* Le bruit de la mécanique de l'atelier n'intéresse pas le Codeur : on garde seulement ce qui vient de son programme. */
 function nettoyer(s,max=3000){
   const l=String(s??'').replace(/\r/g,'').split('\n'),o=[];

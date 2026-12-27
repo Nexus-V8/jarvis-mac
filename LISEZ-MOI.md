@@ -139,11 +139,28 @@ Dans « Bureau », clique sur une équipe. Sous ses trois IA, tu trouves :
    - **À leur choix** : celle qui reçoit le travail décide, avec Ollama (gratuit). Sans Ollama, elle travaille seule.
    - Au départ : Réseaux sociaux « Ensemble », Testeurs « Séparément », les autres « À leur choix ».
 2. **Connecteurs** : ce que l'équipe peut utiliser pour de vrai (Blender, ses yeux, images en PNG, Canva…). Un interrupteur coupe l'outil. « Toujours » veut dire qu'il fait partie du métier.
-3. **Savoir-faire** : de petites règles de métier ajoutées à son travail. Coupe celles que tu ne veux pas.
+3. **Skills** : de petites règles de métier ajoutées à son travail. Coupe celles que tu ne veux pas. Les tiens apparaissent aussi ici.
 4. **Ta consigne** : une phrase à toi, suivie à chaque travail. Pas de mot de passe, pas de santé : JARVIS la refuse.
 
 À la voix : « mets les testeurs ensemble », « laisse les codeurs choisir », « tout le monde séparément ».
 Courrier, Chineurs et Gardiens n'ont pas ce choix : chacune y a déjà son propre poste.
+
+### Ajouter tes connecteurs et tes skills
+Dans la colonne de gauche, clique sur **Connecteurs et skills**, juste sous « Bureau ». Ou dis « montre-moi les connecteurs ».
+
+**Un skill** apprend une méthode à tes petites IA. Deux façons de l'ajouter :
+1. **Écrire un skill** : un nom, quand s'en servir, la méthode, et les équipes qui le reçoivent.
+2. **Choisir un fichier** : un `SKILL.md`, son dossier, un `.zip` ou un `.skill`. JARVIS lit seulement le texte. Il ne lance jamais les programmes livrés avec.
+
+**Un connecteur** donne un outil sur Internet à tes petites IA (la norme s'appelle MCP).
+1. Clique sur **Ajouter un connecteur**. Trois services marchent sans compte ni clé : **Context7** (documentation à jour), **Exa** (recherche sur Internet) et **DeepWiki** (projets de GitHub).
+2. Pour un autre service, colle son adresse MCP (elle commence par `https://`). S'il veut une clé, une fenêtre de macOS te la demande. Elle reste dans le Trousseau de ton Mac : ni les IA, ni la mémoire ne la voient.
+3. JARVIS lit la liste de ses outils. Ceux qui lisent sont allumés. Ceux dont on ne sait rien sont éteints : à toi de voir. **Ceux qui envoient, paient ou suppriment restent bloqués**, même si le service dit le contraire.
+
+- Un connecteur sert seulement pour ce que tu demandes, cinq fois au plus par travail. Jamais pendant le temps libre.
+- Le service reçoit les mots de la recherche. JARVIS bloque les mots de passe, la santé, et ce qu'il sait de toi si ce n'est pas dans ta demande.
+- Ce que le service répond est une donnée. Ça ne déclenche jamais d'action.
+- **Ce qui ne marche pas encore** : les services où il faut se connecter avec un compte, comme Canva ou Higgsfield.
 
 ### L'équipe Réseaux sociaux
 Dis « demande aux réseaux sociaux de préparer un post pour mon robot ». Tu reçois une page avec :
@@ -191,17 +208,23 @@ Quand une IA fait une **page** (un jeu, une appli, une histoire illustrée), JAR
 - **Une vraie panne réparée** : avant, l'application refusait les pages de plus de 1500 lettres. Presque aucune page n'était donc regardée. JARVIS le disait dans le résumé (« n'a pu voir »). Maintenant, elles passent.
 
 ### Le studio Blender
-Dis « lance le projet : un petit film dans Blender sur… ». Les Vidéastes ont une boîte à outils : figurines qui marchent, volent et se battent, villes, portails, explosions, caméras, titres.
+Dis « lance le projet : un petit film dans Blender sur… ». Les Vidéastes connaissent deux styles :
+- **Figurines**, pour une histoire : des personnages qui marchent, volent et se battent, des villes, des portails, des explosions, des titres.
+- **Image de cinéma**, pour ce qui doit avoir l'air vrai : peinture de voiture, chrome, verre, néons, planète avec ses nuages, flou d'appareil photo, éclairage de studio. Dis « une vidéo réaliste d'une voiture dans l'espace, pour TikTok ».
+
 1. Le Vidéaste écrit la scène. JARVIS la **construit pour de vrai** dans Blender, sans ouvrir de fenêtre.
 2. Il la prend en photo à plusieurs moments. Le Vidéaste et les testeurs regardent, et corrigent : image noire, personnage coupé, plan vide.
-3. Quand c'est bon, il **tourne le film**. Compte 3 à 7 minutes de calcul. Le bureau montre « image 120 sur 384 ». Le Mac reste utilisable.
+3. Quand c'est bon, il **tourne le film**. Compte 3 à 7 minutes de calcul, jusqu'à 13 pour une image de cinéma. Le bureau montre « image 120 sur 384 ». Le Mac reste utilisable.
 4. « Montre-moi » lance la **vidéo** (.mp4). La **scène** (.blend) est rangée à côté, dans `~/JARVIS/Équipe` : tu peux l'ouvrir dans Blender et la changer.
 
-- **15 à 60 secondes, sans le son**, avec des figurines simples. Ce n'est pas un vrai film de cinéma.
+- **15 à 60 secondes, sans le son.** Une bande-annonce courte peut durer moins.
+- **Debout pour TikTok, Reels et Shorts**, couché pour YouTube, ou carré : dis-le dans ta demande.
+- **Tes modèles 3D** : pose une voiture, un vaisseau ou un décor dans le dossier « Modèles 3D » (bouton en bas de la page « Connecteurs et skills »). Formats : .glb, .gltf, .blend, .fbx, .obj, .stl, .ply, .usdz. C'est ce qui change le plus une image : un vrai modèle sera toujours plus beau qu'une voiture fabriquée avec des formes. Regarde sa licence si tu publies le film.
+- Un modèle .blend fait pour le moteur « Cycles » peut perdre un effet spécial : JARVIS utilise le moteur rapide de Blender.
 - JARVIS mesure la vitesse de ton Mac et choisit la plus belle image qui tient dans le temps.
 - **Deux bulles fermées.** Le script de l'IA tourne dans la première : pas d'Internet, pas d'accès à tes fichiers, aucun autre programme. La carte graphique n'est ouverte que dans la deuxième, où aucun script d'IA ne tourne. Ton Blender à toi et ses réglages ne sont pas touchés.
 - « Arrête le projet » arrête aussi le tournage.
-- Les films sont en largeur, pas en hauteur comme sur TikTok. Pour une vidéo TikTok, demande au Vidéaste un **plan de tournage** : quoi filmer, seconde par seconde, avec une consigne prête à copier dans une IA qui fabrique des vidéos.
+- Pour une vidéo avec de vraies personnes, demande au Vidéaste un **plan de tournage** : quoi filmer, seconde par seconde, avec une consigne prête à copier dans une IA qui fabrique des vidéos.
 
 ### Le compteur
 Sous le bureau : ce qui est déjà utilisé de **Claude** et de **ChatGPT**, sur cinq heures et sur la semaine, et l'heure où ça repart. Ce sont les vrais chiffres de tes abonnements. Tu peux demander « combien il me reste de Claude ? ». JARVIS prévient quand Claude approche de sa limite. À 85 %, il garde Opus de côté ; à 92 %, il passe à ChatGPT.
@@ -304,6 +327,7 @@ Les Chineurs cherchent de deux façons. Facebook Marketplace n'est pas suivi.
 **Aller voir sur le site, quand tu le demandes** : « va voir sur Leboncoin s'il y a une PS4 », « demande aux chineurs d'aller voir ».
 - JARVIS ouvre la page de recherche (ta région, ton prix maximum) dans ton navigateur, lit ce qui est affiché, descend deux fois, et te dit ce qui vaut le coup. Laisse la page devant une dizaine de secondes.
 - **Ils regardent seulement.** Ils ne cliquent sur rien, n'achètent rien et n'écrivent à personne. Acheter ou écrire à un vendeur, c'est toi.
+- Tu peux donner ton prix : « un écran à 200 euros ». Sinon, il prend celui des réglages. La région est toujours celle des réglages.
 - Leboncoin demande souvent de prouver qu'on est humain. JARVIS ne contourne pas ça : il te le dit, tu réponds toi-même, puis tu redemandes.
 - Ils n'y vont jamais tout seuls : la page prendrait ton écran.
 
@@ -326,7 +350,9 @@ Il annonce une affaire à voix haute, ou par un rappel iCloud sur ton iPhone si 
 
 Ensuite, écris-toi dans cette conversation : il répond au même endroit, et ses réponses commencent par ✦. Il partage la mémoire du Mac : « continue le jeu de voiture et ajoute un score », « cherche un tuto Blender », « résumé », « j'ai quoi demain ? ».
 - **Continuer un projet** : l'équipe reprend le fichier existant et en fait une nouvelle version. L'ancienne reste. Cela marche aussi à la voix.
-- **De loin**, il ne peut ni cliquer, ni ouvrir une page, ni voir l'écran. Un message à quelqu'un attend toujours ton « oui ».
+- **Une longue liste marche** : « je vais dormir, mets les chineurs, range mes mails, range mes fichiers, cherche un écran à 200 euros ». Jusqu'à huit ordres à la fois. S'il y a quelque chose à confirmer, il te relit la liste et attend ton « oui » (tu as quinze minutes).
+- **De loin**, il ne peut ni cliquer, ni écrire dans une fenêtre, ni éteindre le Mac. Si un ordre de ta liste est impossible, il fait les autres et te dit lequel attend. Un message à quelqu'un attend toujours ton « oui ».
+- **Leboncoin de loin** : la page s'ouvre sur le Mac, les Chineurs la lisent, et la réponse arrive sur l'iPhone. Si le Mac est verrouillé, ou si Leboncoin demande si tu es humain, JARVIS te le dit et le Chercheur continue sur Internet.
 - **Il faut** : le même compte Apple sur les deux, l'accès complet au disque, un Mac allumé et réveillé. Toute personne qui a ton iPhone déverrouillé peut lui écrire.
 - **Couper** : « déconnecte mon iPhone ».
 
@@ -369,7 +395,7 @@ Même quand une voix l'a coupé (la tienne, la télé, quelqu'un d'autre), JARVI
 - Ça marche aussi depuis l'iPhone.
 
 ## Le couper quand il parle
-Parle par-dessus sa voix : « stop », « attends », « Jarvis… », ou directement ta nouvelle demande. Il se tait et garde tes premiers mots. Sa propre voix est retirée du micro par l'annuleur d'écho SpeexDSP (Xiph.org, licence BSD, dans `Sources/Speex`). Réglage : Voix, « Le couper quand il parle ». Avec une télé ou une vidéo forte à côté, choisis « Seulement stop, attends ou Jarvis ». Option + Espace le coupe toujours. Après « Je confirme ? », le « oui » compte seulement une fois la question finie.
+Parle par-dessus sa voix : « stop », « attends », « Jarvis… », ou directement ta nouvelle demande. Il se tait et garde tes premiers mots. Sa propre voix est retirée du micro par l'annuleur d'écho SpeexDSP (Xiph.org, licence BSD, dans `Sources/Speex`). Réglage : Voix, « Le couper quand il parle ». Avec une télé ou une vidéo forte à côté, choisis « Seulement stop, attends ou Jarvis ». Option + Espace le coupe toujours. Après « Je confirme ? », le « oui » compte seulement une fois la question finie. Ton temps pour répondre part à ce moment-là, même si la liste à relire est longue. Si ton « oui » arrive quand même trop tard, rien n'est fait, et il te repose la question : tu n'as pas tout à redire.
 
 ## iMessage, SMS et WhatsApp
 - **Lire** : « lis mes messages », « lis mes WhatsApp », « qu'est-ce que Maman m'a dit ? ».
@@ -442,4 +468,4 @@ Réglages → Regard → active « Regarder mon écran », autorise JARVIS dans 
 ## Pour développer
 Le projet est libre (licence MIT). Avant de proposer un changement, lis [CONTRIBUTING.md](CONTRIBUTING.md).
 
-`node --test Tests/*.cjs` teste le cerveau et l'écoute. `Tests/parole.test.cjs` vérifie la façon de parler, Internet, le résumé, et fait tourner le vrai `Sources/Esprit.m` avec de faux programmes Claude et ChatGPT. `Tests/atelier.test.cjs` compile le vrai `Sources/Atelier.m` et lance de vrais programmes dans la vraie bulle (macOS seulement, dans des dossiers jetables). `Tests/echanges.test.cjs` vérifie que les agents se parlent, avec de faux cerveaux et de fausses pages (aucun accès à Internet). `Tests/appairage.test.cjs`, `Tests/etatreel.test.cjs` et `Tests/reglages-textes.test.cjs` vérifient le code de l'iPhone, l'état réel et le nom des réglages macOS (le dernier compare même le nom au vrai nom lu dans Réglages Système, sans rien ouvrir). `Tests/prenom.test.cjs` vérifie la question du premier démarrage, et qu'aucun nom ni chemin personnel ne traîne dans le projet. `Tests/bureau.test.cjs` vérifie la lisibilité en clair et en sombre, les looks, les groupes, les projets, les testeurs, le temps libre, la promenade sur Internet (avec de fausses pages), le jardin, et ce que l'écran du bureau montre. `Tests/studio.test.cjs` construit et tourne un vrai petit film dans le vrai Blender, puis lance un script méchant pour vérifier que les bulles tiennent (sauté si Blender n'est pas là). `Tests/moteur.test.cjs` charge tout le cerveau dans le vrai moteur de l'application : il n'a ni `URL`, ni `setTimeout`, ni `console`, contrairement à Node. Un fichier de `Cerveau` qui s'en servirait marcherait dans les tests et pas dans l'application : pour une adresse web, passe par `Cerveau/lien.js`. `Tests/yeux.test.cjs` compile le vrai `Sources/Photographe.m` et lui fait photographier de vraies pages dans une fenêtre cachée, avec un piège qui compte les appels à Internet (aucun ne doit passer). `Tests/patron.test.cjs` vérifie la mémoire, les préférences et les missions enchaînées de JARVIS, avec de faux cerveaux. `Tests/courrier.test.cjs` vérifie le Facteur avec de faux mails : aucun vrai mail n'est lu ni envoyé. `Tests/recherche.test.cjs` compile le vrai `Sources/Lecteur.m` et le fait lire des pages servies par ce Mac lui-même (serveur HTTPS local, certificat de test) : aucun site d'Internet n'est joint. `python3 Outils/raccourci_sante.py` refait le raccourci « Ma santé ». `node Outils/assembler.cjs` refait `Apercu-Reglages.html`.
+`node --test Tests/*.cjs` teste le cerveau et l'écoute. `Tests/parole.test.cjs` vérifie la façon de parler, Internet, le résumé, et fait tourner le vrai `Sources/Esprit.m` avec de faux programmes Claude et ChatGPT. `Tests/atelier.test.cjs` compile le vrai `Sources/Atelier.m` et lance de vrais programmes dans la vraie bulle (macOS seulement, dans des dossiers jetables). `Tests/echanges.test.cjs` vérifie que les agents se parlent, avec de faux cerveaux et de fausses pages (aucun accès à Internet). `Tests/appairage.test.cjs`, `Tests/etatreel.test.cjs` et `Tests/reglages-textes.test.cjs` vérifient le code de l'iPhone, l'état réel et le nom des réglages macOS (le dernier compare même le nom au vrai nom lu dans Réglages Système, sans rien ouvrir). `Tests/prenom.test.cjs` vérifie la question du premier démarrage, et qu'aucun nom ni chemin personnel ne traîne dans le projet. `Tests/bureau.test.cjs` vérifie la lisibilité en clair et en sombre, les looks, les groupes, les projets, les testeurs, le temps libre, la promenade sur Internet (avec de fausses pages), le jardin, et ce que l'écran du bureau montre. `Tests/studio.test.cjs` construit et tourne un vrai petit film dans le vrai Blender, puis lance un script méchant pour vérifier que les bulles tiennent (sauté si Blender n'est pas là). Il vérifie aussi la boîte à outils « image de cinéma », les films debout, et qu'un modèle 3D piégé ne lance rien. `Tests/ajouts.test.cjs` compile le vrai `Sources/Ajouts.m` et le fait parler à de faux services MCP sur ce Mac (l'ancienne et la nouvelle norme) : aucun vrai service n'est joint, et la clé est rangée dans un faux Trousseau. `Tests/moteur.test.cjs` charge tout le cerveau dans le vrai moteur de l'application : il n'a ni `URL`, ni `setTimeout`, ni `console`, contrairement à Node. Un fichier de `Cerveau` qui s'en servirait marcherait dans les tests et pas dans l'application : pour une adresse web, passe par `Cerveau/lien.js`. `Tests/yeux.test.cjs` compile le vrai `Sources/Photographe.m` et lui fait photographier de vraies pages dans une fenêtre cachée, avec un piège qui compte les appels à Internet (aucun ne doit passer). `Tests/patron.test.cjs` vérifie la mémoire, les préférences et les missions enchaînées de JARVIS, avec de faux cerveaux. `Tests/courrier.test.cjs` vérifie le Facteur avec de faux mails : aucun vrai mail n'est lu ni envoyé. `Tests/recherche.test.cjs` compile le vrai `Sources/Lecteur.m` et le fait lire des pages servies par ce Mac lui-même (serveur HTTPS local, certificat de test) : aucun site d'Internet n'est joint. `python3 Outils/raccourci_sante.py` refait le raccourci « Ma santé ». `node Outils/assembler.cjs` refait `Apercu-Reglages.html`.

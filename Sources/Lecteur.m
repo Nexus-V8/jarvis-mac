@@ -125,6 +125,7 @@ static NSMutableSet *enCours;
 
 @implementation Lecteur
 +(NSArray *)actions{return @[@"pageLire"];}
++(BOOL)sitePublic:(NSURL *)u{NSURL *v=adresseSure(u.absoluteString);return v&&nomResolu(v.host);}
 +(void)modeEssai:(BOOL)oui{essai=oui;}
 +(BOOL)adresseAcceptee:(NSString *)u{return adresseSure(u)!=nil;}   // la première couche seule, sans réseau : pour les essais
 +(BOOL)ipPublique:(NSString *)ip{

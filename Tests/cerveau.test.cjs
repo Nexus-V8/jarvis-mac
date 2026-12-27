@@ -21,6 +21,25 @@ const ks=f=>f.map(x=>x.k);
 test('Une commande simple s’exécute sans confirmation ni IA',async()=>{const b=banc();const r=await b.m.demande('ouvre Notes et mets le volume à 20');assert.deepEqual(ks(b.faits),['ouvrir','volume']);assert.equal(r.confirmer,false);assert.equal(b.pense.length,0)});
 test('« Et » dans un texte dicté ne coupe pas la phrase',async()=>{const b=banc();await b.m.demande('ouvre Notes et écris du pain et ouvre la porte');assert.equal(b.faits[1].a,'du pain et ouvre la porte')});
 test('Éteindre le Mac attend un oui',async()=>{const b=banc();let r=await b.m.demande('Éteins le Mac');assert.ok(r.confirmer&&r.suite);assert.equal(b.faits.length,0);r=await b.m.demande('Oui vas-y');assert.deepEqual(ks(b.faits),['eteindre'])});
+/* Son vrai cas : « je vais dormir, range mes mails, range mes fichiers, cherche un écran… ». JARVIS relit une longue liste, puis demande « Je confirme ? ». */
+const LISTE=()=>JSON.stringify({dire:'',actions:[{k:'theme',a:'sombre',b:''},{k:'ranger',a:'Téléchargements',b:''},{k:'quitter',a:'Notes',b:''},{k:'volume',a:'10',b:''}]});
+const horloge=async f=>{const vrai=Date.now;let t=vrai();Date.now=()=>t;try{await f(s=>{t+=s*1000})}finally{Date.now=vrai}};
+test('Son oui compte à partir de la fin de la question, même si elle est très longue à lire',async()=>horloge(async passe=>{
+  const b=banc({penser:LISTE});let r=await b.m.demande('je vais dormir, occupe-toi de tout ça');assert.ok(r.confirmer);assert.equal(b.faits.length,0);
+  passe(40);b.m.aToi();passe(12);r=await b.m.demande('Oui.');assert.deepEqual(ks(b.faits),['theme','ranger','quitter','volume']);assert.ok(!r.confirmer);
+}));
+test('Un oui dit bien trop tard ne lance rien : JARVIS redemande, sans lui faire tout redire',async()=>horloge(async passe=>{
+  const b=banc({penser:LISTE});await b.m.demande('je vais dormir, occupe-toi de tout ça');b.m.aToi();passe(26);
+  let r=await b.m.demande('oui');assert.equal(b.faits.length,0);assert.ok(r.confirmer&&r.suite);assert.match(r.dire,/^Je préfère te le redemander : les quatre choses que je viens de te lire\. Je confirme \?$/);
+  b.m.aToi();passe(5);await b.m.demande('oui vas-y');assert.equal(b.faits.length,4);await b.m.demande('oui');assert.equal(b.faits.length,4,'un oui ne sert qu’une fois');
+  const c=banc();await c.m.demande('Éteins le Mac');passe(60);r=await c.m.demande('oui');assert.match(r.dire,/redemander : Éteindre le Mac\. Je confirme/i);r=await c.m.demande('non');assert.match(r.dire,/J’annule/);await c.m.demande('oui');assert.equal(c.faits.length,0);
+  c.m.aToi();c.m.annuler();c.m.aToi();   // rien en attente : rien à faire
+}));
+test('L’application prévient le cerveau au moment où elle se tait, partout où elle pose une question',()=>{
+  const s=require('node:fs').readFileSync(require('node:path').join(__dirname,'../Sources/main.m'),'utf8'),bout=(a,b)=>{const i=s.indexOf(a);assert.ok(i>=0,a);return s.slice(i,s.indexOf(b,i))};
+  for(const [a,b] of [['-(void)repondre:(NSDictionary *)r','BOOL parle='],['-(void)proposer:(NSDictionary *)p','\n}'],['-(void)faireConnaissance','\n}'],['-(void)coupe:(NSString *)avant','\n}']])assert.match(bout(a,b),/self\.moteur invokeMethod:@"aToi"/,a);
+  assert.ok(bout('-(void)repondre:(NSDictionary *)r','BOOL parle=').search(/@"aToi"/)<bout('-(void)repondre:(NSDictionary *)r','BOOL parle=').search(/invokeMethod:@"parole"/),'avant d’ouvrir l’oreille');
+});
 test('Non, ou autre chose, annule',async()=>{for(const non of ['non','non merci','oui non attends','pas maintenant']){const b=banc({penser:()=>'{"dire":"ok","actions":[]}'});await b.m.demande('Éteins le Mac');await b.m.demande(non);assert.equal(b.faits.length,0,non);await b.m.demande('oui');assert.equal(b.faits.length,0)}});
 test('Le portail demande confirmation, la lumière non',async()=>{let b=banc();assert.ok((await b.m.demande('ouvre le portail')).confirmer);assert.equal((await b.m.demande('allume la lumière')).confirmer,false)});
 test('Ce que le modèle propose de sensible attend un oui',async()=>{for(const [k,a] of [['taper','x'],['touche','coller'],['bouton','OK'],['quitter','Notes'],['corbeille','a.txt'],['installer','VLC'],['redemarrer','']]){const b=banc({penser:()=>JSON.stringify({dire:'',actions:[{k,a,b:''}]})});const r=await b.m.demande('fais un truc bizarre');assert.ok(r.confirmer,k);assert.equal(b.faits.length,0)}});

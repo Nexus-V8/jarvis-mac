@@ -1,4 +1,4 @@
-/* Les réglages de chaque équipe : travailler ensemble ou chacun de son côté, ses connecteurs, ses savoir-faire, et une consigne de l'utilisateur.
+/* Les réglages de chaque équipe : travailler ensemble ou chacun de son côté, ses connecteurs, ses skills, et une consigne de l'utilisateur.
    Ce fichier dit ce qui existe vraiment et relit ce qui est enregistré ; le travail est dans equipe.js, les boutons dans Interface/reglages.js.
    Il contient aussi l'habillage des publications : les images à la bonne taille et les boutons « Copier ». Rien ici ne publie quoi que ce soit.
    Tourne dans l'application et dans Node pour les tests. */
@@ -30,7 +30,7 @@ const OUTILS={
   chineurs:[['leboncoin','Leboncoin','Lit tes alertes reçues par mail. N’achète rien, n’écrit à personne',false]],
   gardiens:[['dossiers','Téléchargements','Range par type, et sait revenir en arrière',false],['mac','État du Mac','La place et la batterie',false],['creality','Imprimante 3D','Suit l’impression en cours',false]]};
 
-/* ---------- les savoir-faire : [clé, nom, en une phrase, le guide ajouté à sa consigne] ---------- */
+/* ---------- les skills d'une équipe : [clé, nom, en une phrase, le guide ajouté à sa consigne] ---------- */
 const SAVOIRS={
   chercheurs:[['sources','Choisir ses sources','Le site officiel d’abord','Préfère toujours l’auteur d’origine : site officiel, étude, organisme public, documentation. Un blog ne suffit que s’il n’y a rien d’autre.'],
     ['dates','Vérifier les dates','Dit de quand date chaque information','Regarde la date de chaque page. Pour un prix, une version ou une actualité, prends la plus récente et dis de quand elle date.']],
@@ -41,7 +41,8 @@ const SAVOIRS={
     ['honnete','Rien d’inventé','Pas de faux chiffre ni de fausse promesse','Pas de faux chiffre, de faux avis, de faux compte à rebours ni de promesse. Si l’image ou la vidéo vient d’une IA, propose de le dire dans le texte.']],
   codeurs:[['jeu','Un jeu amusant','On comprend en trois secondes','Un jeu : on comprend quoi faire en trois secondes, sans lire. Chaque action a une réponse visible tout de suite. La difficulté monte doucement, on recommence d’une touche, et le meilleur score reste.'],
     ['solide','Un programme solide','Ne plante pas et explique ses erreurs','Un programme : chaque entrée est vérifiée, chaque erreur dit quoi faire en français simple, et les réglages importants sont en haut du fichier avec un commentaire.']],
-  videastes:[['accroche','Accrocher tout de suite','La première seconde compte le plus','La première seconde montre déjà quelque chose de surprenant ou de beau. Pas de logo, pas de fondu lent, pas de « bienvenue ».'],
+  videastes:[['cinema','Une image de cinéma','Voiture, objet, espace, ville la nuit : comme une vraie vidéo','Quand la demande parle d’une voiture, d’un objet, de l’espace, d’une ville la nuit, de TikTok ou d’une image réaliste, prends le STYLE IMAGE DE CINÉMA : un fond sombre, une lumière qui dessine le contour, des reflets, un plan toutes les deux secondes, et dans chaque plan un petit détail qui vit (un feu qui clignote, une roue qui tourne, des villes qui défilent).'],
+    ['accroche','Accrocher tout de suite','La première seconde compte le plus','La première seconde montre déjà quelque chose de surprenant ou de beau. Pas de logo, pas de fondu lent, pas de « bienvenue ».'],
     ['diriger','Diriger chaque plan','Qui bouge, d’où à où, à quelle seconde','Dirige chaque plan au lieu de le décrire : ce qui bouge, d’où à où, de quelle seconde à quelle seconde, et ce que la personne doit ressentir. Une seule idée par plan, un seul mouvement de caméra à la fois.'],
     ['lisible','Des textes qu’on a le temps de lire','Sept mots au plus à l’écran','Un texte à l’écran : sept mots au plus, gros, loin des bords, et il reste le temps de le lire à voix haute.']],
   testeurs:[['debutant','Tester comme un débutant','Où cliquer en premier ? Et si on se trompe ?','Essaie comme quelqu’un qui découvre : où cliquer en premier, qu’est-ce qui n’est pas clair, que se passe-t-il si on se trompe ?']],
@@ -68,7 +69,7 @@ const outil=(etat,x,o)=>!(dico(dico(etat)[groupe(x)]).sansOutils||[]).includes(o
 /* Ce qui s'ajoute à la consigne de son métier. avecMot=false : sans les mots de l'utilisateur, pour ce qui part vers une recherche web. */
 function guide(etat,x,avecMot=true){
   const g=groupe(x),r=dico(dico(etat)[g]),l=(SAVOIRS[g]||[]).filter(s=>!(r.sansSavoirs||[]).includes(s[0]));
-  return (l.length?'\nTES SAVOIR-FAIRE\n'+l.map(s=>'- '+s[3]).join('\n'):'')+(avecMot&&r.consigne?'\nCONSIGNE PERMANENTE DE {{prenom}} POUR TON ÉQUIPE : « '+r.consigne+' ». Suis-la à chaque travail, sauf si la demande du jour dit autre chose.':'');
+  return (l.length?'\nTES SKILLS\n'+l.map(s=>'- '+s[3]).join('\n'):'')+(avecMot&&r.consigne?'\nCONSIGNE PERMANENTE DE {{prenom}} POUR TON ÉQUIPE : « '+r.consigne+' ». Suis-la à chaque travail, sauf si la demande du jour dit autre chose.':'');
 }
 /* Un changement venu de la fenêtre ou de la voix : {travail}, {outil:[clé,oui]}, {savoir:[clé,oui]} ou {consigne}. Rend {etat, dit}, ou lance une erreur claire. */
 function changer(etat,id,p){
