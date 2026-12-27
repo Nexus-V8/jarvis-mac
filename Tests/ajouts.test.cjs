@@ -121,7 +121,7 @@ test('« Où sont les connecteurs ? » ouvre la bonne page',()=>{
 });
 test('Branchement : la page existe, et le Mac connaît chaque geste',()=>{
   const e=lire('Cerveau/equipe.js'),a=lire('Sources/Ajouts.m');for(const k of ['skillFichier','connecteurCle','connecteurListe','connecteurAppel','connecteurOublier']){assert.ok(e.includes("'"+k+"'"),k);assert.ok(a.includes('@"'+k+'"'),k)}
-  assert.equal(e.split("'connecteurAppel'").length,2,'un seul endroit appelle un outil');assert.match(lire('Sources/Mains.m'),/\[Ajouts agir:k/);assert.match(lire('Interface/index.html'),/<button data-page="ajouts">[\s\S]*?Connecteurs et skills/);assert.match(lire('Sources/main.m'),/@"outils",@"ajouts",@"equipe"/);
+  assert.equal(e.split("'connecteurAppel'").length,2,'un seul endroit appelle un outil');assert.match(lire('Sources/Mains.m'),/\[Ajouts agir:k/);assert.match(lire('Interface/index.html'),/<button data-page="ajouts">[\s\S]*?Connecteurs et skills/);assert.match(lire('Sources/main.m'),/@"outils",@"sites",@"ajouts",@"soutien",@"equipe"/);
 });
 
 /* ---------- le vrai Sources/Ajouts.m ---------- */

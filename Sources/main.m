@@ -39,7 +39,8 @@
 @property(nonatomic) double derniereVoix;
 @property(nonatomic) NSUInteger tache;
 @property(nonatomic,strong) NSMutableArray *finis;   // travaux finis qui attendent d’être montrés, un par un
-@property(nonatomic) BOOL montre;
+@property(nonatomic) BOOL montre,repart;
+@property(nonatomic) double garde;               // un code dicté reste affiché plus longtemps
 @property(nonatomic) EventHotKeyRef raccourci;
 -(void)appeler;
 @end
@@ -110,6 +111,8 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
         [self ouvrirReglages];
     }
     [self appliquer];
+    NSString *retour=[NSUserDefaults.standardUserDefaults stringForKey:@"pageAuRetour"];
+    if(retour){[NSUserDefaults.standardUserDefaults removeObjectForKey:@"pageAuRetour"];[self ouvrirPage:retour];}
     [self faireConnaissance];
     if(!premiere&&[Reglages oui:@"ecoute"]){[self.bulle titre:@"JARVIS" texte:@"Je suis là. Dis « Jarvis » quand tu veux." boutons:nil];[self.bulle fermerDans:3.5];}
 }
@@ -166,7 +169,10 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
 -(BOOL)chargerCerveau{
     self.js=[JSContext new];
     self.js.exceptionHandler=^(JSContext *c,JSValue *e){c.exception=e;NSLog(@"JARVIS cerveau : %@",e);};
-    for(NSString *f in @[@"lien",@"prenom",@"ecoute",@"mblock",@"regard",@"installer",@"etatreel",@"memoire",@"courrier",@"veille",@"messagerie",@"imprimante",@"sante",@"studio",@"atelier",@"recherche",@"promenade",@"chef",@"outils",@"ajouts",@"equipe",@"cerveau"]){
+    // Le bureau choisi (Création, Maths et direction, Technologie et direction) et ses groupes : relus par Cerveau/bureaux.js, avant tout le reste.
+    NSString *dossier=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/JARVIS"],*bureau=[dossier stringByAppendingPathComponent:@"bureau.json"];
+    self.js[@"BUREAU"]=[NSString stringWithContentsOfFile:bureau encoding:NSUTF8StringEncoding error:NULL]?:@"";
+    for(NSString *f in @[@"lien",@"prenom",@"ecoute",@"mblock",@"regard",@"installer",@"etatreel",@"memoire",@"courrier",@"veille",@"messagerie",@"imprimante",@"sante",@"studio",@"atelier",@"recherche",@"promenade",@"bureaux",@"chef",@"outils",@"sites",@"ajouts",@"soutien",@"equipe",@"cerveau"]){
         NSURL *u=[NSBundle.mainBundle.resourceURL URLByAppendingPathComponent:[NSString stringWithFormat:@"Cerveau/%@.js",f]];
         NSString *s=[NSString stringWithContentsOfURL:u encoding:NSUTF8StringEncoding error:NULL];
         if(!s)return NO;
@@ -197,6 +203,18 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
         if([s writeToFile:memoire atomically:YES encoding:NSUTF8StringEncoding error:NULL])[NSFileManager.defaultManager setAttributes:@{NSFilePosixPermissions:@0600} ofItemAtPath:memoire error:NULL];
     };
     NSString *carnet=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/JARVIS/equipe.json"];
+    // Chaque bureau a son carnet : changer de bureau ne mélange rien, et revenir retrouve tout.
+    NSString *modele=[self.js[@"Bureaux"][@"actuel"][@"modele"] toString];
+    if([modele rangeOfString:@"^[a-z]{2,20}$" options:NSRegularExpressionSearch].location==0&&![modele isEqual:@"creation"])carnet=[dossier stringByAppendingPathComponent:[NSString stringWithFormat:@"equipe-%@.json",modele]];
+    self.js[@"hoteBureau"]=^(NSString *s,NSString *humeur){
+        [NSFileManager.defaultManager createDirectoryAtPath:dossier withIntermediateDirectories:YES attributes:nil error:NULL];
+        if([s writeToFile:bureau atomically:YES encoding:NSUTF8StringEncoding error:NULL])[NSFileManager.defaultManager setAttributes:@{NSFilePosixPermissions:@0600} ofItemAtPath:bureau error:NULL];
+        // Un bureau léger : pas de temps libre qui fait travailler le Mac, et l’aide aux codes (elle ne sert que si « Regarder mon écran » est allumé).
+        if([humeur isEqual:@"leger"]){[Reglages regler:@"tempsLibre" valeur:@NO];[Reglages regler:@"aideCode" valeur:@YES];}
+        else if([humeur isEqual:@"vivant"])[Reglages regler:@"tempsLibre" valeur:@YES];
+        dispatch_async(dispatch_get_main_queue(),^{[w rafraichir];});
+    };
+    self.js[@"hoteRelancer"]=^{dispatch_async(dispatch_get_main_queue(),^{[w repartir:@"equipe"];});};
     self.js[@"hoteCarnet"]=^NSString *{return [NSString stringWithContentsOfFile:carnet encoding:NSUTF8StringEncoding error:NULL]?:@"";};
     self.js[@"hoteCarnetGarder"]=^(NSString *s){
         [NSFileManager.defaultManager createDirectoryAtPath:carnet.stringByDeletingLastPathComponent withIntermediateDirectories:YES attributes:nil error:NULL];
@@ -230,14 +248,13 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     };
     self.js[@"hoteTravailler"]=^(NSDictionary *d,JSValue *ok,JSValue *ko){
         dispatch_async(dispatch_get_main_queue(),^{
-            if([Texte(d[@"k"]) isEqual:@"leboncoinVoir"]){[w leboncoin:Texte(d[@"a"]) prix:Texte(d[@"b"]).intValue reponse:^(id v,NSString *e){if(e)[ko callWithArguments:@[e]];else [ok callWithArguments:@[v?:@""]];}];return;}
             [w.mains agir:d reponse:^(id v,NSString *e){if(e)[ko callWithArguments:@[e]];else [ok callWithArguments:@[v?:@""]];}];});
     };
     self.js[@"hoteEquipe"]=^NSDictionary *{
         return @{@"prenom":[Reglages lire:@"prenom"],@"region":[Reglages lire:@"region"],@"ia":@([Esprit pret]),@"web":@([[Reglages lire:@"cerveau"] isEqual:@"compte"]),@"equipe":[Reglages lire:@"equipe"],@"nuit":[Reglages lire:@"equipeNuit"],@"budget":[Reglages lire:@"equipeBudget"],
             @"facteur":@([Reglages oui:@"veilleMails"]||[Reglages oui:@"veilleMessages"]),@"mails":[Reglages lire:@"veilleMails"],@"messages":[Reglages lire:@"veilleMessages"],@"rangeur":[Reglages lire:@"veilleFichiers"],@"gardien":[Reglages lire:@"veilleProblemes"],
             @"agenda":[Reglages lire:@"agentAgenda"],@"codeur":[Reglages lire:@"agentCodeur"],@"createur":[Reglages lire:@"agentCreateur"],@"chercheur":[Reglages lire:@"agentChercheur"],
-            @"chineur":[Reglages lire:@"agentChineur"],@"quoi":[Reglages lire:@"chineurQuoi"],@"prix":[Reglages lire:@"chineurPrix"],@"telephone":[Reglages lire:@"telephone"],@"mailsSeul":[Reglages lire:@"mailsSeul"],@"matin":[Reglages lire:@"matin"],
+            @"chineur":[Reglages lire:@"agentChineur"],@"quoi":[Reglages lire:@"chineurQuoi"],@"prix":[Reglages lire:@"chineurPrix"],@"telephone":[Reglages lire:@"telephone"],@"mailsSeul":[Reglages lire:@"mailsSeul"],@"matin":[Reglages lire:@"matin"],@"soir":[Reglages lire:@"soir"],
             @"imprimante":[Reglages lire:@"imprimante"],@"chatgpt":@([Esprit relaisPret]),@"petit":[Reglages lire:@"petit"],@"local":@([Esprit petitPret]),@"libre":[Reglages lire:@"tempsLibre"],@"libreWeb":[Reglages lire:@"tempsWeb"],@"montrer":[Reglages lire:@"montrerFini"],@"blender":@([Studio pret]),@"niveaux":[Esprit niveaux]};
     };
     self.js[@"hoteDelai"]=^(double ms,JSValue *f){dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(ms*NSEC_PER_MSEC)),dispatch_get_main_queue(),^{[f callWithArguments:@[@"trop long"]];});};
@@ -254,7 +271,8 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     [self.js evaluateScript:@"const promesse=f=>d=>new Promise((ok,ko)=>f(d,ok,m=>ko(new Error(m))));"
       "var hote={fond:promesse((d,o,k)=>hoteReflechir({...d,equipe:true,agent:'memoire'},o,k)),meubler:()=>hoteMeubler(),reglages:()=>hoteReglages(),prenom:s=>hotePrenom(s),montrer:s=>hoteMontrer(s),ouvertes:()=>hoteOuvertes(),memoire:()=>hoteMemoire(),garder:s=>hoteGarder(s),voir:tout=>new Promise((ok,ko)=>hoteVoir(!!tout,ok,m=>ko(new Error(m)))),agir:promesse((d,o,k)=>hoteAgir(d,o,k)),penser:promesse((d,o,k)=>hotePenser(d,o,k))};var moteur=Cerveau.creerMoteur(hote);"
       "var tour=Ecoute.creerEcoute({pret:s=>Cerveau.pret(s)});var regard=Regard.creerRegard();"
-      "var equipe=Equipe.creerEquipe({reglages:()=>hoteEquipe(),agir:promesse((d,o,k)=>hoteTravailler(d,o,k)),penser:promesse((d,o,k)=>hoteReflechir(d,o,k)),dire:s=>hoteDire(s),presenter:d=>hotePresenter(d),garder:s=>hoteCarnetGarder(s),memoire:()=>hoteCarnet(),moi:()=>moteur.moi(),change:()=>hoteChange(),delai:(n,f)=>hoteDelai(n,()=>f(new Error('trop long'))),installer:n=>moteur.installe(n)});"
+      "var equipe=Equipe.creerEquipe({reglages:()=>hoteEquipe(),agir:promesse((d,o,k)=>hoteTravailler(d,o,k)),penser:promesse((d,o,k)=>hoteReflechir(d,o,k)),dire:s=>hoteDire(s),presenter:d=>hotePresenter(d),garder:s=>hoteCarnetGarder(s),memoire:()=>hoteCarnet(),moi:()=>moteur.moi(),change:()=>hoteChange(),delai:(n,f)=>hoteDelai(n,()=>f(new Error('trop long'))),installer:n=>moteur.installe(n),bureauGarder:(s,h)=>hoteBureau(s,h),relancer:()=>hoteRelancer()});"
+      "var codeVu=(v,fin)=>{equipe.code(v,Date.now()).then(s=>fin(s||''),()=>fin(''))};"
       "hote.equipe=equipe;"
       // L’iPhone a son propre fil de réflexion : écrire de loin ne coupe jamais la conversation à voix haute. La mémoire est la même.
       "hote.partage={n:0};var hoteTel={telephone:true,partage:hote.partage,reglages:hote.reglages,montrer(){},ouvertes:hote.ouvertes,memoire:hote.memoire,garder:hote.garder,agir:promesse((d,o,k)=>hoteTravailler(d,o,k)),penser:promesse((d,o,k)=>hoteReflechir({...d,agent:'telephone'},o,k)),equipe,fond:hote.fond};"
@@ -398,7 +416,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     if(![Reglages oui:@"ecoute"])suite=choix!=nil;
     if([r[@"partir"] boolValue])suite=NO;   // il s’en va : la bulle se ferme
     [self noter:self.derniereDemande?:@"" reponse:s erreur:[r[@"erreur"] boolValue]];
-    [self.tour invokeMethod:@"repondre" withArguments:@[]];
+    [self.tour invokeMethod:@"repondre" withArguments:@[]];[self.tour invokeMethod:@"regler" withArguments:@[@{@"oral":@([r[@"oral"] boolValue])}]];   // un oral blanc laisse plus de temps
     self.boutons=choix;
     [self.bulle titre:[r[@"confirmer"] boolValue]?@"Je confirme ?":@"JARVIS" texte:s boutons:nil];
     NSUInteger n=self.tache;
@@ -428,7 +446,8 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
 -(void)ouvrirEquipe{[self ouvrirPage:@"equipe"];}
 -(BOOL)regarde{return [Reglages oui:@"regard"]&&[Oeil autorise];}
 -(void)regarder{
-    if(![self regarde]||self.verrouille||![Esprit pret]||![[self.tour[@"etat"] toString] isEqual:@"veille"])return;
+    BOOL suivre=[Esprit pret],code=[Reglages oui:@"aideCode"]&&[Reglages oui:@"equipe"];
+    if(![self regarde]||self.verrouille||!(suivre||code)||![[self.tour[@"etat"] toString] isEqual:@"veille"])return;
     if(CGEventSourceSecondsSinceLastEventType(kCGEventSourceStateCombinedSessionState,kCGAnyInputEventType)>60)return;
     NSRunningApplication *a=devant();
     if(interdite(a)||[a.bundleIdentifier isEqual:@"com.apple.systempreferences"])return;
@@ -438,35 +457,34 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     }
     NSUInteger total=[Oeil gestes],faits=self.gestes&&total>=self.gestes?total-self.gestes:0;self.gestes=total;
     __weak App *w=self;
-    [self.oeil voir:^BOOL(NSString *titre){return ![[w.regard invokeMethod:@"prive" withArguments:@[@{@"titre":titre}]] toBool];} reponse:^(id v,NSString *e){
+    BOOL (^prive)(NSString *)=^BOOL(NSString *titre){return [[w.regard invokeMethod:@"prive" withArguments:@[@{@"titre":titre}]] toBool];};
+    // Une page de connexion reste privée : elle est lue ici, sur ce Mac, seulement pour savoir si elle attend un code. Elle ne part vers aucun cerveau et n’est pas gardée.
+    [self.oeil voir:^BOOL(NSString *titre){return !prive(titre)||(code&&[[w.js[@"Soutien"] invokeMethod:@"permise" withArguments:@[titre]] toBool]);} reponse:^(id v,NSString *e){
         if(!v||![w regarde])return;
+        NSString *titre=Texte(v[@"titre"]);
+        if(code&&[[w.js[@"Soutien"] invokeMethod:@"permise" withArguments:@[titre]] toBool])[w.js[@"codeVu"] callWithArguments:@[@{@"app":v[@"app"],@"titre":titre,@"texte":v[@"texte"]},^(JSValue *s){NSString *x=[s toString];if(x.length)dispatch_async(dispatch_get_main_queue(),^{[w direCode:x];});}]];
+        if(!suivre||prive(titre))return;
         JSValue *p=[w.regard invokeMethod:@"observer" withArguments:@[@{@"app":v[@"app"],@"titre":v[@"titre"],@"texte":v[@"texte"],@"gestes":@(faits)},@(ms())]];
         if(p.isObject&&!p.isNull)[w proposer:p.toDictionary];
     }];
 }
-/* Un coup d'œil sur Leboncoin, à sa demande : la page s'ouvre dans son navigateur, JARVIS lit ce qui est affiché, descend deux fois, et c'est tout.
-   Il ne clique sur rien. Si la page n'est plus devant, il s'arrête : jamais une autre fenêtre n'est lue. */
--(void)leboncoin:(NSString *)quoi prix:(int)prix reponse:(Reponse)r{
-    if(self.verrouille){r(nil,@"Ton Mac est verrouillé.");return;}
-    if(![Oeil autorise]){r(nil,@"Il me faut l’autorisation de voir l’écran. Ouvre Réglages, puis Regard.");return;}
-    if(![NSWorkspace.sharedWorkspace openURL:[Intendant recherche:quoi prix:prix]]){r(nil,@"Le navigateur ne répond pas.");return;}
-    [self lireLeboncoin:[NSMutableOrderedSet new] vue:0 essai:0 reponse:r];
+/* Dit et affiché, jamais noté : ni dans la conversation, ni dans le journal. */
+-(void)direCode:(NSString *)s{self.garde=25;[self annoncer:s essais:20];}
+/* Les groupes ont changé : JARVIS se rouvre sur la même page, quand personne ne parle et que l’équipe a fini. */
+-(void)repartir:(NSString *)page{
+    if(self.repart)return;self.repart=YES;[self attendreCalme:page];
 }
--(void)lireLeboncoin:(NSMutableOrderedSet *)lignes vue:(int)vue essai:(int)essai reponse:(Reponse)r{
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)((vue?1.4:essai?2:5)*NSEC_PER_SEC)),dispatch_get_main_queue(),^{
-        void (^rendre)(void)=^{
-            if(!lignes.count){r(nil,@"La page n’est pas restée devant. Redis-le-moi, et laisse-la affichée une dizaine de secondes.");return;}
-            NSString *t=[lignes.array componentsJoinedByString:@"\n"];NSData *j=[NSJSONSerialization dataWithJSONObject:@{@"texte":t.length>12000?[t substringToIndex:12000]:t} options:0 error:NULL];
-            r([[NSString alloc] initWithData:j encoding:NSUTF8StringEncoding],nil);
-        };
-        if(self.verrouille||!navigateur(devant())){if(!lignes.count&&essai<3)[self lireLeboncoin:lignes vue:0 essai:essai+1 reponse:r];else rendre();return;}
-        [self.oeil voir:^BOOL(NSString *titre){NSString *t=plier(titre);return [t containsString:@"leboncoin"]||[t containsString:@"le bon coin"];} reponse:^(id v,NSString *e){
-            if(!v){if(!lignes.count&&essai<3)[self lireLeboncoin:lignes vue:0 essai:essai+1 reponse:r];else rendre();return;}
-            for(NSString *x in v[@"texte"])if([x isKindOfClass:NSString.class]&&x.length)[lignes addObject:x];
-            if(vue>=2||!navigateur(devant())){rendre();return;}
-            [self.mains agir:@{@"k":@"touche",@"a":@"defilerBas",@"b":@""} reponse:^(id x,NSString *pb){if(pb)rendre();else [self lireLeboncoin:lignes vue:vue+1 essai:0 reponse:r];}];
-        }];
-    });
+-(void)attendreCalme:(NSString *)page{
+    BOOL calme=[[self.tour[@"etat"] toString] isEqual:@"veille"]&&!self.bouche.parle&&!self.montre&&[[self.equipe invokeMethod:@"calme" withArguments:@[]] toBool];
+    if(!calme){dispatch_after(dispatch_time(DISPATCH_TIME_NOW,1500*NSEC_PER_MSEC),dispatch_get_main_queue(),^{[self attendreCalme:page];});return;}
+    [NSUserDefaults.standardUserDefaults setObject:page forKey:@"pageAuRetour"];
+    [self relancer:^{self.repart=NO;[NSUserDefaults.standardUserDefaults removeObjectForKey:@"pageAuRetour"];[self annoncer:@"Quitte JARVIS puis rouvre-le, pour voir ton nouveau bureau."];}];
+}
+-(void)relancer:(void (^)(void))echec{
+    NSWorkspaceOpenConfiguration *c=[NSWorkspaceOpenConfiguration configuration];c.createsNewApplicationInstance=YES;
+    [NSWorkspace.sharedWorkspace openApplicationAtURL:NSBundle.mainBundle.bundleURL configuration:c completionHandler:^(NSRunningApplication *x,NSError *e){
+        dispatch_async(dispatch_get_main_queue(),^{if(x)[NSApp terminate:nil];else echec();});
+    }];
 }
 -(void)proposer:(NSDictionary *)p{
     if(![[self.tour invokeMethod:@"proposer" withArguments:@[]] toBool])return;
@@ -506,7 +524,7 @@ static double ms(void){return NSProcessInfo.processInfo.systemUptime*1000;}
     [self.bulle titre:@"JARVIS" texte:s boutons:nil];
     if(![[self.tour[@"etat"] toString] isEqual:@"veille"])return;
     self.oreille.sourde=YES;
-    void (^f)(void)=^{if([[self.tour[@"etat"] toString] isEqual:@"veille"]){self.oreille.enParole=NO;self.oreille.sourde=NO;[self.bulle fermerDans:3];}};
+    void (^f)(void)=^{if([[self.tour[@"etat"] toString] isEqual:@"veille"]){self.oreille.enParole=NO;self.oreille.sourde=NO;[self.bulle fermerDans:self.garde>0?self.garde:3];self.garde=0;}};
     if([Reglages oui:@"parler"])[self.bouche dire:s fin:f];else f();
 }
 
@@ -689,10 +707,10 @@ static BOOL pleinEcran(void){
         return;
     }
     if([op isEqual:@"equipeVue"]){r(@([[self.equipe invokeMethod:@"regarde" withArguments:@[@(round(NSDate.date.timeIntervalSince1970*1000))]] toBool]),nil);return;}   // le bureau est sous ses yeux
-    if([@[@"equipe",@"equipeOrdre",@"equipeValider",@"equipeOuvrir",@"equipeMission",@"equipeChantier",@"equipeArreter",@"equipeGroupe",@"equipeImages",@"equipeCanva",@"equipeAjouts",@"equipeConnecter",@"equipeRelier",@"equipeSkillFichier",@"equipeSkillLire",@"equipeModeles"] containsObject:op]){
+    if([@[@"equipe",@"equipeOrdre",@"equipeValider",@"equipeOuvrir",@"equipeMission",@"equipeChantier",@"equipeArreter",@"equipeGroupe",@"equipeImages",@"equipeCanva",@"equipeAjouts",@"equipeConnecter",@"equipeRelier",@"equipeSkillFichier",@"equipeSkillLire",@"equipeModeles",@"equipeComptes",@"equipeCompte",@"equipePublier",@"equipeBureau",@"equipeMieux"] containsObject:op]){
         if([op isEqual:@"equipe"]){__weak App *w=self;[Esprit lireNiveauGPT:300 fin:^{[w.js[@"hoteChange"] callWithArguments:@[]];}];r([self.equipe invokeMethod:@"etat" withArguments:@[]].toDictionary?:@{},nil);return;}
-        NSString *f=@{@"equipeOrdre":@"ordre",@"equipeValider":@"valider",@"equipeOuvrir":@"ouvrir",@"equipeMission":@"mission",@"equipeChantier":@"chantier",@"equipeArreter":@"arreterProjet",@"equipeGroupe":@"groupe",@"equipeImages":@"images",@"equipeCanva":@"canva",@"equipeAjouts":@"ajouter",@"equipeConnecter":@"connecter",@"equipeRelier":@"relier",@"equipeSkillFichier":@"skillFichier",@"equipeSkillLire":@"skillLire",@"equipeModeles":@"modeles3D"}[op];
-        id second=[op isEqual:@"equipeGroupe"]?(id)Texte(d[@"valeur"]):(id)@([d[@"oui"] boolValue]);   // les réglages d’une équipe arrivent en JSON, relus par Cerveau/outils.js
+        NSString *f=@{@"equipeOrdre":@"ordre",@"equipeValider":@"valider",@"equipeOuvrir":@"ouvrir",@"equipeMission":@"mission",@"equipeChantier":@"chantier",@"equipeArreter":@"arreterProjet",@"equipeGroupe":@"groupe",@"equipeImages":@"images",@"equipeCanva":@"canva",@"equipeAjouts":@"ajouter",@"equipeConnecter":@"connecter",@"equipeRelier":@"relier",@"equipeSkillFichier":@"skillFichier",@"equipeSkillLire":@"skillLire",@"equipeModeles":@"modeles3D",@"equipeComptes":@"comptes",@"equipeCompte":@"compte",@"equipePublier":@"publier",@"equipeBureau":@"bureau",@"equipeMieux":@"mieux"}[op];
+        id second=[@[@"equipeGroupe",@"equipePublier"] containsObject:op]?(id)Texte(d[@"valeur"]):(id)@([d[@"oui"] boolValue]);   // les réglages d’une équipe arrivent en JSON, relus par Cerveau/outils.js
         void (^ok)(JSValue *)=^(JSValue *v){NSString *s=v.toString;dispatch_async(dispatch_get_main_queue(),^{r(s,nil);});};
         void (^ko)(JSValue *)=^(JSValue *v){NSString *s=v.toString;dispatch_async(dispatch_get_main_queue(),^{r(nil,s);});};
         [self.js[@"ordreEquipe"] callWithArguments:@[f,Texte(d[@"id"]),second,ok,ko]];return;
@@ -702,10 +720,11 @@ static BOOL pleinEcran(void){
         [self rafraichir];if(ok)r(@YES,nil);else r(nil,@"macOS a refusé. Vérifie Réglages Système → Général → Ouverture.");return;
     }
     if([op isEqual:@"relancer"]){
-        NSWorkspaceOpenConfiguration *c=[NSWorkspaceOpenConfiguration configuration];c.createsNewApplicationInstance=YES;
-        [NSWorkspace.sharedWorkspace openApplicationAtURL:NSBundle.mainBundle.bundleURL configuration:c completionHandler:^(NSRunningApplication *x,NSError *e){
-            dispatch_async(dispatch_get_main_queue(),^{if(x)[NSApp terminate:nil];else r(nil,@"Quitte JARVIS puis rouvre-le.");});
-        }];return;
+        [self relancer:^{r(nil,@"Quitte JARVIS puis rouvre-le.");}];return;
+    }
+    if([op isEqual:@"equipeAppliquer"]){   // les nouveaux groupes arrivent dès que l’équipe a fini ce qu’elle fait
+        BOOL calme=[[self.equipe invokeMethod:@"calme" withArguments:@[]] toBool];[self repartir:@"equipe"];
+        r(calme?@"Je redémarre, deux secondes.":@"L’équipe finit son travail, puis je redémarre.",nil);return;
     }
     if([op isEqual:@"parler"]){[self appeler];r(@YES,nil);return;}
     if([op isEqual:@"reessayer"]){[self.oreille arreter];self.souci=nil;[self appliquer];r(@YES,nil);return;}

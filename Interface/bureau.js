@@ -5,7 +5,8 @@
    1. La scène : qui est où, qui parle à qui. Elle se teste sans écran.  2. Le dessin.  3. Le bureau : les deux ensemble. */
 (function(root){
 /* Le monde est fait de carreaux : u vers la droite et le bas, v vers la gauche et le bas. */
-const A=10,RU=7,RV=6,CO=2,NU=4*RU+3*CO,NV=3*RV+2*CO,BORD=1.3,JV=13,FOND=NV+CO+JV,HAUT=46,LARGE=(NU+FOND+BORD*2)*A+6;
+const A=10,RU=7,RV=6,CO=2,NU=4*RU+3*CO,BORD=1.3,JV=13,HAUT=46;
+let RANGS=3,NV=3*RV+2*CO,FOND=NV+CO+JV,LARGE=(NU+FOND+BORD*2)*A+6;   // trois rangées de pièces ; cinq au plus, dans un grand bureau (voir mesurer)
 const CASES={chercheurs:[0,0,205],createurs:[1,0,320],reseaux:[2,0,28],codeurs:[3,0,150],videastes:[0,1,275],testeurs:[3,1,55],robot3d:[0,2,8],courrier:[1,2,188],chineurs:[2,2,95],gardiens:[3,2,240]};
 const CHEF={id:'chef',nom:'Le grand chef',u:RU+CO,v:RV+CO,nu:RU*2+CO,nv:RV,h:172};
 /* Le jardin, devant le bureau : 34 carreaux sur 13. En haut, le calme (banc, transats, étang, café, radio) ; en bas, la piste, le sport, le ping-pong et le pré.
@@ -18,6 +19,11 @@ const PISTE={u0:JARDIN.u+1.5,u1:JARDIN.u+12.5,v0:JARDIN.v+6.5,v1:JARDIN.v+11.5,e
 const ETANG={u0:16,u1:22,v0:2,v1:5},dansEau=(u,v)=>u>JARDIN.u+ETANG.u0-.2&&u<JARDIN.u+ETANG.u1+.2&&v>JARDIN.v+ETANG.v0&&v<JARDIN.v+ETANG.v1+.2;
 /* Là où le grand chef fait poser ce qu'elles demandent : dans le pré, au milieu de la piste et derrière elle, sur le chemin de personne. */
 const EMPLACEMENTS=[[16.6,12.5],[4.6,10.4],[22.2,12.6],[9.4,10.5],[27.8,12.5],[7,9.5],[33.4,12.6],[2.4,5.6],[19.4,12.5],[11.6,9.5],[25,12.5],[30.6,12.5]].map(([u,v])=>[JARDIN.u+u,JARDIN.v+v]);
+/* Combien de rangées de pièces : le cerveau le dit (etat.rangees). Le jardin et tout ce qu'il contient descendent d'autant. */
+function mesurer(n){
+  const r=Math.max(3,Math.min(5,Math.round(n)||3)),d=(r-RANGS)*(RV+CO);if(!d)return false;
+  RANGS=r;NV+=d;FOND+=d;LARGE+=d*A;JARDIN.v+=d;PISTE.v0+=d;PISTE.v1+=d;for(const p of PLACES)p.v+=d;for(const e of EMPLACEMENTS)e[1]+=d;return true;
+}
 const TOUR=.42,SPORT=['muscle','etire','saute'],ALLURES={marche:1,court:1.9,flane:.55},GESTES={dormir:['dort',''],lire:['assis','livre'],asseoir:['assis',''],danser:['danse',''],boire:['','tasse'],regarder:['','']};
 const CERVEAUX={opus:['Opus 5.6','#ff9e6d','le plus difficile'],sonnet:['Sonnet 5.6','#c9a6ff','le travail courant'],haiku:['Haiku 5.5','#8fe388','le simple et rapide'],ollama:['Ollama','#f1f5f8','reste sur ton Mac'],chatgpt:['ChatGPT','#63d8c5','un autre regard, et le relais']};
 const PROJETS=['#ffd873','#8fb8ff','#ff9ed2','#9be28f'];
@@ -27,20 +33,21 @@ const court=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s
 /* ---------- 1. la scène ---------- */
 /* vie : celles qui n'ont pas de mission vont où elles ont décidé d'aller. */
 function creerScene({calme=false,dit=()=>{},vie=false}={}){
-  let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false;
+  let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false,libres=[];
   const chef={id:'chef',chef:true,k:3,nom:CHEF.nom,h:CHEF.h,salle:CHEF,su:CHEF.u+8,sv:CHEF.v+4};poser(chef);gens.push(chef);
   const qui=id=>gens.find(x=>x.id===id);
   function poser(q){Object.assign(q,{u:q.su,v:q.sv,dir:1,chemin:[],ici:q.salle,dehors:false,chez:'',bulle:'',fin:0,occupe:null,libreA:0,tient:'',pas:0,etat:'',quoi:'',cerveau:'',couleur:'',look:null,couple:'',place:null,visite:null,tour:0,pose:'',allee:null,quitte:false,nomme:'',voeu:null,cleV:'',fait:true,arrivee:false,vite:1})}
   function installer(groupes){
     for(const g of groupes){
-      const c=CASES[g.id];if(!c||salles.some(s=>s.id===g.id))continue;
+      const c=Array.isArray(g.place)?[...g.place,Number.isFinite(g.h)?g.h:200]:CASES[g.id];if(!c||salles.some(s=>s.id===g.id))continue;
       const s={id:g.id,nom:g.nom,u:c[0]*(RU+CO),v:c[1]*(RV+CO),nu:RU,nv:RV,h:c[2]};salles.push(s);
-      g.membres.slice(0,3).forEach((x,k)=>{const q={id:x.cle,k,nom:x.nom,h0:c[2],h:c[2],salle:s,su:s.u+1.35+k*2.2,sv:s.v+4};poser(q);gens.push(q)});
+      const quatre=g.membres.length>3;g.membres.slice(0,4).forEach((x,k)=>{const q={id:x.cle,k,nom:x.nom,h0:c[2],h:c[2],salle:s,su:s.u+(quatre?.95+k*1.75:1.35+k*2.2),sv:s.v+4};poser(q);gens.push(q)});
     }
   }
   /* L'état réel de l'équipe, tel que le cerveau l'envoie. */
   function recevoir(e){
     if(!e||!Array.isArray(e.groupes))return;
+    if(!salles.length&&e.rangees){mesurer(e.rangees);tracer()}if(Array.isArray(e.vides))libres=e.vides;
     if(salles.length<e.groupes.length)installer(e.groupes);
     couleurs=new Map((e.projets||[]).filter(p=>p.etat==='plan'||p.etat==='travail').slice().reverse().map((p,i)=>[p.id,PROJETS[i%PROJETS.length]]));
     for(const x of e.groupes.flatMap(g=>g.membres)){const q=qui(x.cle);if(q)Object.assign(q,{etat:x.etat,quoi:x.quoi,cerveau:x.cerveau,couleur:x.etat==='travaille'?couleurs.get(x.projet)||'#8fb8ff':x.etat==='libre'?'#f1f5f8':'',look:x.look||null,couple:x.couple||'',nomme:x.prenom||'',h:x.look&&Number.isFinite(x.look.teinte)?x.look.teinte:q.h0})}
@@ -58,12 +65,13 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   /* Le chemin sort par le devant de la pièce, suit les couloirs, et ne traverse jamais une autre pièce. Il part de l'endroit exact où elle est :
      elle peut donc changer d'avis en route. e : le côté par où on s'assoit ou se relève.
      allee : la ligne droite par où elle est entrée au jardin. Elle ressort par là, et ses visites passent par là : jamais à travers l'étang. */
-  const LIGNES=[RV+.9,RV*2+CO+.9,NV+.9],COULOIRS=[-.9,RU+1,RU*3+CO*2+1,NU+.7],devant=s=>s===JARDIN?NV+.9:s.v+RV+.9,pres=(a,b)=>Math.abs(a-b)<.02;
+  const LIGNES=[],tracer=()=>{LIGNES.length=0;for(let r=0;r<RANGS;r++)LIGNES.push(r*(RV+CO)+RV+.9)};tracer();
+  const COULOIRS=[-.9,RU+1,RU*3+CO*2+1,NU+.7],devant=s=>s===JARDIN?NV+.9:s.v+RV+.9,pres=(a,b)=>Math.abs(a-b)<.02;
   const autour=q=>[...salles,CHEF,JARDIN].find(x=>q.u>x.u-.02&&q.u<x.u+x.nu+.02&&q.v>x.v-.02&&q.v<x.v+x.nv+.02);
   function sortie(q,la=autour(q)){
     const l=[];let u=q.u,f=LIGNES.find(x=>pres(x,q.v));
     if(la){if(la===JARDIN&&q.quitte){u=PISTE.entree;l.push([u,q.v])}else if(la===JARDIN){f=devant(la);u=q.chemin.find(p=>pres(p[1],f))?.[0]??q.allee??u;if(!pres(u,q.u))l.push([u,q.v])}f=devant(la);l.push([u,f])}
-    else if(f===undefined){if(COULOIRS.some(x=>pres(x,u)))return {u,f:q.v,l,couloir:true};f=LIGNES.find(x=>x>=q.v)??LIGNES[2];l.push([u,f])}
+    else if(f===undefined){if(COULOIRS.some(x=>pres(x,u)))return {u,f:q.v,l,couloir:true};f=LIGNES.find(x=>x>=q.v)??LIGNES.at(-1);l.push([u,f])}
     return {u,f,l,couloir:false};
   }
   function route(q,U,V,s,e){
@@ -107,7 +115,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
     if(q.dehors)return;
     if(!q.fait&&q.voeu)return void(file.some(p=>p.de===q.id||p.a===q.id)||suivre(q));
     if(q.chemin.length)return;
-    if(q.tour){q.chemin=[[COULOIRS[0],LIGNES[0]],[COULOIRS[3],LIGNES[0]],[COULOIRS[3],LIGNES[2]],[COULOIRS[0],LIGNES[2]]];return}
+    if(q.tour){q.chemin=[[COULOIRS[0],LIGNES[0]],[COULOIRS[3],LIGNES[0]],[COULOIRS[3],LIGNES.at(-1)],[COULOIRS[0],LIGNES.at(-1)]];return}
     if(q.voeu&&!q.arrivee)installee(q);
     // Sur la piste, elle court, tour après tour. Si quelqu'un vient lui parler, elle finit son tour et l'attend.
     if(coureuse(q)&&!calme&&!file.some(p=>p.de===q.id||p.a===q.id)){const {u0,u1,v0,v1}=PISTE;q.vite=(ALLURES[q.voeu?.allure]||1)*TOUR;q.chemin=[[u1,v0],[u1,v1],[u0,v1],[u0,v0],[q.place.u,q.place.v]]}
@@ -152,7 +160,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   }
   /* La fenêtre était cachée : on ne rejoue pas le passé, tout le monde est à sa place. */
   function sauter(){while(file.length)dit(file.shift());for(const q of gens){if(q.occupe&&q.occupe.phase==='marche'&&q.occupe.de===q.id)dit(q.occupe);q.occupe=null;q.bulle='';debout(q);q.allee=null;q.dehors=false;q.chez='';q.chemin=[];q.quitte=false;q.u=q.su;q.v=q.sv;q.ici=q.salle}if(repos)poserToutes()}
-  return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
+  return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,vides:()=>libres,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
 }
 
 /* ---------- 2. le dessin : tout est petit, puis agrandi sans lisser ---------- */
@@ -308,6 +316,7 @@ function creerDessin(toile,scene){
     boite(g,X(JARDIN.u+21.2,JARDIN.v+9.1),Y(JARDIN.u+21.2,JARDIN.v+9.1),17,11,1,'#6ea8ff','#4a7fd1','#3d6cb5');
     for(let i=0;i<130;i++){const u=i*37%340/10,v=.3+i*53%125/10;if(u>14.8&&u<23.2&&v>1.8&&v<6.2||u<13.2&&v>5.8&&v<12.2&&!(u>2.2&&u<11.6&&v>7.2&&v<10.6))continue;const x=X(u,JARDIN.v+v),y=Y(u,JARDIN.v+v);g.fillStyle=i%5?T(112,34,44):['#ffd873','#ff9ed2','#ffffff'][i%3];g.fillRect(x,y,1,2);g.fillRect(x+2,y+1,1,1)}
     for(const s of toutes())for(let u=0;u<s.nu;u++)for(let v=0;v<s.nv;v++)carreau(g,s.u+u,s.v+v,T(teinte(s),30,(u+v)%2?39:35));
+    for(const [a,b] of scene.vides())for(let u=0;u<RU;u++)for(let v=0;v<RV;v++)carreau(g,a*(RU+CO)+u,b*(RV+CO)+v,(u+v)%2?'#7a6a58':'#726250');   // une place libre pour un futur groupe : du parquet et des plantes
   }
   function placer(large){   // petite fenêtre : on réduit, pour voir tout le jardin sans rien couper
     P=Math.min(3,root.devicePixelRatio||1);L=Math.max(560,large);const brut=L*P/LARGE;F=brut>=3?Math.floor(brut):Math.max(.5,Math.floor(brut*8)/8);LW=Math.ceil(L*P/F);LH=HAUT+Math.ceil((NU+FOND+BORD*2)*A/2)+14;
@@ -316,8 +325,9 @@ function creerDessin(toile,scene){
   const police=(gras,t)=>gras+' '+t+'px ui-monospace,Menlo,monospace';
   function cadre(x,y,w,h,fond,bord){const u=3;c.fillStyle=bord;c.fillRect(x+u,y-u,w-2*u,h+2*u);c.fillRect(x-u,y+u,w+2*u,h-2*u);c.fillRect(x,y,w,h);c.fillStyle=fond;c.fillRect(x+u,y,w-2*u,h);c.fillRect(x,y+u,w,h-2*u)}
   function enseigne(s,Z){
-    c.save();c.transform(1,.5,0,1,X(s.u,s.v)*Z,Y(s.u,s.v)*Z);let t=14;c.font=police(700,t);const w=s.nu*A*Z-10;while(c.measureText(s.nom).width>w&&t>7){t-=.5;c.font=police(700,t)}
-    c.fillStyle='#fff';c.fillText(s.nom,6,-6.2*Z);c.restore();
+    c.save();c.transform(1,.5,0,1,X(s.u,s.v)*Z,Y(s.u,s.v)*Z);let t=14;c.font=police(700,t);const w=s.nu*A*Z-10;while(c.measureText(s.nom).width>w&&t>6){t-=.5;c.font=police(700,t)}
+    let nom=s.nom;while(c.measureText(nom).width>w+5&&/ /.test(nom))nom=nom.replace(/(?: (?:de|du|des|et|la|le|à))? [^ ]*$/,'');   // un nom trop long pour le mur : ses premiers mots
+    c.fillStyle='#fff';c.fillText(nom,6,-6.2*Z);c.restore();
   }
   function bulle(q,Z){
     const nom=q.nomme||q.nom;c.font=police(600,12.5);const l=[nom];let m='';for(const w of q.bulle.split(' ')){const s=m?m+' '+w:w;if(c.measureText(s).width>200&&m){l.push(m);m=w}else m=s}l.push(m);
@@ -335,6 +345,7 @@ function creerDessin(toile,scene){
       for(let u=0;u<s.nu;u++)ajoute(s.u+u+s.v-.1,()=>d.drawImage(mur(teinte(s),vif),X(s.u+u+1,s.v)-A,Y(s.u+u+1,s.v)-34));
       ajoute(s.u+s.v+s.nv,()=>d.drawImage(plante(),X(s.u+.5,s.v+s.nv-.5)-15,Y(s.u+.5,s.v+s.nv-.5)-32));
     }
+    for(const [a,b] of scene.vides())for(const [u,v] of [[.5,.5],[RU-.5,.5],[.5,RV-.5],[RU-.5,RV-.5]]){const x=a*(RU+CO)+u,y=b*(RV+CO)+v;ajoute(x+y,()=>d.drawImage(plante(),X(x,y)-15,Y(x,y)-32))}
     for(const q of gens){
       const act=q.chef||q.etat&&!q.dehors,u=q.su+(q.chef?.9:.7),v=q.sv-1.55,objet=q.look?.objet||'';
       ajoute(u+v-.3,()=>{const x=X(u,v),y=Y(u,v);d.drawImage(bureau(q.chef?'#6dedda':act?q.couleur:'',!!q.chef,objet),x-40,y-47);if(act&&q.etat==='travaille'&&!q.chef){d.fillStyle='rgba(10,20,30,.62)';for(let i=0;i<3;i++){const n=2+((t/240+i*3+q.su)|0)%5;for(let k=0;k<n;k++)d.fillRect(x-8+k,y-17-((8-k)>>1)+i*2,1,1)}}});
@@ -376,6 +387,6 @@ function creerBureau(toile,{calme=false,choisir=()=>{},dit=()=>{},visible=()=>tr
   requestAnimationFrame(image);
   return {recevoir:e=>scene.recevoir(e),choisir:s=>{choisi=s},portrait:dessin.portrait,scene};
 }
-const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,ETANG,EMPLACEMENTS,GESTES,taille:{RU,RV,CO,NU,NV,FOND}};
+const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,ETANG,EMPLACEMENTS,GESTES,mesurer,get taille(){return {RU,RV,CO,NU,NV,FOND}}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Bureau=api;
 })(globalThis);

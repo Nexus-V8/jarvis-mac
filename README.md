@@ -10,6 +10,8 @@ Un assistant vocal pour Mac, en français. Tu dis « Jarvis », tu parles, il ag
 - **Écouter et répondre** à voix haute, sans bouton. Tu peux le couper en parlant.
 - **Agir sur le Mac** : ouvrir des applications, écrire, ranger, chercher, gérer la musique.
 - **Travailler en équipe** : un grand chef fait un plan, des petites IA cherchent, écrivent, codent, testent.
+- **Changer de bureau** : création, prof de maths ou prof de technologie qui prépare le concours de chef d'établissement. Ajoute tes groupes à la voix ou à la souris.
+- **Chercher sans te déranger** : les petites IA ont leur propre navigateur et leurs propres moteurs. Rien ne s'ouvre devant toi.
 - **Apprendre** : ajoute tes skills et tes connecteurs (MCP), équipe par équipe.
 - **Tourner de petits films** en 3D avec Blender, si tu l'as.
 - **Aider à la maison** : programmes pour le robot mBot2, imprimante Creality K1, raccourcis d'Apple, Home Assistant.
@@ -40,7 +42,7 @@ L'installateur compile le code sur ton Mac et télécharge la voix (environ 140 
 Le code est libre : prends-le, change-le, partage-le. Lis [CONTRIBUTING.md](CONTRIBUTING.md), surtout les règles à ne jamais affaiblir.
 
 ## In English
-JARVIS is a French-speaking voice assistant for macOS 14+. It lives in the menu bar, runs commands on your Mac, and has a pixel-art office where thirty small AIs plan, write, code and test. It speaks and understands **French only** for now: a translation would be a great first contribution.
+JARVIS is a French-speaking voice assistant for macOS 14+. It lives in the menu bar, runs commands on your Mac, and has a pixel-art office where thirty small AIs plan, write, code and test. Three ready-made offices (creation, maths teacher, technology teacher) can be changed by voice, and the AIs browse with their own browser, never yours. It speaks and understands **French only** for now: a translation would be a great first contribution.
 
 Choose your own model: Ollama (local and free), Gemini, or a Claude API key. No account, no server, no analytics. To install, download the ZIP and run `zsh Installer.command`: it compiles the app on your Mac and downloads the voice model (about 140 MB). Messages are always read back and need a spoken "yes" before they are sent. See [CONTRIBUTING.md](CONTRIBUTING.md) for the safety rules every change must keep.
 

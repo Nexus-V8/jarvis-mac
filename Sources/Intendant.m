@@ -7,6 +7,12 @@ static NSString *const LIRE=@"function run(a){const M=Application('Mail');const 
  "const o=ids.map((x,i)=>[x,+dates[i],i]).sort((x,y)=>y[1]-x[1]).slice(0,+a[0]);const l=[];"
  "for(const [id,d,i] of o){try{const m=q[i];l.push({id:id,date:d,de:m.sender(),sujet:m.subject(),drapeau:m.flagIndex(),texte:String(m.content()||'').slice(0,700)})}catch(e){}}"
  "return JSON.stringify({comptes:c,total:ids.length,mails:l})}";
+/* Les mails des dernières minutes, lus ou non : pour y trouver un code de vérification attendu à l’écran. Rien n’est gardé ni envoyé ailleurs. */
+static NSString *const RECENTS=@"function run(a){const M=Application('Mail');const c=M.accounts.length;if(!c)return JSON.stringify({comptes:0,mails:[]});try{M.checkForNewMail()}catch(e){}"
+ "const q=M.inbox.messages.whose({dateReceived:{_greaterThan:new Date(Date.now()-Math.min(15,+a[0]||10)*6e4)}});const ids=q.id(),dates=q.dateReceived();"
+ "const o=ids.map((x,i)=>[x,+dates[i],i]).sort((x,y)=>y[1]-x[1]).slice(0,8),l=[];"
+ "for(const [id,d,i] of o){try{const m=q[i];l.push({id:id,date:d,de:m.sender(),sujet:m.subject(),texte:String(m.content()||'').slice(0,1500)})}catch(e){}}"
+ "return JSON.stringify({comptes:c,mails:l})}";
 static NSString *const DRAPEAU=@"function run(a){const m=Application('Mail').inbox.messages.whose({id:+a[0]})[0];if(m.flagIndex()<0)m.flagIndex=+a[1];return 'ok'}";
 /* Les alertes que Leboncoin envoie à l’utilisateur. L’adresse de l’expéditeur est vérifiée : une imitation est ignorée. */
 static NSString *const ANNONCES=@"function run(a){const M=Application('Mail');const c=M.accounts.length;if(!c)return JSON.stringify({comptes:0});"
@@ -33,7 +39,10 @@ static NSString *carnet(void){
     return [d stringByAppendingPathComponent:@"rangement.plist"];
 }
 /* Déplace les fichiers simples du dossier dans des sous-dossiers par type. Dossiers, applications, alias et téléchargements en cours ne bougent pas. */
-static NSUInteger ranger(NSString *nom,NSTimeInterval age){
+/* Les fichiers que l’utilisateur a fait remettre à leur place : le rangement automatique n’y touche plus. */
+static NSString *laisses(void){return [carnet().stringByDeletingLastPathComponent stringByAppendingPathComponent:@"rangement-laisses.plist"];}
+/* seul : rangement automatique. Il s’ajoute à ceux des dernières vingt-quatre heures, pour qu’« annule le rangement » les défasse tous. */
+static NSUInteger ranger(NSString *nom,NSTimeInterval age,BOOL seul){
     NSFileManager *fm=NSFileManager.defaultManager;
     NSString *racine=[NSHomeDirectory() stringByAppendingPathComponent:[nom isEqual:@"Bureau"]?@"Desktop":@"Downloads"];
     NSDictionary *types=@{@"Images":@"jpg jpeg png gif heic webp tiff bmp svg psd",@"Vidéos":@"mp4 mov mkv avi webm m4v",@"Musique":@"mp3 wav m4a aac flac ogg aiff",
@@ -41,23 +50,27 @@ static NSUInteger ranger(NSString *nom,NSTimeInterval age){
         @"3D":@"stl 3mf obj step stp gcode blend fbx glb gltf",@"Code":@"py js json html css ino mblock sb3 c h cpp"};
     NSMutableDictionary *ou=[NSMutableDictionary new];
     for(NSString *k in types)for(NSString *x in [types[k] componentsSeparatedByString:@" "])ou[x]=k;
-    NSMutableArray *faits=[NSMutableArray new];
+    NSMutableArray *faits=[NSMutableArray new];double t=NSDate.date.timeIntervalSince1970;
+    NSArray *non=seul?[NSArray arrayWithContentsOfFile:laisses()]?:@[]:@[];
     for(NSString *x in [fm contentsOfDirectoryAtPath:racine error:NULL]){
         NSString *dossier=ou[x.pathExtension.lowercaseString],*de=[racine stringByAppendingPathComponent:x];
-        if(!dossier||[x hasPrefix:@"."])continue;
+        if(!dossier||[x hasPrefix:@"."]||[non containsObject:de])continue;
         NSDictionary *a=[fm attributesOfItemAtPath:de error:NULL];
         if(![a[NSFileType] isEqual:NSFileTypeRegular]||-[a[NSFileModificationDate] timeIntervalSinceNow]<age||-[a[NSFileCreationDate] timeIntervalSinceNow]<age)continue;
         NSString *d=[racine stringByAppendingPathComponent:dossier],*vers=[d stringByAppendingPathComponent:x];
         if(![fm createDirectoryAtPath:d withIntermediateDirectories:YES attributes:nil error:NULL])continue;
         for(int i=2;[fm fileExistsAtPath:vers]&&i<200;i++)vers=[d stringByAppendingPathComponent:[NSString stringWithFormat:@"%@ %d.%@",x.stringByDeletingPathExtension,i,x.pathExtension]];
-        if([fm moveItemAtPath:de toPath:vers error:NULL])[faits addObject:@[de,vers]];   // moveItem ne remplace jamais un fichier
+        if([fm moveItemAtPath:de toPath:vers error:NULL])[faits addObject:seul?@[de,vers,@(t)]:@[de,vers]];   // moveItem ne remplace jamais un fichier
     }
-    if(faits.count)[faits writeToFile:carnet() atomically:YES];
-    return faits.count;
+    NSUInteger n=faits.count;
+    if(n&&seul)for(NSArray *x in [NSArray arrayWithContentsOfFile:carnet()])if([x isKindOfClass:NSArray.class]&&x.count==3&&t-[x[2] doubleValue]<86400&&faits.count<1000)[faits addObject:x];
+    if(n)[faits writeToFile:carnet() atomically:YES];
+    return n;
 }
 static NSUInteger remettre(void){
-    NSFileManager *fm=NSFileManager.defaultManager;NSUInteger n=0;
-    for(NSArray *x in [NSArray arrayWithContentsOfFile:carnet()])if([x count]==2&&![fm fileExistsAtPath:x[0]]&&[fm moveItemAtPath:x[1] toPath:x[0] error:NULL])n++;
+    NSFileManager *fm=NSFileManager.defaultManager;NSUInteger n=0;NSMutableArray *l=[NSMutableArray arrayWithArray:[NSArray arrayWithContentsOfFile:laisses()]?:@[]];
+    for(NSArray *x in [NSArray arrayWithContentsOfFile:carnet()])if([x count]>=2&&![fm fileExistsAtPath:x[0]]&&[fm moveItemAtPath:x[1] toPath:x[0] error:NULL]){n++;[l removeObject:x[0]];[l addObject:x[0]];}
+    if(l.count>500)[l removeObjectsInRange:NSMakeRange(0,l.count-500)];if(n)[l writeToFile:laisses() atomically:YES];
     [fm removeItemAtPath:carnet() error:NULL];return n;
 }
 #pragma mark Équipe
@@ -225,7 +238,7 @@ static NSURL *auHasard(NSURL *actuel){
         else r(nil,[NSString stringWithFormat:@"Je n’ai pas trouvé de belle image pour %@. Essaie avec un autre mot.",a.length?a:@"ça"]);
     }];
 }
-+(NSArray *)actions{return @[@"lireMails",@"drapeau",@"ranger",@"rangerStop",@"etatMac",@"fond",@"creation",@"ouvrirCreation",@"agenda",@"evenement",@"envoyerMail",@"annonces",@"ouvrirMail",@"telephone",@"leboncoin",@"leboncoinOuvrir",@"lireCreation",@"creationImage",@"montrerCreation",@"canvaOuvrir"];}
++(NSArray *)actions{return @[@"lireMails",@"mailsRecents",@"drapeau",@"ranger",@"rangerStop",@"etatMac",@"fond",@"creation",@"ouvrirCreation",@"agenda",@"evenement",@"envoyerMail",@"annonces",@"ouvrirMail",@"telephone",@"leboncoin",@"leboncoinAdresse",@"leboncoinOuvrir",@"lireCreation",@"creationImage",@"montrerCreation",@"canvaOuvrir"];}
 /* La vraie page de recherche de Leboncoin, dans la région choisie dans les réglages (sinon toute la France), les plus récentes d'abord. Toujours leboncoin.fr, quoi que l’utilisateur demande. */
 +(NSDictionary *)regions{   // Leboncoin garde les anciennes régions, dans cet ordre
     NSArray *l=@[@"Alsace",@"Aquitaine",@"Auvergne",@"Basse-Normandie",@"Bourgogne",@"Bretagne",@"Centre",@"Champagne-Ardenne",@"Corse",@"Franche-Comté",@"Haute-Normandie",@"Île-de-France",@"Languedoc-Roussillon",@"Limousin",@"Lorraine",@"Midi-Pyrénées",@"Nord-Pas-de-Calais",@"Pays de la Loire",@"Picardie",@"Poitou-Charentes",@"Provence-Alpes-Côte d’Azur",@"Rhône-Alpes",@"Guadeloupe",@"Martinique",@"Guyane",@"La Réunion"];
@@ -248,6 +261,7 @@ static NSURL *auHasard(NSURL *actuel){
         else r(nil,@"Le navigateur ne répond pas.");
         return;
     }
+    if([k isEqual:@"leboncoinAdresse"]){r([Intendant recherche:a prix:b.intValue].absoluteString,nil);return;}   // les Chineurs la lisent dans leur navigateur
     if([k isEqual:@"leboncoinOuvrir"]){
         if([NSWorkspace.sharedWorkspace openURL:[Intendant recherche:a prix:b.intValue]])r(@"J’ouvre la recherche.",nil);else r(nil,@"Le navigateur ne répond pas.");
         return;
@@ -256,13 +270,13 @@ static NSURL *auHasard(NSURL *actuel){
         if(!a.longLongValue){r(nil,@"Je ne retrouve plus ce mail.");return;}
         lancer(@"/usr/bin/osascript",@[@"-e",[NSString stringWithFormat:@"tell application \"Mail\"\nopen (first message of inbox whose id is %lld)\nactivate\nend tell",a.longLongValue]],^(int c,NSString *s){if(c==0)r(@"",nil);else r(nil,@"Je ne retrouve plus ce mail.");});return;
     }
-    if([k isEqual:@"lireMails"]||[k isEqual:@"annonces"]){
+    if([k isEqual:@"lireMails"]||[k isEqual:@"annonces"]||[k isEqual:@"mailsRecents"]){
         BOOL ouvert=[NSRunningApplication runningApplicationsWithBundleIdentifier:@"com.apple.mail"].count>0;
-        if(!ouvert&&[a isEqual:@"auto"]){   // Mail est ouvert une seule fois, caché ; si l’utilisateur le ferme, on le laisse fermé
+        if(!ouvert&&([a isEqual:@"auto"]||[k isEqual:@"mailsRecents"])){   // Mail est ouvert une seule fois, caché ; si l’utilisateur le ferme, on le laisse fermé
             if(!self.lance){self.lance=YES;lancer(@"/usr/bin/open",@[@"-g",@"-j",@"-b",@"com.apple.mail"],^(int c,NSString *s){});}
             r(@"{\"attente\":true}",nil);return;
         }
-        mail([k isEqual:@"annonces"]?ANNONCES:LIRE,@[@"15"],r);return;
+        mail([k isEqual:@"annonces"]?ANNONCES:[k isEqual:@"mailsRecents"]?RECENTS:LIRE,@[[k isEqual:@"mailsRecents"]?@"10":@"15"],r);return;
     }
     if([k isEqual:@"creation"]){[self creation:a contenu:b reponse:r];return;}
     if([k isEqual:@"lireCreation"]){
@@ -293,7 +307,7 @@ static NSURL *auHasard(NSURL *actuel){
     if([k isEqual:@"ranger"]||[k isEqual:@"rangerStop"]){
         BOOL seul=[a isEqual:@"auto"],stop=[k isEqual:@"rangerStop"];
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY,0),^{
-            NSUInteger n=stop?remettre():ranger(seul?@"Téléchargements":a,seul?86400:60);   // tout seul : jamais un fichier du jour
+            NSUInteger n=stop?remettre():ranger(seul?@"Téléchargements":a,seul?86400:60,seul);   // tout seul : jamais un fichier du jour
             dispatch_async(dispatch_get_main_queue(),^{
                 if(seul)r(json(@{@"n":@(n)}),nil);
                 else if(stop)r(n?[NSString stringWithFormat:@"J’ai remis %lu fichier%@ à sa place.",(unsigned long)n,n>1?@"s":@""]:@"Il n’y a pas de rangement à annuler.",nil);

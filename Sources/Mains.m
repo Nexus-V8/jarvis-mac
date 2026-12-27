@@ -456,7 +456,7 @@ static NSString *const ONGLETS=@"function run(a){const p=s=>String(s||'').normal
     if(!accessible(r))return;
     NSRunningApplication *a=nom.length?ouverte(nom):devant();
     // Une application ouverte passe d’abord : Terminal, Finder, Blender… Seuls les noms qui sont aussi des sites sont cherchés dans le navigateur.
-    BOOL site=[@[@"claude",@"chatgpt",@"youtube",@"gmail",@"google",@"netflix",@"whatsapp",@"canva",@"github",@"icloud",@"googledrive",@"mblock",@"discord",@"spotify",@"twitch",@"amazon",@"leboncoin",@"tiktok",@"instagram",@"facebook",@"primevideo",@"disney+",@"disneyplus",@"wikipedia"] containsObject:plier(nom)];
+    BOOL site=[@[@"claude",@"chatgpt",@"youtube",@"gmail",@"google",@"netflix",@"whatsapp",@"canva",@"github",@"icloud",@"googledrive",@"mblock",@"discord",@"spotify",@"twitch",@"amazon",@"leboncoin",@"tiktok",@"instagram",@"facebook",@"primevideo",@"disney+",@"disneyplus",@"wikipedia",@"eduscol",@"geogebra",@"service-public"] containsObject:plier(nom)];
     if(a&&!(onglet&&site)){[self vider:a tour:0 depart:0 reste:0 bloque:0 reponse:r];return;}
     lancer(@"/usr/bin/osascript",@[@"-l",@"JavaScript",@"-e",ONGLETS,nom],^(int c,NSString *s){
         NSInteger n=c==0?s.integerValue:0;
@@ -468,7 +468,7 @@ static NSString *const ONGLETS=@"function run(a){const p=s=>String(s||'').normal
 /* Ferme proprement chaque application visible : un travail non enregistré fait toujours poser la question. */
 -(void)toutFermer:(NSString *)sauf reponse:(Reponse)r{
     NSMutableSet *garder=[NSMutableSet new];NSString *web=@"";
-    NSArray *sites=@[@"claude",@"chatgpt",@"youtube",@"gmail",@"google",@"netflix",@"whatsapp",@"canva",@"github",@"icloud",@"googledrive",@"mblock",@"twitch",@"amazon",@"leboncoin",@"tiktok",@"instagram",@"facebook",@"primevideo",@"disney+",@"disneyplus",@"wikipedia"];
+    NSArray *sites=@[@"claude",@"chatgpt",@"youtube",@"gmail",@"google",@"netflix",@"whatsapp",@"canva",@"github",@"icloud",@"googledrive",@"mblock",@"twitch",@"amazon",@"leboncoin",@"tiktok",@"instagram",@"facebook",@"primevideo",@"disney+",@"disneyplus",@"wikipedia",@"eduscol",@"geogebra",@"service-public"];
     for(NSString *x in [sauf componentsSeparatedByString:@","]){
         NSString *n=[x stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
         if(!n.length)continue;
@@ -600,6 +600,7 @@ static void basculerCentre(void){
     if([[Ajouts actions] containsObject:k]){[Ajouts agir:k valeur:a second:b reponse:r];return;}
     if([[Photographe actions] containsObject:k]){[Photographe agir:k valeur:a second:b reponse:r];return;}
     if([[Lecteur actions] containsObject:k]){[Lecteur agir:k valeur:a second:b reponse:r];return;}
+    if([[Navigateur actions] containsObject:k]){[Navigateur agir:k valeur:a second:b reponse:r];return;}
     if([[Messagerie actions] containsObject:k]){[self.messagerie agir:k valeur:a second:b reponse:r];return;}
     if([[Sante actions] containsObject:k]){[self.sante agir:k valeur:a second:b reponse:r];return;}
     if([[Imprimante actions] containsObject:k]){[self.imprimante agir:k valeur:a second:b reponse:r];return;}
@@ -615,7 +616,8 @@ static void basculerCentre(void){
             @"Ollama":@"https://ollama.com/download/mac",@"YouTube":@"https://www.youtube.com/",@"Gmail":@"https://mail.google.com/",@"Google":@"https://www.google.com/",@"Canva":@"https://www.canva.com/",
             @"mBlock":@"https://ide.mblock.cc/",@"Netflix":@"https://www.netflix.com/",@"WhatsApp":@"https://web.whatsapp.com/",
             @"Disney+":@"https://www.disneyplus.com/",@"Prime Video":@"https://www.primevideo.com/",@"Twitch":@"https://www.twitch.tv/",@"Amazon":@"https://www.amazon.fr/",@"Leboncoin":@"https://www.leboncoin.fr/",
-            @"Wikipédia":@"https://fr.wikipedia.org/",@"TikTok":@"https://www.tiktok.com/",@"Instagram":@"https://www.instagram.com/",@"Facebook":@"https://www.facebook.com/"};
+            @"Wikipédia":@"https://fr.wikipedia.org/",@"TikTok":@"https://www.tiktok.com/",@"Instagram":@"https://www.instagram.com/",@"Facebook":@"https://www.facebook.com/",
+            @"Éduscol":@"https://eduscol.education.gouv.fr/",@"GeoGebra":@"https://www.geogebra.org/",@"Service-public":@"https://www.service-public.gouv.fr/"};
         NSURL *u=sites[a]?[NSURL URLWithString:sites[a]]:nil;
         if([k isEqual:@"chercher"]){
             BOOL yt=[b isEqual:@"YouTube"];

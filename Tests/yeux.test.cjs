@@ -91,5 +91,5 @@ test('Le vrai Photographe : jeu animé, apparition en douceur, erreurs, page lon
   assert.deepEqual(recu,['/temoin'],'la page n’a rien pu joindre');assert.ok(r.fuite.photos>=1);assert.match(r.fuite.erreurs.join(),/pas de micro pas de rtc/);
   const jpg=fs.readFileSync(path.join(dossier,'jeu-1.jpg'));assert.equal(jpg.readUInt16BE(0),0xffd8);assert.ok(jpg.length<400000);
   // La même page, enfermée comme JARVIS l'enferme : rien ne change.
-  assert.match(fs.readFileSync(path.join(RACINE,'Sources/Mains.m'),'utf8'),/\[\[Photographe actions\] containsObject:k\]/);assert.match(fs.readFileSync(path.join(RACINE,'Installer.command'),'utf8'),/Lecteur Photographe /);
+  assert.match(fs.readFileSync(path.join(RACINE,'Sources/Mains.m'),'utf8'),/\[\[Photographe actions\] containsObject:k\]/);assert.match(fs.readFileSync(path.join(RACINE,'Installer.command'),'utf8'),/Lecteur Navigateur Photographe /);
 });

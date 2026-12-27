@@ -69,8 +69,8 @@ function creerVeille(hote){
       const essai=async(k,f)=>{try{const s=await f();if(s)l.push(s);dits.delete('souci '+k)}catch(e){const m=e&&e.message||'';if(/autorise/i.test(m)&&!dits.has('souci '+k)){dits.add('souci '+k);l.push(m)}}};
       try{
         if(r.problemes&&du('problemes',t,MIN,5*MIN))await essai('problemes',problemes);
-        if(r.fichiers&&du('fichiers',t,3*MIN,60*MIN))await essai('fichiers',()=>fichiers(t));
-        if(r.mails&&r.ia&&du('mails',t,2*MIN,10*MIN))await essai('mails',mails);
+        if(r.fichiers&&du('fichiers',t,3*MIN,(r.souvent?5:60)*MIN))await essai('fichiers',()=>fichiers(t));
+        if(r.mails&&r.ia&&du('mails',t,2*MIN,(r.souvent?5:10)*MIN))await essai('mails',mails);
       }finally{occupe=false}
       return l.join(' ');
     }

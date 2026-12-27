@@ -26,14 +26,20 @@ Object.assign(exemple.equipe,{ensemble:3,ensembleMax:4,libre:true,chef:{quoi:'',
  niveaux:{claude:{cinq:.37,cinqRetour:Date.now()+2*36e5,semaine:.59,semaineRetour:Date.now()+50*36e5},chatgpt:{cinq:.02,cinqRetour:Date.now()+3*36e5,semaine:0,semaineRetour:0}}});exemple.reglages.tempsLibre=exemple.reglages.tempsWeb=exemple.reglages.montrerFini=true;
  const noms='Oscar Lucienne Basile Olympe Simone Violette Marguerite Hector Ninon Gaston Roxane Barnabé Félix Colette Octave Max Edgar Perle Raoul Ulysse Achille Gustave Suzanne Arsène Rosalie Victor Firmin Anatole Igor Casimir'.split(' '),ou=[['etang','regarder','Je compte les poissons'],0,['bureau','lire','Un vieux livre m’attend'],['hamac','dormir','J’ai rêvé trop fort cette nuit'],['banc','lire','Pour relire mes répliques'],['herbe','regarder','La lumière est belle ici'],0,['pingpong','regarder','Je vais gagner'],['collegue','regarder','J’aime ses idées','createur3'],['piste','regarder','Trois tours, et je me sens léger'],0,['cafe','boire','Un café et ça repart'],['hamac','dormir','Le film était long'],['bureau','regarder','Je finis mon idée'],['musique','danser','Cette chanson !'],0,['pingpong','regarder','Je le bats toujours'],['etang','lire','Le calme'],['halteres','regarder','Je soulève plus lourd que mon robot'],['bureau','lire','Mes vis sont bien rangées'],['etang','regarder','Zen'],['cafe','boire','Entre deux lettres'],['bureau','regarder','Je suis bien ici'],['collegue','regarder','Pour lui dire bonjour','chef'],['herbe','danser','J’ai flairé le soleil'],['banc','asseoir','Mes jambes ont tout vu'],['bureau','regarder','Je me méfie du jardin'],['musique','danser','Ça se range en rythme'],['hamac','dormir','D’un œil seulement'],['herbe','regarder','Je veille d’ici']];
  exemple.equipe.groupes.flatMap(g=>g.membres).forEach((x,i)=>{x.prenom=noms[i];const o=ou[i];x.corps=o?{lieu:o[0],geste:o[1],pourquoi:o[2],...(o[3]?{qui:o[3],chez:o[3]==='chef'?'Le grand chef':'Violette'}:{}),allure:'flane',t:ILYA(3),fin:Date.now()+(4+i%9)*6e4}:null;if(x.couple)x.couple=x.couple==='Dessinatrice'?'Violette':'Simone';if(i%3===0)x.envie='J’ai envie de rire un peu avec quelqu’un qui parle lentement.'});
+ if(globalThis.BUREAU_EXEMPLE){   // la forme du bureau et ses groupes : ceux du vrai Cerveau/bureaux.js
+  if(!globalThis.BUREAU_EXEMPLE.groupes.some(g=>g.id==='robot3d'))exemple.reglages.imprimante='';
+  const {groupes,...reste}=globalThis.BUREAU_EXEMPLE,lui=new Map(exemple.equipe.groupes.map(g=>[g.id,g]));Object.assign(exemple.equipe,reste);
+  if(reste.bureau.modele==='creation')for(const g of groupes)Object.assign(lui.get(g.id),{place:g.place,h:g.h,exemples:g.exemples});
+  else{let i=0;Object.assign(exemple.equipe,{projets:[],paroles:[],mur:[],affaires:[],sondage:null,espace:{objets:[],sols:{}},libre:false,ensemble:0,creations:[],groupes:groupes.map(g=>({...g,membres:g.membres.map(x=>M(x.cle,x.nom,x.role,{prenom:noms[i++%noms.length]}))}))})}
+ }
  exemple.equipe.groupes.forEach(g=>{g.reglages=globalThis.REGLAGES_EXEMPLE?.[g.id]});exemple.equipe.ajouts=globalThis.AJOUTS_EXEMPLE;   // Outils/assembler.cjs les prend dans le vrai Cerveau/outils.js et le vrai Cerveau/ajouts.js
- exemple.equipe.mur.forEach(p=>{p.nom=noms[p.qui==='chercheur'?0:4];p.texte=p.texte.replace('Dialoguiste','Simone').replace('Dessinatrice','Violette')});
- exemple.equipe.espace={sols:{robot3d:170},objets:['fontaine','lampadaire','parasol','potager','feu','tente','statue','fleurs','sapin','trampoline','bibliotheque','cabane'].map((quoi,n)=>({quoi,n,par:'Oscar'}))};
- exemple.equipe.sondage={t:ILYA(6),question:'Est-ce que tu t’ennuies ?',fini:true,reponses:[['Gaston','non','Pas du tout, je range mes idées par taille.'],['Violette','peu','Un peu, il manque du bleu dans ma journée.'],['Achille','non','Non, je regarde les couches monter.'],['Félix','oui','Oui ! Donne-moi un film à regarder.']].map(([nom,avis,texte])=>({nom,avis,texte}))}}
+ (exemple.equipe.mur||[]).forEach(p=>{p.nom=noms[p.qui==='chercheur'?0:4];p.texte=p.texte.replace('Dialoguiste','Simone').replace('Dessinatrice','Violette')});
+ if(exemple.equipe.groupes.length===10)exemple.equipe.espace={sols:{robot3d:170},objets:['fontaine','lampadaire','parasol','potager','feu','tente','statue','fleurs','sapin','trampoline','bibliotheque','cabane'].map((quoi,n)=>({quoi,n,par:'Oscar'}))};
+ if(exemple.equipe.groupes.length===10)exemple.equipe.sondage={t:ILYA(6),question:'Est-ce que tu t’ennuies ?',fini:true,reponses:[['Gaston','non','Pas du tout, je range mes idées par taille.'],['Violette','peu','Un peu, il manque du bleu dans ma journée.'],['Achille','non','Non, je regarde les couches monter.'],['Félix','oui','Oui ! Donne-moi un film à regarder.']].map(([nom,avis,texte])=>({nom,avis,texte}))}}
 let etat=exemple,minuterie;
 async function appeler(op,champs={}){
   if(natif)return natif.postMessage({...champs,op});
-  if(op==='etat')return exemple;if(['modeles','raccourcis'].includes(op))return [];
+  if(op==='etat')return exemple;if(op==='equipeComptes')return JSON.stringify([['google','Google','oui'],['tiktok','TikTok','non'],['instagram','Instagram','non'],['facebook','Facebook (Marketplace)','non'],['leboncoin','Leboncoin','']].map(([id,nom,etat])=>({id,nom,etat})));if(['modeles','raccourcis'].includes(op))return [];
   if(op==='regler'){exemple.reglages[champs.cle]=champs.valeur;return true}
   throw Error('Aperçu : cette action marche seulement dans l’application.');
 }
@@ -61,7 +67,8 @@ function page(nom){
   for(const s of tous('main>section'))s.hidden=s.id!=='p-'+nom;
   document.querySelector('main').scrollTop=0;
   if(nom==='equipe'){onglet('direct');peindreEquipe();vue()}
-  if(nom==='ajouts'){ajoutsVus='';peindreAjouts()}
+  if(nom==='ajouts'){ajoutsVus='';peindreAjouts();comptesIA()}
+  selonBureau();if(nom==='apprendre')apprendre();
   if(nom==='cerveau'){modeles();compte()}
   if(nom==='maison')appeler('raccourcis').then(l=>$('lRaccourcis').replaceChildren(...l.map(x=>{const o=el('option');o.value=x;return o}))).catch(()=>{});
 }
@@ -80,6 +87,7 @@ function peindre(){
   $('patienceNote').textContent=String(r.patience.toFixed(1)).replace('.',',')+' seconde'+(r.patience>=2?'s':'');
   $('ligneEcran').hidden=!r.regard||etat.ecran;
   $('regardEtat').textContent=!r.regard?'Arrêté':!etat.ecran?'En attente de ton autorisation':r.cerveau==='aucun'?'Choisis d’abord un cerveau':'Actif, dès que tu utilises ton Mac';
+  $('codeNote').textContent=(r.regard||!r.aideCode?'':'D’abord, allume « Regarder mon écran ». ')+'Un site attend un code ? JARVIS regarde ton dernier mail et te le dit. Il ne le tape jamais à ta place';
   $('ligneClaque').hidden=r.claque!=='commande';$('lignePhrase').hidden=r.accueil!=='voix';
   for(const b of tous('[data-cerveau]'))b.setAttribute('aria-checked',String(b.dataset.cerveau===r.cerveau));
   $('blocOllama').hidden=r.cerveau!=='ollama';$('blocClaude').hidden=r.cerveau!=='claude';$('blocCompte').hidden=r.cerveau!=='compte';$('blocGemini').hidden=r.cerveau!=='gemini';
@@ -139,11 +147,13 @@ function projets(q){
   }));
 }
 function peindreDires(){
-  const q=etat.equipe,liste=$('dires'),bas=liste.scrollHeight-liste.scrollTop-liste.clientHeight<40,g=new Map((q?.groupes||[]).flatMap(g=>g.membres.map(x=>[x.cle,[x.prenom||x.nom,x.look?.teinte??Bureau.CASES[g.id]?.[2]??200]])));g.set('chef',['Le grand chef',172]);g.set('toi',['Toi',45]);
+  const q=etat.equipe,liste=$('dires'),bas=liste.scrollHeight-liste.scrollTop-liste.clientHeight<40,g=new Map((q?.groupes||[]).flatMap(g=>g.membres.map(x=>[x.cle,[x.prenom||x.nom,x.look?.teinte??couleurDe(g)]])));g.set('chef',['Le grand chef',172]);g.set('toi',['Toi',45]);
   const l=(q?.paroles||[]).filter(p=>dits.has(p.id));
   liste.replaceChildren(...(l.length?l.map(p=>{const n=el('li'),a=g.get(p.de)||['?',200],b=g.get(p.a);n.append(el('time','',new Date(p.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})),teinte(el('b','',a[0]),a[1]),document.createTextNode((b?' à '+b[0]:'')+(p.coupe?', en lui coupant la parole':'')+' : '),el('span','',p.texte));return n}):[el('li','vide','Personne n’a encore parlé. Donne un projet au grand chef, et tu les verras travailler.')]));
   if(bas)liste.scrollTop=liste.scrollHeight;
 }
+/* La couleur d'un groupe : celle que le cerveau donne, sinon celle du dessin. */
+const couleurDe=g=>g?.h??Bureau.CASES[g?.id]?.[2]??200;
 function portraitDe(cle){const c=el('canvas','portrait');c.width=44;c.height=48;c.setAttribute('aria-hidden','true');return salle?.portrait(cle,c)?c:''}
 function dessinDe(l){const c=el('canvas','dessin');c.width=c.height=8;c.setAttribute('aria-hidden','true');Bureau.pixels(c.getContext('2d'),0,0,l);return c}
 const LIEUX={bureau:'à son bureau',banc:'sur le banc',hamac:'sur un transat',cafe:'à la machine à café',etang:'au bord de l’étang',pingpong:'au ping-pong',musique:'devant la radio',herbe:'dans l’herbe',piste:'sur la piste de course',halteres:'aux haltères',tapis:'sur le tapis de gym',corde:'à la corde à sauter',couloirs:'dans les couloirs'};
@@ -162,7 +172,7 @@ function fiche(q){
     const n=(q.chef?.journal||[]).map(note);return [h,...(n.length?n:[el('div','vide','Clique sur un groupe pour voir qui travaille.')])];
   }
   const g=q.groupes.find(x=>x.id===choisi);if(!g)return [];
-  const h=el('div','haut'),t=el('div');t.append(teinte(el('h2','',g.nom),Bureau.CASES[g.id]?.[2]??200),el('p','',g.role));h.append(t);
+  const h=el('div','haut'),t=el('div');t.append(teinte(el('h2','',g.nom),couleurDe(g)),el('p','',g.role));h.append(t);
   const membres=g.membres.map(x=>{
     const d=el('div','membre'),s=el('span','',(x.prenom?x.prenom+', '+x.nom.toLowerCase():x.nom)+', '+x.role);
     s.append(el('small',x.etat==='travaille'?'vif':'',x.etat==='travaille'?x.quoi+(x.cerveau?', avec '+cerveau(x.cerveau):''):x.etat==='libre'?x.quoi+', avec Ollama':corps(x.corps)));
@@ -183,12 +193,12 @@ function fiche(q){
 function interrupteur(nom,dit,oui,fait,cle){
   const n=el('label','ligne'),t=el('span','',nom),i=el('input');t.append(el('small','',dit));i.type='checkbox';i.setAttribute('role','switch');i.dataset.reglage=cle;i.checked=oui;i.onchange=()=>fait(i.checked,i);n.append(t,i);return n;
 }
-function deLEquipe(g,a,garder){
-  const r=g.reglages,l=[],sien=a?.equipes.find(x=>x.id===g.id),bloc=(titre,liste,champ,ajoutes,quoi)=>{
+function deLEquipe(g,a,garder,titre='',sansCatalogue=false){
+  const r=g.reglages,l=[],sien=a?.equipes.find(x=>x.id===g.id),bloc=(tete,liste,champ,ajoutes,quoi)=>{
     const c=el('div','groupe');c.append(...liste.map(o=>{if(!o.fixe)return interrupteur(o.nom,o.dit,o.oui,(v,i)=>garder({[champ]:[o.id,v]},i),champ+'-'+o.id);const n=el('div','ligne'),t=el('span','',o.nom);t.append(el('small','',o.dit));n.append(t,el('span','fixe','Toujours'));return n}),
       ...ajoutes.map(o=>interrupteur(o.nom,'Ajouté par toi'+(o.oui?'':', coupé pour tout le monde')+(o.dit?'. '+o.dit:''),o.groupes.includes(g.id),(v,i)=>ordre('equipeAjouts',{id:JSON.stringify({[quoi]:[o.id,g.id,v]})},i),quoi+'-'+o.id)));
-    if(c.childNodes.length)l.push(el('h3','',titre),c)};
-  bloc('Connecteurs',r.outils,'outil',sien?.connecteurs?a.connecteurs.map(c=>({...c,dit:c.hote})):[],'connecteurGroupe');bloc('Skills',r.savoirs,'savoir',sien?.skills?a.skills:[],'skillGroupe');
+    if(c.childNodes.length)l.push(el('h3','',tete),c)};
+  bloc(titre||'Connecteurs',r.outils,'outil',sien?a.connecteurs.filter(c=>(c.genre==='site'?sien.sites:sien.connecteurs)&&!(sansCatalogue&&a.catalogue.some(x=>x.cid===c.id))).map(c=>({...c,dit:c.hote})):[],'connecteurGroupe');bloc('Skills',r.savoirs,'savoir',sien?.skills?a.skills:[],'skillGroupe');
   return l;
 }
 /* Les réglages de l'équipe choisie. Refaits seulement s'ils ont changé : ta consigne ne s'efface pas pendant que tu l'écris. */
@@ -199,9 +209,9 @@ function reglagesGroupe(q){
   const memeEquipe=reglagesVus.startsWith(g.id+'['),ecrit=memeEquipe&&document.activeElement?.id==='saConsigne'?document.activeElement.value:null,foyer=memeEquipe?document.activeElement?.dataset?.reglage:'';reglagesVus=vu;
   const garder=(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(bien=>{if(!bien){reglagesVus='';peindreEquipe()}}),l=[];
   if(r.modes.length){
-    const c=el('div','groupe'),s=el('div','segments');c.id='facon';s.setAttribute('role','radiogroup');s.setAttribute('aria-label','Comment les trois travaillent');
+    const c=el('div','groupe'),s=el('div','segments');c.id='facon';s.setAttribute('role','radiogroup');s.setAttribute('aria-label','Comment elles travaillent');
     s.append(...r.modes.map(m=>{const x=el('button','',m.nom);x.setAttribute('role','radio');x.dataset.reglage='mode-'+m.id;x.setAttribute('aria-checked',String(m.id===r.travail));x.onclick=()=>garder({travail:m.id},x);return x}));
-    c.append(s,el('p','',r.modes.find(m=>m.id===r.travail)?.dit||''));l.push(el('h3','','Comment les trois travaillent'),c);
+    c.append(s,el('p','',r.modes.find(m=>m.id===r.travail)?.dit||''));l.push(el('h3','','Comment elles travaillent'),c);
   }
   l.push(...deLEquipe(g,q.ajouts,garder));
   if(r.consigne!=null){
@@ -212,9 +222,7 @@ function reglagesGroupe(q){
   b.replaceChildren(...l);if(ecrit!=null)b.querySelector('textarea').focus();else if(foyer)b.querySelector('[data-reglage="'+foyer+'"]')?.focus();
 }
 /* ---------- la page « Connecteurs et skills » ---------- */
-/* Des services essayés pour de vrai le 27 décembre 2026 : ils répondaient sans compte ni clé. */
-const IDEES=[['Context7','https://mcp.context7.com/mcp',['codeurs','videastes'],'les modes d’emploi à jour, Blender compris'],['Exa','https://mcp.exa.ai/mcp',['createurs','reseaux'],'chercher sur Internet'],['DeepWiki','https://mcp.deepwiki.com/mcp',['codeurs'],'comprendre un projet GitHub']];
-let ajoutsVus='',equipeVue='videastes',skillOuvert='',outilsOuverts='';
+let ajoutsVus='',equipeVue='chercheurs',skillOuvert='',outilsOuverts='',toutVoir=false;
 const nomsEquipes=(a,l)=>l.length?l.map(g=>a.equipes.find(x=>x.id===g)?.nom).join(', '):'aucune équipe';
 const ajout=(p,b)=>ordre('equipeAjouts',{id:JSON.stringify(p)},b).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}return ok});
 /* Retirer demande deux clics : le premier pose la question. */
@@ -226,7 +234,7 @@ const puces=(id,l,choisies)=>$(id).replaceChildren(...l.map(g=>{const n=el('labe
 const cochees=id=>[...$(id).querySelectorAll('input:checked')].map(i=>i.value);
 function peindreAjouts(){
   const q=etat.equipe,a=q?.ajouts;if(!a||$('p-ajouts').hidden)return;
-  const vu=equipeVue+outilsOuverts+JSON.stringify([a,q.groupes.map(g=>g.reglages)]);if(vu===ajoutsVus)return;ajoutsVus=vu;
+  const vu=equipeVue+outilsOuverts+toutVoir+JSON.stringify([a,q.groupes.map(g=>[g.nom,g.reglages])]);if(vu===ajoutsVus)return;ajoutsVus=vu;
   const foyer=$('p-ajouts').contains(document.activeElement)?document.activeElement.dataset?.reglage:'';
   const ligne=(x,dit,champ,...boutons)=>{
     const n=el('div','ligne ajoute'),t=el('span','',x.nom),r=el('div','row'),i=el('input');t.append(...dit.map(s=>el('small','',s)));i.type='checkbox';i.setAttribute('role','switch');i.setAttribute('aria-label',x.nom+' allumé');i.dataset.reglage=champ+'-'+x.id;i.checked=x.oui;i.onchange=()=>ajout({[champ]:[x.id,i.checked]},i);
@@ -236,6 +244,7 @@ function peindreAjouts(){
     return ligne(s,[s.dit,'Pour : '+nomsEquipes(a,s.groupes)].filter(Boolean),'skillOui',m,retirer(s.nom,b=>ajout({retirerSkill:s.id},b)));
   }):[el('div','vide','Aucun pour l’instant. Écris le premier, ou choisis un fichier SKILL.md.')]));
   $('mesConnecteurs').replaceChildren(...(a.connecteurs.length?a.connecteurs.flatMap(c=>{
+    if(c.genre==='site')return [ligne(c,[c.hote+(c.cherche?', elles peuvent chercher dessus':', elles relisent cette page'),'Pour : '+nomsEquipes(a,c.groupes)],'connecteurOui',retirer(c.nom,x=>ajout({retirerConnecteur:c.id},x)))];
     const on=c.outils.filter(o=>o.oui).length,b=el('button','','Outils'),ouvert=outilsOuverts===c.id;b.setAttribute('aria-expanded',String(ouvert));b.setAttribute('aria-label','Outils de '+c.nom);b.dataset.reglage='outils-'+c.id;b.onclick=()=>{outilsOuverts=ouvert?'':c.id;peindreAjouts()};
     const l=[ligne(c,[c.hote+', '+(on?on+(on>1?' outils allumés':' outil allumé')+' sur '+c.outils.length:'aucun outil allumé sur '+c.outils.length+' : clique sur « Outils » pour choisir'),'Pour : '+nomsEquipes(a,c.groupes)],'connecteurOui',b,retirer(c.nom,x=>ajout({retirerConnecteur:c.id},x)))];
     if(ouvert){
@@ -245,11 +254,37 @@ function peindreAjouts(){
     }
     return l;
   }):[el('div','vide','Aucun pour l’instant.')]));
-  $('choixEquipe').replaceChildren(...q.groupes.filter(g=>g.reglages.outils.length||g.reglages.savoirs.length).map(g=>{const b=el('button','',g.nom);b.dataset.reglage='equipe-'+g.id;b.setAttribute('aria-pressed',String(g.id===equipeVue));b.onclick=()=>{equipeVue=g.id;peindreAjouts()};return b}));
-  const g=q.groupes.find(x=>x.id===equipeVue)||q.groupes[0];
-  $('dansEquipe').replaceChildren(...deLEquipe(g,a,(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}})));
+  const la=q.groupes.filter(g=>a.equipes.some(x=>x.id===g.id)||g.reglages.outils.length||g.reglages.savoirs.length),g=la.find(x=>x.id===equipeVue)||la[0]||q.groupes[0];
+  $('choixEquipe').replaceChildren(...la.map(x=>{const b=el('button','',x.nom);b.dataset.reglage='equipe-'+x.id;b.setAttribute('aria-pressed',String(x===g));b.onclick=()=>{equipeVue=x.id;toutVoir=false;peindreAjouts()};return b}));
+  $('sitesBloques').replaceChildren(...(a.bloques||[]).map(b=>{const d=el('div','valider'),r=el('div','row'),x=el('button','primary','Ouvrir leur navigateur');x.onclick=()=>ordre('equipeCompte',{id:b.id,oui:true},x);r.append(x);d.append(el('b','',b.nom),el('p','',b.dit+'.'),r);return d}));
+  $('blocModeles').hidden=!q.groupes.some(x=>x.id==='videastes');
+  $('dansEquipe').replaceChildren(...tuiles(g,a),...deLEquipe(g,a,(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}}),'Leurs outils',true));
   if(foyer)$('p-ajouts').querySelector('[data-reglage="'+CSS.escape(foyer)+'"]')?.focus();
 }
+/* Le catalogue d'une équipe : ses moteurs, ses sites, ses services. D'abord ce qui est conseillé pour elle ou déjà allumé, puis le reste, sur demande. */
+function tuiles(g,a){
+  const sien=a.equipes.find(x=>x.id===g.id),l=[];if(!sien)return l;
+  const pris=c=>{const x=a.connecteurs.find(y=>y.id===c.cid);return !!x&&x.oui&&x.groupes.includes(g.id)};
+  const allumer=(c,v,i)=>!c.mcp?ajout({site:{cat:c.id,groupe:g.id,oui:v}},i):c.cid?(v?ajout({connecteurOui:[c.cid,true]},i):Promise.resolve(true)).then(ok=>ok&&ajout({connecteurGroupe:[c.cid,g.id,v]},i)):ordre('equipeConnecter',{id:JSON.stringify({nom:c.nom,url:c.url,cle:false,groupes:[g.id]})},i).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}});
+  let caches=0;
+  for(const [tete,liste] of [[g.id==='chercheurs'?'Leurs moteurs de recherche, quatre au plus':'Chercher sur',a.catalogue.filter(c=>c.moteur&&sien.sites)],['Des sites à lire',a.catalogue.filter(c=>!c.moteur&&!c.mcp&&sien.sites)],['Des services pour les IA',a.catalogue.filter(c=>c.mcp&&sien.connecteurs)]]){
+    const garde=c=>toutVoir||c.pour.includes(g.id)||pris(c)||g.id==='chercheurs'&&c.moteur,vus=liste.filter(garde);caches+=liste.length-vus.length;
+    if(vus.length){const d=el('div','groupe');d.append(...vus.map(c=>interrupteur(c.nom,c.dit,pris(c),(v,i)=>allumer(c,v,i),'tuile-'+c.id)));l.push(el('h3','',tete),d)}
+  }
+  if(caches||toutVoir){const b=el('button','',toutVoir?'Voir moins':'Voir tout le catalogue ('+caches+' de plus)');b.dataset.reglage='tout';b.onclick=()=>{toutVoir=!toutVoir;peindreAjouts()};const r=el('div','row');r.append(b);l.push(r)}
+  return l;
+}
+/* Leurs comptes : JARVIS sait seulement si le navigateur des petites IA est connecté, jamais avec quel compte. */
+function comptesIA(){
+  appeler('equipeComptes').then(s=>{
+    $('comptesIA').replaceChildren(...JSON.parse(s).map(c=>{
+      const n=el('div','ligne'),t=el('span','',c.nom),r=el('div','row'),oui=c.etat==='oui',b=el('button','',oui?'Oublier':c.etat==='non'?'Se connecter':'Ouvrir');
+      t.append(el('small','',oui?'Connecté dans leur navigateur':c.etat==='non'?'Pas de compte':'Ouvre la page pour voir'));b.setAttribute('aria-label',b.textContent+' : '+c.nom);
+      b.onclick=()=>ordre('equipeCompte',{id:c.id,oui:!oui},b).then(ok=>{if(ok)comptesIA()});r.append(b);n.append(t,r);return n;
+    }));
+  }).catch(()=>$('comptesIA').replaceChildren(el('div','vide','Leur navigateur se réveille. Rouvre cette page dans un instant.')));
+}
+window.addEventListener('focus',()=>{if(!$('p-ajouts').hidden)comptesIA()});
 /* Le formulaire d'un skill : vide, rempli par un fichier, ou pour en modifier un. */
 function ouvrirSkill(s={}){
   const a=etat.equipe.ajouts,l=a.equipes.filter(g=>g.skills);skillOuvert=s.id||'';$('titreSkill').textContent=s.id?'Modifier « '+s.nom+' »':'Nouveau skill';
@@ -258,16 +293,20 @@ function ouvrirSkill(s={}){
   $('formSkill').hidden=false;$('boutonsSkill').hidden=true;$('formSkill').scrollIntoView({block:'nearest'});$('skillNom').focus();
 }
 const fermerSkill=()=>{$('formSkill').hidden=true;$('boutonsSkill').hidden=false;skillOuvert=''};
-$('nouveauSkill').onclick=()=>ouvrirSkill();$('annulerSkill').onclick=fermerSkill;
+$('nouveauSkill').onclick=$('creerSkill').onclick=()=>ouvrirSkill();$('annulerSkill').onclick=fermerSkill;
 $('fichierSkill').onclick=e=>{const b=e.currentTarget;b.disabled=true;appeler('equipeSkillFichier').then(s=>{if(s)ouvrirSkill(JSON.parse(s))}).catch(erreur).finally(()=>{b.disabled=false})};
 $('formSkill').onsubmit=e=>{e.preventDefault();ajout({skill:{id:skillOuvert,nom:$('skillNom').value,dit:$('skillDit').value,guide:$('skillGuide').value,groupes:cochees('skillEquipes')}},$('garderSkill')).then(ok=>{if(ok)fermerSkill()})};
 function ouvrirConnecteur(){
   const l=etat.equipe.ajouts.equipes.filter(g=>g.connecteurs);$('connecteurNom').value=$('connecteurUrl').value='';$('connecteurCle').checked=false;puces('connecteurEquipes',l,l.some(g=>g.id===equipeVue)?[equipeVue]:[]);
-  $('connecteurIdees').replaceChildren(...IDEES.map(([nom,url,pour,dit])=>{const b=el('button','',nom+' : '+dit);b.type='button';b.onclick=()=>{$('connecteurNom').value=nom;$('connecteurUrl').value=url;$('connecteurCle').checked=false;puces('connecteurEquipes',l,pour)};return b}));
   $('formConnecteur').hidden=false;$('boutonsConnecteur').hidden=true;$('formConnecteur').scrollIntoView({block:'nearest'});$('connecteurNom').focus();
 }
 const fermerConnecteur=()=>{$('formConnecteur').hidden=true;$('boutonsConnecteur').hidden=false};
-$('nouveauConnecteur').onclick=ouvrirConnecteur;$('annulerConnecteur').onclick=fermerConnecteur;
+$('nouveauConnecteur').onclick=$('creerService').onclick=ouvrirConnecteur;$('annulerConnecteur').onclick=fermerConnecteur;
+/* Un site à soi : un nom, une adresse, des équipes. */
+const fermerSite=()=>{$('formSite').hidden=true};
+$('creerSite').onclick=()=>{const l=etat.equipe.ajouts.equipes.filter(g=>g.sites);$('siteNom').value=$('siteUrl').value='';puces('siteEquipes',l,l.some(g=>g.id===equipeVue)?[equipeVue]:[]);$('formSite').hidden=false;$('siteNom').focus()};
+$('annulerSite').onclick=fermerSite;
+$('formSite').onsubmit=e=>{e.preventDefault();ajout({nouveauSite:{nom:$('siteNom').value,url:$('siteUrl').value,groupes:cochees('siteEquipes')}},$('garderSite')).then(ok=>{if(ok)fermerSite()})};
 $('formConnecteur').onsubmit=e=>{
   e.preventDefault();const b=$('relierConnecteur');b.textContent='Je le contacte…';
   ordre('equipeConnecter',{id:JSON.stringify({nom:$('connecteurNom').value,url:$('connecteurUrl').value,cle:$('connecteurCle').checked,groupes:cochees('connecteurEquipes')})},b).then(ok=>{b.textContent='Relier';if(ok)fermerConnecteur()});
@@ -289,7 +328,7 @@ function peindreEquipe(){
     const b=el('button',g.membres.some(x=>x.etat==='travaille')?'vif':'',g.nom);b.dataset.groupe=g.id;b.setAttribute('aria-pressed',String(g.id===choisi));b.onclick=()=>choisir(g.id);return b;
   }));
   if(foyer)document.querySelector('[data-groupe='+foyer+']')?.focus();
-  peindreAjouts();
+  peindreAjouts();peindreGroupes(q);idees(q);selonBureau();$('blocLeboncoin').hidden=!q.groupes?.some(g=>g.id==='chineurs');
   $('attente').replaceChildren(...q.avalider.map(x=>{
     const d=el('div','valider'),r=el('div','row'),oui=el('button','primary','Envoyer'),non=el('button','','Jeter');
     oui.onclick=()=>ordre('equipeValider',{id:x.id,oui:true},oui);non.onclick=()=>ordre('equipeValider',{id:x.id,oui:false},non);
@@ -304,10 +343,72 @@ function peindreEquipe(){
       const i=el('button','','Images');i.setAttribute('aria-label','Montrer les images de '+c.titre);i.onclick=()=>ordre('equipeImages',{id:c.id},i);l.append(i);
       if(q.groupes?.find(g=>g.id==='reseaux')?.reglages?.outils.some(o=>o.id==='canva'&&o.oui)){const k=el('button','','Canva');k.setAttribute('aria-label','Ouvrir Canva avec les images de '+c.titre);k.onclick=()=>ordre('equipeCanva',{id:c.id},k);l.append(k)}
     }
+    // TikTok et Instagram : la page de publication s'ouvre dans le navigateur des petites IA. C'est l'utilisateur qui publie.
+    if((c.images?.length||c.film)&&['reseau','videaste'].includes(c.agent)&&q.groupes?.find(g=>g.id==='reseaux')?.reglages?.outils.some(o=>o.id==='publier'&&o.oui))for(const [ou,nom] of [['tiktok','TikTok'],['instagram','Instagram']]){const k=el('button','',nom);k.setAttribute('aria-label','Ouvrir '+nom+' pour publier '+c.titre);k.onclick=()=>ordre('equipePublier',{id:c.id,valeur:ou},k);l.append(k)}
     l.append(b);return l;
   }):[el('div','vide','Rien pour l’instant. Dis : « Jarvis, demande au codeur de faire un jeu. »')]));
 }
-$('commande').onsubmit=e=>{e.preventDefault();const v=$('voeu').value.trim();if(v.length<3){dire('Dis-moi quel projet tu veux lancer.');return}ordre('equipeChantier',{id:v},$('lancer')).then(ok=>{if(ok)$('voeu').value=''})};
+/* ---------- « Mes groupes » : choisir son bureau, ajouter, renommer, retirer ---------- */
+let groupesVus='',groupeOuvert='';
+const changerBureau=(p,b)=>ordre('equipeBureau',{id:JSON.stringify(p)},b);
+/* Deux clics pour ce qui change beaucoup : le premier pose la question. */
+function surement(b,question,fait){b.onclick=()=>{if(b.dataset.sur)return fait(b);const avant=b.textContent;b.dataset.sur='1';b.textContent=question;setTimeout(()=>{if(b.isConnected&&b.dataset.sur){delete b.dataset.sur;b.textContent=avant}},5000)};return b}
+function peindreGroupes(q){
+  const u=q.bureau;if(!u)return;const vu=groupeOuvert+JSON.stringify(u);if(vu===groupesVus)return;groupesVus=vu;
+  const foyer=$('mesGroupes').contains(document.activeElement)?document.activeElement.dataset.reglage:'';
+  $('appliquer').hidden=!u.attend;
+  $('modelesBureau').replaceChildren(...u.modeles.map(m=>{
+    const b=el('button'),n=el('b','',m.nom),ici=m.id===u.modele;b.append(n,el('small','',m.dit+' '+m.n+' groupes.'));b.setAttribute('aria-checked',String(ici));b.setAttribute('role','radio');
+    if(!ici)b.onclick=()=>{if(b.dataset.sur)return changerBureau({modele:m.id},b);b.dataset.sur='1';n.textContent='Prendre ce bureau ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sur;n.textContent=m.nom}},5000)};return b}));
+  $('compteGroupes').textContent=u.neufs.length+' groupes sur '+u.max+' au plus. Clique sur « Modifier » pour changer un nom, ajouter une petite IA ou retirer un groupe.';
+  $('nouveauGroupe').disabled=u.neufs.length>=u.max;
+  const champ=(nom,valeur,max,dit)=>{const i=el('input');i.type='text';i.maxLength=max;i.value=valeur;i.autocomplete='off';i.placeholder=dit;i.setAttribute('aria-label',nom);return i};
+  $('mesGroupes').replaceChildren(...u.neufs.flatMap(g=>{
+    const n=el('div','ligne'),t=el('span','',g.nom),ouvert=groupeOuvert===g.id,b=el('button','',ouvert?'Fermer':'Modifier');t.append(el('small','',g.role),el('small','',g.membres.map(x=>x.nom).join(', ')));
+    b.dataset.reglage='groupe-'+g.id;b.setAttribute('aria-expanded',String(ouvert));b.setAttribute('aria-label',(ouvert?'Fermer ':'Modifier ')+g.nom);b.onclick=()=>{groupeOuvert=ouvert?'':g.id;peindreGroupes(q)};n.append(t,b);if(!ouvert)return [n];
+    const d=el('div','outils'),forme=(contenu,texte,fait)=>{const f=el('form','ajout'),x=el('button','',texte);f.append(...contenu,x);f.onsubmit=e=>{e.preventDefault();fait(x)};return f},nom=champ('Nom du groupe',g.nom,28,'Son nom'),role=champ('Ce que fait le groupe',g.role,300,'Ce qu’il fait'),qui=champ('Nom de la petite IA',"",28,'Une petite IA : Relecteur'),quoi=champ('Ce qu’elle fait',"",80,'Ce qu’elle fait');
+    d.append(forme([nom],'Renommer',x=>changerBureau({renommer:[g.id,nom.value]},x)));
+    if(g.perso)d.append(forme([role],'Garder',x=>changerBureau({role:[g.id,role.value]},x)));
+    d.append(...g.membres.map(x=>{const m=el('div','ligne'),s=el('span','',x.nom);s.append(el('small','',x.role));m.append(s);if(g.grandir&&g.membres.length>1)m.append(retirer(x.nom,b=>changerBureau({sansMembre:[g.id,x.nom]},b)));return m}));
+    if(g.grandir&&g.membres.length<u.membresMax)d.append(forme([qui,quoi],'Ajouter',x=>changerBureau({membre:[g.id,{nom:qui.value,role:quoi.value}]},x)));
+    if(!g.grandir)d.append(el('p','','Ici, chacun a déjà son poste : le nombre ne change pas.'));
+    const r=el('div','row');if(g.socle)r.append(el('small','','Ce groupe reste : les autres ont besoin de lui.'));else r.append(surement(el('button','','Retirer ce groupe'),'Le retirer ?',x=>changerBureau({retirer:g.id},x)));d.append(r);return [n,d];
+  }));
+  $('blocRetires').hidden=!u.retires.length&&!u.change;
+  $('retires').replaceChildren(...u.retires.map(g=>{const n=el('div','ligne'),t=el('span','',g.nom),b=el('button','','Remettre');t.append(el('small','',g.role));b.setAttribute('aria-label','Remettre '+g.nom);b.onclick=()=>changerBureau({remettre:g.id},b);n.append(t,b);return n}),
+    ...(u.change?[(()=>{const n=el('div','ligne'),t=el('span','','Tout remettre comme au début');t.append(el('small','','Tes groupes à toi seront enlevés. Leurs créations restent'));n.append(t,surement(el('button','','Remettre'),'Tout remettre ?',x=>changerBureau({remise:true},x)));return n})()]:[]));
+  if(foyer)$('mesGroupes').querySelector('[data-reglage="'+CSS.escape(foyer)+'"]')?.focus();
+}
+const fermerGroupe=()=>{$('formGroupe').hidden=true;$('boutonsGroupe').hidden=false};
+$('nouveauGroupe').onclick=()=>{$('groupeNom').value=$('groupeRole').value=$('groupeMembres').value='';$('formGroupe').hidden=false;$('boutonsGroupe').hidden=true;$('groupeNom').focus()};
+$('annulerGroupe').onclick=fermerGroupe;
+$('formGroupe').onsubmit=e=>{
+  e.preventDefault();const membres=$('groupeMembres').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,4).map(s=>{const i=s.indexOf(':');return i<0?{nom:s}:{nom:s.slice(0,i).trim(),role:s.slice(i+1).trim()}});
+  changerBureau({ajouter:{nom:$('groupeNom').value,role:$('groupeRole').value,membres}},$('creerGroupe')).then(ok=>{if(ok)fermerGroupe()});
+};
+$('appliquerBureau').onclick=e=>ordre('equipeAppliquer',{},e.currentTarget);
+/* Des idées de demandes : celles du groupe choisi, sinon une de chaque groupe. Un clic remplit la case, rien ne part. */
+let ideesVues='';
+function idees(q){
+  const g=q.groupes?.find(x=>x.id===choisi),l=(g?.exemples?.length?g.exemples:(q.groupes||[]).map(x=>x.exemples?.[0]).filter(Boolean)).slice(0,4),vu=l.join('|');if(vu===ideesVues)return;ideesVues=vu;
+  $('idees').replaceChildren(...l.map(s=>{const b=el('button','',s);b.onclick=()=>{$('voeu').value=s;$('voeu').focus()};return b}));
+}
+/* « Mieux dire » : la demande est réécrite, et montrée. Elle ne part que si l'utilisateur la lance. */
+const mieux=(texte,b)=>{b.disabled=true;const avant=b.textContent;b.textContent='J’y réfléchis…';return appeler('equipeMieux',{id:texte}).then(s=>JSON.parse(s)).catch(e=>{erreur(e);return null}).finally(()=>{b.disabled=false;b.textContent=avant})};
+const lancer=(texte,b)=>texte.length<3?(dire('Dis-moi quel projet tu veux lancer.'),Promise.resolve(false)):ordre('equipeChantier',{id:texte},b);
+$('mieuxDire').onclick=e=>{const v=$('voeu').value.trim();if(v.length<4){dire('Écris d’abord ta demande, même en vrac.');return}mieux(v,e.currentTarget).then(x=>{if(!x)return;$('mieuxTexte').value=x.texte;$('mieuxAstuce').textContent=x.astuce||'';$('mieux').hidden=false;$('mieuxTexte').focus()})};
+$('mieuxFermer').onclick=()=>{$('mieux').hidden=true;$('voeu').focus()};
+$('mieuxLancer').onclick=e=>lancer($('mieuxTexte').value.trim(),e.currentTarget).then(ok=>{if(ok){$('mieux').hidden=true;$('voeu').value=''}});
+/* ---------- la page « Apprendre » ---------- */
+const MOTS=['Pose-moi d’abord tes questions','Explique comme à une personne qui débute','Propose trois versions','En dix lignes au plus','Donne tes sources et leurs dates','Dis-moi ce dont tu n’es pas sûre','Relis-toi, puis corrige'];
+/* Chaque phrase est vraiment comprise par JARVIS (Tests/fenetre.test.cjs les lui dit toutes). Le deuxième mot : le groupe qu'il faut avoir. */
+const PHRASES=[['cherche les dates du brevet','','Le Chercheur regarde dans son navigateur à lui. Tu continues ton travail, et il te répond à voix haute'],['fais-moi passer un oral blanc','concours','Un jury te pose des questions, puis te dit ce qui est bien et ce qu’il faut revoir. « Fin de l’oral » pour arrêter'],['mon point du soir','','Ce qui est fait, ce qui t’attend demain, en une minute'],['c’est quoi mon code ?','','Il lit ton dernier mail et te dit le code. Jamais celui d’une banque'],['ajoute un groupe Cuisine qui fait les menus','','Ton bureau grandit. Il redémarre tout seul'],['ajoute une petite IA Relecteur dans le groupe Codeurs','codeurs','Elle arrive avec les autres'],['arrête','','Il se tait tout de suite']];
+$('motsAide').replaceChildren(...MOTS.map(s=>{const b=el('button','',s);b.type='button';b.onclick=()=>{const t=$('essaiTexte'),v=t.value.trim();t.value=((v?v.replace(/[.\s]+$/,'')+'. ':'')+s+'.').slice(0,1500);t.focus()};return b}));
+function apprendre(){const q=etat.equipe;$('aDire').replaceChildren(...PHRASES.filter(([,g])=>!g||q?.groupes?.some(x=>x.id===g)).map(([s,,dit])=>{const n=el('div','ligne'),t=el('span','','« Jarvis, '+s+' »');t.append(el('small','',dit));n.append(t);return n}))}
+$('essaiMieux').onclick=e=>{const v=$('essaiTexte').value.trim();if(v.length<4){dire('Écris d’abord une demande, même en vrac.');return}mieux(v,e.currentTarget).then(x=>{if(!x)return;$('essaiTexte').value=x.texte;$('essaiAstuce').textContent=x.astuce||'';$('essaiAstuce').hidden=!x.astuce})};
+$('essaiBureau').onclick=()=>{const v=$('essaiTexte').value.trim();page('equipe');if(!v)return;$('mieuxTexte').value=v;$('mieuxAstuce').textContent='';$('mieux').hidden=false;$('mieuxTexte').focus()};
+$('essaiSkill').onclick=()=>{page('ajouts');ouvrirSkill()};$('essaiConnecteur').onclick=()=>page('ajouts');
+$('commande').onsubmit=e=>{e.preventDefault();lancer($('voeu').value.trim(),$('lancer')).then(ok=>{if(ok)$('voeu').value=''})};
 $('legende').append(...Object.values(Bureau.CERVEAUX).flatMap(([nom,coul,pour],i)=>{const b=el('b','puce',nom);b.style.background=coul;return [document.createTextNode(i?', ':''),b,document.createTextNode(' pour '+({'le plus difficile':'le plus difficile','le travail courant':'le courant','le simple et rapide':'le simple et rapide','reste sur ton Mac':'les petites choses, sur ton Mac'}[pour]||'un autre regard et le relais'))]}));
 function croix(){const n=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(n.namespaceURI,'use');u.setAttribute('href','#i-x');n.append(u);return n}
 function statut(id,ok,a,b){$(id).textContent=ok?a:b;$(id).className=ok?'ok':'non'}
@@ -365,7 +466,13 @@ $('ajout').onsubmit=async e=>{
   $('nPhrase').value=$('nRaccourci').value='';$('nConfirmer').checked=false;
 };
 $('viderJournal').onclick=()=>appeler('viderJournal').then(()=>journal([])).catch(erreur);
-$('exemples').replaceChildren(...['Ouvre Safari et mets le volume à 30','Montre-moi l’équipe','Fais-moi le résumé','Connecte mon iPhone','Continue le jeu de voiture et ajoute un score','Prépare Leboncoin','Tu as trouvé des bonnes affaires ?','Montre l’annonce','Demande au codeur de faire un jeu de voiture','Demande au chercheur de trouver un tuto Blender','Qu’est-ce que l’équipe a fait ?','Lis la réponse','Qu’est-ce que j’ai demain ?','Installe mBlock','Change mon fond d’écran','Lis mes dernières notifications','Lis mes messages','Qu’est-ce que Maman m’a dit ?','Écris à Maman que j’arrive','Lis mes mails','Range mes téléchargements','Ferme toutes les applications sauf Claude','Ferme tous les onglets Finder','Qu’est-ce que tu vois ?','Ouvre mBlock et code un robot qui évite les murs','Code en Python un robot qui fait un carré dans mBlock','Aide-moi','Fais-le à ma place','Écris bonjour tout le monde','Clique sur Nouveau','Allume la lumière du salon','Mets un minuteur de dix minutes','Musique suivante','Cherche un tuto Blender sur YouTube','Prends note : acheter des piles','Combien il reste de batterie ?','Verrouille le Mac','Mode sombre','Pourquoi le ciel est bleu ?'].map(x=>el('span','','« '+x+' »')));
+/* Ce qu'on peut lui dire. Le deuxième mot : le groupe qu'il faut avoir, pour ne pas parler de robot à quelqu'un qui n'en a pas. */
+const A_DIRE=['Ouvre Safari et mets le volume à 30','Montre-moi l’équipe','Fais-moi le résumé',['Fais-moi passer un oral blanc','concours'],['Prépare dix exercices sur les fractions pour des cinquièmes','maths'],['Prépare une séance sur les objets techniques','techno'],['Fais les menus de la semaine','jardin'],['Un tableau pour notre budget du mois','argent'],['Prépare l’ordre du jour du COPIL','direction'],'Mon point du soir','Connecte mon iPhone',['Continue le jeu de voiture et ajoute un score','videastes'],['Prépare Leboncoin','chineurs'],['Tu as trouvé des bonnes affaires ?','chineurs'],['Montre l’annonce','chineurs'],['Demande au codeur de faire un jeu de voiture','videastes'],['Demande au chercheur de trouver un tuto Blender','videastes'],'Qu’est-ce que l’équipe a fait ?','Lis la réponse','Qu’est-ce que j’ai demain ?',['Installe mBlock','robot3d'],'Change mon fond d’écran','Lis mes dernières notifications','Lis mes messages','Qu’est-ce que Maman m’a dit ?','Écris à Maman que j’arrive','Lis mes mails','Range mes téléchargements','Annule le rangement','Ferme toutes les applications sauf Claude','Ferme tous les onglets Finder','Qu’est-ce que tu vois ?',['Ouvre mBlock et code un robot qui évite les murs','robot3d'],['Code en Python un robot qui fait un carré dans mBlock','robot3d'],'Aide-moi','Fais-le à ma place','Écris bonjour tout le monde','Clique sur Nouveau','Allume la lumière du salon','Mets un minuteur de dix minutes','Musique suivante',['Cherche un tuto Blender sur YouTube','videastes'],'Prends note : acheter des piles','Combien il reste de batterie ?','Verrouille le Mac','Mode sombre','Pourquoi le ciel est bleu ?'];
+let ditVus='';
+function selonBureau(){
+  const ids=etat.equipe?.groupes?.map(g=>g.id);if(!ids)return;$('blocImprimante').hidden=!etat.reglages.imprimante&&!ids.includes('robot3d');$('voeu').placeholder='Dis au grand chef ce que tu veux : '+(ids.includes('videastes')?'un film, une appli, un dossier…':'un cours, un courrier, un menu…');   // pas d'imprimante 3D chez quelqu'un qui n'en a pas
+  const l=A_DIRE.map(x=>[x].flat()).filter(([,g])=>!g||ids.includes(g)).map(([s])=>s),vu=l.join();if(vu===ditVus)return;ditVus=vu;$('exemples').replaceChildren(...l.map(x=>el('span','','« '+x+' »')));
+}
 // Les autorisations changent dans Réglages Système : on relit en revenant sur la fenêtre.
 async function relire(){try{etat=await appeler('etat');voix(etat.voix);journal(etat.journal);peindre();peindreEquipe();if(etat.page)page(etat.page)}catch(e){erreur(e)}}
 window.onfocus=()=>{if(natif)relire().then(()=>{if(etat.reglages.cerveau==='compte'){compte();if(etat.codex&&!etat.relaisPret)relais()}})};

@@ -60,7 +60,9 @@ const COUPE=/^(?:(?:non|ok|okay|euh|oh|bon|hey|he|mais|allez|oui) )*(?:stop|stop
 const TAIRE=/^(?:(?:non|ok|okay|bon|allez|c'est bon|merci|jarvis) )*(?:stop|stoppe|arrete(?:-toi| toi| de parler)?|tais-toi|tais toi|chut|silence|la ferme|ferme-la|ca suffit|c'est bon|laisse tomber|annule|pause|merci|ok|okay)(?: (?:stop|merci|c'est bon|jarvis|chut))*$/;
 
 function creerEcoute(options={}){
-  const o={couper:'parler',patience:1800,attente:10000,maximum:60000,variantes:'',pret:null,...options};
+  const o={couper:'parler',patience:1800,attente:10000,maximum:60000,variantes:'',pret:null,oral:false,...options};
+  /* Pendant un oral blanc : le temps de réfléchir avant de répondre, des silences plus longs, et une réponse de quatre minutes. */
+  const temps=()=>o.oral?{patience:Math.max(o.patience,3500),attente:45000,maximum:240000}:o;
   let etat='veille',debut=0,change=0,texte='',acquis='',reveil=false,brut='',insiste=false,scelle=false,envoyee='',agi=false,coupure=false,rang=0,dernier=null;
   const motif=()=>{
     const mots=[...REVEIL,...String(o.variantes||'').split(',').map(x=>plier(x).trim()).filter(x=>x.length>=3)]
@@ -144,13 +146,13 @@ function creerEcoute(options={}){
     // voix : dernier instant où le micro a entendu une voix, même un « euh » que macOS n’écrit pas.
     tic(t,voix=0){
       if(etat!=='commande')return [];
-      const s=entier();
+      const s=entier(),{patience,attente,maximum}=temps();
       if(!s&&reveil&&t-debut>800){etat='accueil';return [{type:'accueil'}]}
-      if(!s&&t-debut>o.attente){repos();return [{type:'repos'}]}
+      if(!s&&t-debut>attente){repos();return [{type:'repos'}]}
       if(!s)return [];
-      const pause=insiste&&!texte?7000:depart(s)||conge(texte)?700:o.pret&&o.pret(s)&&!NU.test(plier(s))?Math.min(900,o.patience):attendre(s,o.patience);
+      const pause=insiste&&!texte?7000:depart(s)||conge(texte)?700:!o.oral&&o.pret&&o.pret(s)&&!NU.test(plier(s))?Math.min(900,patience):attendre(s,patience);
       const depuis=Math.max(change,Math.min(voix||0,change+4000));
-      if(t-depuis>pause||t-debut>o.maximum)return envoyer();
+      if(t-depuis>pause||t-debut>maximum)return envoyer();
       return [];
     },
     // Fin du « Je t’écoute » : la phrase qui suit est la demande.

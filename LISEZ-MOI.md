@@ -11,6 +11,14 @@ JARVIS vit dans la barre des menus, en haut de l'écran. Tu dis « Jarvis », il
 
 L'ancienne version part à la corbeille. Tes fichiers dans `~/JARVIS` ne bougent pas.
 
+### Sur le Mac de quelqu'un d'autre
+Chaque personne a son JARVIS, sur son Mac, avec son prénom, son cerveau et ses groupes. Rien n'est partagé entre les deux Mac.
+1. Sur son Mac, va sur la page GitHub du projet : **Code**, puis **Download ZIP**. Ne copie pas ton dossier à toi.
+2. Installe-le comme ci-dessus. JARVIS demande le prénom.
+3. Réglages → **Cerveau** : elle choisit le sien. Dis aussi « installe le petit cerveau » (gratuit, 4 Go environ) : il sert aux petits travaux et aux confidences.
+4. **Bureau** → **Mes groupes** : choisis « Maths et direction » ou « Technologie et direction », puis « Appliquer ».
+5. Pour les codes reçus par mail : Réglages → **Regard** → « Regarder mon écran », et autorise « Enregistrement de l'écran ». Il faut aussi l'application **Mail** du Mac avec son compte dedans.
+
 ### Tes autorisations restent d'une installation à l'autre
 macOS reconnaît une app par sa signature. Avant, la signature changeait à chaque installation, et macOS oubliait les autorisations. Maintenant, l'installateur crée une fois une signature à toi, « JARVIS Local », dans le Trousseau d'accès de ton Mac. Elle ne le quitte jamais (code : `Outils/signature.zsh`).
 - **La toute première fois**, macOS peut te demander ton mot de passe pour « codesign » : choisis « Toujours autoriser ». Redonne ensuite une dernière fois « Ignorer les protections du système et des apps » (Accessibilité avant macOS 27), Enregistrement de l'écran et Accès complet au disque : l'installateur les remet à zéro, car l'ancienne signature ne vaut plus.
@@ -33,6 +41,8 @@ JARVIS dit bonjour et demande **« Comment tu t'appelles ? »**. Réponds à voi
 | Gemini | gratuit, quota par jour | 0 Mo | bon |
 | Ollama | gratuit | 1,4 à 5 Go | simple |
 
+**Gemini gratuit et la vie privée** : avec la version gratuite, Google se sert de ce qui est envoyé pour améliorer ses produits, et des personnes peuvent le relire. Google demande de ne rien y mettre de personnel ([ses conditions](https://ai.google.dev/gemini-api/terms)). Pas de nom d'élève, donc. Et si le Facteur lit tes mails, prends plutôt Ollama ou une clé Claude, ou coupe-le.
+
 **Mon compte Claude** : ce choix n'apparaît plus sur une nouvelle installation. Il reste seulement sur un Mac où il servait déjà. Anthropic ne permet pas à une application partagée de proposer la connexion par abonnement ([règle officielle](https://code.claude.com/docs/en/legal-and-compliance)). Une nouvelle personne choisit donc Ollama, Gemini ou une clé Claude. Dans la suite de cette page, ce qui demande « ton compte Claude » (Internet dans la conversation, relais vers ChatGPT, compteur) n'existe donc pas chez elle.
 
 ## Rapidité
@@ -48,7 +58,8 @@ Elle suit les règles de dessin d'Apple.
 - **Clair ou sombre** : comme ton Mac. Si ton Mac change le soir, JARVIS change avec lui.
 - **Le verre** est réservé à ce qui flotte : la barre de gauche, les onglets, la barre où tu écris. Le reste est sur des cartes simples, pour bien lire.
 - **Le ciel du bureau** suit l'heure : matin, jour, soir, nuit avec des étoiles.
-- **La page Bureau a trois onglets** : « En direct », « Créations » et « Réglages » (Leboncoin, iPhone, santé, équipe).
+- **La page Bureau a quatre onglets** : « En direct », « Créations », « Mes groupes » et « Réglages » (Leboncoin, iPhone, santé, équipe).
+- **La page Apprendre** montre comment bien demander à une IA, avec des exemples et un endroit pour s'entraîner.
 - Dans la carte d'un groupe, tu vois le **portrait** de chaque petite IA, avec son look.
 - Si tu actives « Réduire la transparence », « Augmenter le contraste » ou « Réduire les animations » sur ton Mac, JARVIS en tient compte.
 
@@ -131,6 +142,51 @@ Clique sur l'une d'elles, ou sur un groupe, pour voir ce qu'elle fait.
 
 **Le coin sport** : il y a une vraie piste de course (six places), des haltères, un tapis et une corde à sauter. Elles y vont si elles en ont envie. Si tu en vois deux tourner en rond, elles font des tours de piste : c'est leur choix, pas une panne.
 
+### Trois bureaux tout prêts
+**Bureau** → **Mes groupes**, ou « Jarvis, mets le bureau maths et direction ».
+| Bureau | Pour qui | Groupes |
+|---|---|---|
+| Création | jeux, films, réseaux sociaux, robot, bonnes affaires | 10 |
+| Maths et direction | prof de maths, concours de chef d'établissement, famille | 15 |
+| Technologie et direction | prof de technologie, concours de chef d'établissement, famille | 16 |
+
+Les deux derniers ont : Concours, Direction d'établissement, Climat scolaire (pHARe, EVARS, alliance éducative), Pédagogie, les cours de la matière, Communication, Chercheurs, Codeurs, Coach IA, Famille et argent, Maison et jardin, Bien-être, Testeurs, Courrier et agenda, Gardiens. Celui de technologie a aussi Robot et 3D.
+- **Ils sont légers** : pas de temps libre, et rien n'est fabriqué sans qu'on le demande.
+- **Toutes seules, toutes les cinq minutes environ** : elles trient les nouveaux mails et rangent les téléchargements de plus d'un jour. « Annule le rangement » remet tout ce qui a été rangé tout seul depuis vingt-quatre heures, et elles n'y touchent plus.
+- **Une fois par jour** : les nouvelles officielles de l'Éducation nationale, avec leurs sources.
+- **Ce qu'elles ne font pas** : elles n'affirment pas un texte officiel de mémoire (elles cherchent, ou écrivent « à vérifier »), ne gardent aucun nom d'élève, et ne disent pas où placer ton argent. Elles expliquent, puis renvoient vers un vrai conseiller.
+- Chaque bureau a sa mémoire à lui. Tu changes, puis tu reviens : tout est là.
+
+### Ajouter ou changer un groupe
+**À la voix** : « ajoute un groupe Cuisine qui fait les menus », « ajoute une petite IA Relecteur dans le groupe Codeurs », « renomme le groupe Cuisine en Repas », « retire le groupe Maison et jardin ». JARVIS redémarre tout seul, dès que l'équipe a fini son travail.
+
+**À la souris** : Bureau → Mes groupes → « Nouveau groupe ». Fais tous tes changements, puis « Appliquer ».
+- Dix-huit groupes au plus, quatre petites IA par groupe au plus.
+- Un groupe tout prêt que tu retires peut revenir. Ses créations restent.
+- Chercheurs, Testeurs et Communication (ou Créateurs) restent toujours : les autres ont besoin d'eux.
+- « Tout remettre comme au début » efface tes changements de groupes.
+
+### « Cherche ça », sans rien ouvrir
+Tu écris un texte, et tu dis « Jarvis, cherche les dates du brevet ». **Rien ne s'ouvre à l'écran.** Le Chercheur regarde dans son navigateur à lui, et JARVIS te donne la réponse à voix haute. « Montre-moi » ouvre la page complète.
+Pour ouvrir un site devant toi, dis « ouvre » ou « va sur » : « va sur Éduscol ».
+
+### Leur navigateur, leurs moteurs et leurs comptes
+Les petites IA ont **leur propre navigateur**, dans JARVIS. Il est séparé de Safari et de Chrome : il ne voit ni tes onglets, ni tes comptes, ni ton historique.
+- **Les moteurs du Chercheur** : page **Connecteurs et skills** → Chercheurs. Allume Google, Perplexity, DuckDuckGo, Qwant, Ecosia ou Wikipédia, quatre au plus. Il les interroge ensemble.
+- **Les autres sites** : une vingtaine sont prêts, pour chaque équipe (YouTube, TikTok, Instagram, modèles Canva, Vinted, Éduscol, GeoGebra…).
+- **Le tien** : « Créer le mien » → « Un site ». Cherche le mot « essai » sur ce site, puis colle l'adresse de la page.
+- **Leurs comptes** : tu peux leur donner un compte TikTok, Instagram, Facebook ou Google **à elles**. La fenêtre s'ouvre, et c'est toi qui tapes le mot de passe : JARVIS ne le voit pas. « Oublier » l'efface.
+- Il **lit** seulement : il ne clique sur rien, n'écrit rien, ne publie rien.
+- **Les limites** : un site peut demander si tu es humain, ou une réponse sur les cookies. JARVIS ne contourne pas ça : il te le dit, tu ouvres leur navigateur et tu réponds toi-même. Google refuse parfois qu'on se connecte dans ce genre de fenêtre.
+
+### S'entraîner à l'oral, le point du soir, une confidence
+- **Oral blanc** : « fais-moi passer un oral blanc », ou « … sur le climat scolaire ». Le jury pose une question, écoute, corrige, puis continue. Pendant l'oral, JARVIS te laisse réfléchir quarante-cinq secondes et parler quatre minutes. « Fin de l'oral » donne le bilan. Tout ce que tu dis pendant l'oral est une réponse, jamais un ordre. Il ne donne pas de note.
+- **Point du soir** : « mon point du soir ». Ce qui est fait, ce qui t'attend demain, et une idée de pause si la journée est pleine. Dans les bureaux légers, il vient tout seul une fois, entre 18 h 30 et 21 h 30, si tu es devant le Mac (Bureau → Réglages pour le couper).
+- **Une confidence** (« je suis stressée en ce moment ») reste sur ce Mac : seul Ollama l'entend, et rien n'est gardé. Sans Ollama, JARVIS le dit, et rien ne part ailleurs. Ce n'est ni un médecin, ni un psychologue. Pour les mots les plus graves, il donne tout de suite les vrais numéros : 31 14, 17, 114, 39 19.
+
+### « Mieux dire »
+Écris ta demande en vrac dans le Bureau, puis clique sur « Mieux dire ». JARVIS la réécrit comme il faut et t'explique ce qui a changé. Rien n'est lancé : tu relis, tu changes, tu décides. C'est mieux avec Claude ou Gemini : le petit modèle du Mac se trompe parfois sur ce que tu voulais dire.
+
 ### Les réglages de chaque équipe
 Dans « Bureau », clique sur une équipe. Sous ses trois IA, tu trouves :
 1. **Comment les trois travaillent.**
@@ -152,8 +208,10 @@ Dans la colonne de gauche, clique sur **Connecteurs et skills**, juste sous « B
 1. **Écrire un skill** : un nom, quand s'en servir, la méthode, et les équipes qui le reçoivent.
 2. **Choisir un fichier** : un `SKILL.md`, son dossier, un `.zip` ou un `.skill`. JARVIS lit seulement le texte. Il ne lance jamais les programmes livrés avec.
 
-**Un connecteur** donne un outil sur Internet à tes petites IA (la norme s'appelle MCP).
-1. Clique sur **Ajouter un connecteur**. Trois services marchent sans compte ni clé : **Context7** (documentation à jour), **Exa** (recherche sur Internet) et **DeepWiki** (projets de GitHub).
+**Un site**, c'est le plus facile : clique sur sa tuile, il est allumé. Voir « Leur navigateur » plus haut.
+
+**Un service MCP** donne un outil sur Internet à tes petites IA.
+1. Clique sur **Créer le mien**, puis **Un service MCP**. Trois services marchent sans compte ni clé : **Context7** (documentation à jour), **Exa** (recherche sur Internet) et **DeepWiki** (projets de GitHub).
 2. Pour un autre service, colle son adresse MCP (elle commence par `https://`). S'il veut une clé, une fenêtre de macOS te la demande. Elle reste dans le Trousseau de ton Mac : ni les IA, ni la mémoire ne la voient.
 3. JARVIS lit la liste de ses outils. Ceux qui lisent sont allumés. Ceux dont on ne sait rien sont éteints : à toi de voir. **Ceux qui envoient, paient ou suppriment restent bloqués**, même si le service dit le contraire.
 
@@ -167,7 +225,7 @@ Dis « demande aux réseaux sociaux de préparer un post pour mon robot ». Tu r
 - des **images**, enregistrées en PNG à la bonne taille (Instagram, TikTok, YouTube) dans `~/JARVIS/Équipe` ;
 - des **textes**, un par réseau, avec un bouton « Copier ».
 
-**Elle ne publie rien** et n'a accès à aucun de tes comptes : c'est toi qui postes. Sous la création, « Images » les montre dans le Finder. « Canva » ouvre le site Canva à côté : tu te connectes toi-même et tu y glisses les images. JARVIS n'est **pas** relié à ton compte Canva.
+**Elle ne publie rien** : c'est toi qui postes. Les boutons « TikTok » et « Instagram », sous une création, ouvrent la page d'envoi dans leur navigateur, et montrent les fichiers dans le Finder. TikTok et Instagram ne laissent pas une petite application comme JARVIS publier à ta place. Sous la création, « Images » les montre dans le Finder. « Canva » ouvre le site Canva à côté : tu te connectes toi-même et tu y glisses les images. JARVIS n'est **pas** relié à ton compte Canva.
 
 ### Leurs prénoms, et leur parler
 Chacune choisit **son prénom**. Le chef le demande tout seul la première fois, quand le bureau est calme (à peu près une minute). Le prénom est écrit sous ses pieds.
@@ -297,7 +355,9 @@ Le compte rendu (dans `~/JARVIS/Équipe`) dit pour chaque point :
 - **Confirmé par 2 sites différents**, **Une seule source : à vérifier**, ou **Les sources ne sont pas d'accord** (avec l'explication). Deux pages du même site comptent pour une seule source.
 - Les phrases exactes des pages, et la liste des pages lues, avec leur adresse et leur date quand la page en donne une. Les adresses viennent de JARVIS, jamais de l'IA.
 
-**Une mission que tu donnes** : jusqu'à deux tours. S'il manque des réponses, le Chercheur cherche encore, sans rouvrir les mêmes pages. Pour comparer, il prend le meilleur cerveau (Claude Opus, effort élevé), donc cela consomme plus de ton abonnement : 2 à 4 appels. **Une idée à lui** : un seul tour, 3 appels, niveau normal. Pour choisir son sujet, il utilise le petit cerveau de ton Mac s'il est prêt. Si Claude atteint sa limite après le choix des pages, ChatGPT peut quand même comparer. Chercher sur Internet, lui, demande toujours Claude.
+**Une mission que tu donnes** : jusqu'à deux tours. S'il manque des réponses, le Chercheur cherche encore, sans rouvrir les mêmes pages. Pour comparer, il prend le meilleur cerveau (Claude Opus, effort élevé), donc cela consomme plus de ton abonnement : 2 à 4 appels. **Une idée à lui** : un seul tour, 3 appels, niveau normal. Pour choisir son sujet, il utilise le petit cerveau de ton Mac s'il est prêt. Si Claude atteint sa limite après le choix des pages, ChatGPT peut quand même comparer.
+
+**Avec tes moteurs** : si tu as allumé Google, Perplexity, DuckDuckGo… (page Connecteurs et skills), c'est le navigateur des petites IA qui fait la recherche. Ça marche donc aussi avec Ollama ou Gemini, sans la recherche web de Claude. Ce qui est privé est retiré des mots cherchés.
 
 Ce que le Lecteur de JARVIS peut ouvrir, et rien d'autre :
 - Des pages **https** de **vrais sites publics**. Jamais une adresse en chiffres, jamais ton Mac, jamais ton réseau chez toi (box, imprimante, caméra), jamais un site avec identifiant ou port spécial.
@@ -322,14 +382,14 @@ Ouvre la vidéo dans ton navigateur ou dans QuickTime, et dis « analyse cette v
 - **Limites** : Netflix et Disney Plus donnent un écran noir. Il comprend les paroles en français et en anglais. Il faut l'autorisation « Enregistrement de l'écran ».
 
 ## Leboncoin
-Les Chineurs cherchent de deux façons. Facebook Marketplace n'est pas suivi.
+Les Chineurs cherchent de deux façons. Vinted et Facebook Marketplace peuvent s'ajouter à la page Connecteurs et skills (Marketplace demande un compte à eux).
 
 **Aller voir sur le site, quand tu le demandes** : « va voir sur Leboncoin s'il y a une PS4 », « demande aux chineurs d'aller voir ».
-- JARVIS ouvre la page de recherche (ta région, ton prix maximum) dans ton navigateur, lit ce qui est affiché, descend deux fois, et te dit ce qui vaut le coup. Laisse la page devant une dizaine de secondes.
+- JARVIS ouvre la page de recherche (ta région, ton prix maximum) dans **leur navigateur à eux**, lit ce qui est affiché, et te dit ce qui vaut le coup. Rien ne s'ouvre devant toi, tu continues ce que tu fais.
 - **Ils regardent seulement.** Ils ne cliquent sur rien, n'achètent rien et n'écrivent à personne. Acheter ou écrire à un vendeur, c'est toi.
 - Tu peux donner ton prix : « un écran à 200 euros ». Sinon, il prend celui des réglages. La région est toujours celle des réglages.
-- Leboncoin demande souvent de prouver qu'on est humain. JARVIS ne contourne pas ça : il te le dit, tu réponds toi-même, puis tu redemandes.
-- Ils n'y vont jamais tout seuls : la page prendrait ton écran.
+- Leboncoin demande souvent de prouver qu'on est humain. JARVIS ne contourne pas ça : il te le dit, tu ouvres leur navigateur, tu réponds toi-même, puis tu redemandes.
+- Ils n'y vont que si tu le demandes.
 
 **Tes alertes, sans rien demander** : ils lisent les alertes que Leboncoin t'envoie par mail.
 1. Dis « prépare Leboncoin ». La page des consoles de ta région s'ouvre (la région se choisit au même endroit que le prix).
@@ -352,7 +412,7 @@ Ensuite, écris-toi dans cette conversation : il répond au même endroit, et se
 - **Continuer un projet** : l'équipe reprend le fichier existant et en fait une nouvelle version. L'ancienne reste. Cela marche aussi à la voix.
 - **Une longue liste marche** : « je vais dormir, mets les chineurs, range mes mails, range mes fichiers, cherche un écran à 200 euros ». Jusqu'à huit ordres à la fois. S'il y a quelque chose à confirmer, il te relit la liste et attend ton « oui » (tu as quinze minutes).
 - **De loin**, il ne peut ni cliquer, ni écrire dans une fenêtre, ni éteindre le Mac. Si un ordre de ta liste est impossible, il fait les autres et te dit lequel attend. Un message à quelqu'un attend toujours ton « oui ».
-- **Leboncoin de loin** : la page s'ouvre sur le Mac, les Chineurs la lisent, et la réponse arrive sur l'iPhone. Si le Mac est verrouillé, ou si Leboncoin demande si tu es humain, JARVIS te le dit et le Chercheur continue sur Internet.
+- **Leboncoin de loin** : les Chineurs lisent la page dans leur navigateur, et la réponse arrive sur l'iPhone. Si Leboncoin demande si tu es humain, JARVIS te le dit et le Chercheur continue sur Internet.
 - **Il faut** : le même compte Apple sur les deux, l'accès complet au disque, un Mac allumé et réveillé. Toute personne qui a ton iPhone déverrouillé peut lui écrire.
 - **Couper** : « déconnecte mon iPhone ».
 
@@ -454,6 +514,13 @@ Réglages → Regard → active « Regarder mon écran », autorise JARVIS dans 
 - Quand il agit, il fait un geste, regarde le résultat, puis continue, trente gestes au plus. « Stop » ou ⌥ Espace l'arrête. Il ne rouvre jamais deux fois le même site pour une demande, et s'arrête s'il tourne en rond. Il demande un « oui » avant d'envoyer, payer ou supprimer.
 - « Fais-le à ma place » marche beaucoup mieux avec le cerveau Claude qu'avec un petit modèle local.
 
+### Trouver mes codes dans mes mails
+Un site attend un code reçu par mail ? JARVIS regarde tes mails des dix dernières minutes et te le dit : « Ton code pour Pronote : 4, 8, 2… ». Tu peux aussi demander : « c'est quoi mon code ? ».
+- Réglages → Regard → « Trouver mes codes dans mes mails ». Éteint au départ. Il s'allume tout seul quand tu choisis un bureau léger, mais il ne sert que si « Regarder mon écran » est allumé.
+- Quand il est allumé, JARVIS lit aussi les pages de connexion, **sur ce Mac seulement**, juste pour voir qu'un code est attendu. Aucun cerveau ne voit la page ni le code, et rien n'est gardé.
+- Il ne tape **jamais** le code à ta place, et ne l'envoie à personne.
+- **Jamais** pour une banque, un paiement, les impôts, la santé ou en navigation privée. Un code envoyé par SMS n'est pas cherché.
+
 ## Domotique
 - **App Maison d'Apple** : crée un raccourci dans Raccourcis (par exemple « Salon allumé »), puis associe-lui une phrase dans Réglages → Maison.
 - **Home Assistant** : mets l'adresse et la clé dans Réglages → Maison. Tu parles ensuite librement.
@@ -468,4 +535,4 @@ Réglages → Regard → active « Regarder mon écran », autorise JARVIS dans 
 ## Pour développer
 Le projet est libre (licence MIT). Avant de proposer un changement, lis [CONTRIBUTING.md](CONTRIBUTING.md).
 
-`node --test Tests/*.cjs` teste le cerveau et l'écoute. `Tests/parole.test.cjs` vérifie la façon de parler, Internet, le résumé, et fait tourner le vrai `Sources/Esprit.m` avec de faux programmes Claude et ChatGPT. `Tests/atelier.test.cjs` compile le vrai `Sources/Atelier.m` et lance de vrais programmes dans la vraie bulle (macOS seulement, dans des dossiers jetables). `Tests/echanges.test.cjs` vérifie que les agents se parlent, avec de faux cerveaux et de fausses pages (aucun accès à Internet). `Tests/appairage.test.cjs`, `Tests/etatreel.test.cjs` et `Tests/reglages-textes.test.cjs` vérifient le code de l'iPhone, l'état réel et le nom des réglages macOS (le dernier compare même le nom au vrai nom lu dans Réglages Système, sans rien ouvrir). `Tests/prenom.test.cjs` vérifie la question du premier démarrage, et qu'aucun nom ni chemin personnel ne traîne dans le projet. `Tests/bureau.test.cjs` vérifie la lisibilité en clair et en sombre, les looks, les groupes, les projets, les testeurs, le temps libre, la promenade sur Internet (avec de fausses pages), le jardin, et ce que l'écran du bureau montre. `Tests/studio.test.cjs` construit et tourne un vrai petit film dans le vrai Blender, puis lance un script méchant pour vérifier que les bulles tiennent (sauté si Blender n'est pas là). Il vérifie aussi la boîte à outils « image de cinéma », les films debout, et qu'un modèle 3D piégé ne lance rien. `Tests/ajouts.test.cjs` compile le vrai `Sources/Ajouts.m` et le fait parler à de faux services MCP sur ce Mac (l'ancienne et la nouvelle norme) : aucun vrai service n'est joint, et la clé est rangée dans un faux Trousseau. `Tests/moteur.test.cjs` charge tout le cerveau dans le vrai moteur de l'application : il n'a ni `URL`, ni `setTimeout`, ni `console`, contrairement à Node. Un fichier de `Cerveau` qui s'en servirait marcherait dans les tests et pas dans l'application : pour une adresse web, passe par `Cerveau/lien.js`. `Tests/yeux.test.cjs` compile le vrai `Sources/Photographe.m` et lui fait photographier de vraies pages dans une fenêtre cachée, avec un piège qui compte les appels à Internet (aucun ne doit passer). `Tests/patron.test.cjs` vérifie la mémoire, les préférences et les missions enchaînées de JARVIS, avec de faux cerveaux. `Tests/courrier.test.cjs` vérifie le Facteur avec de faux mails : aucun vrai mail n'est lu ni envoyé. `Tests/recherche.test.cjs` compile le vrai `Sources/Lecteur.m` et le fait lire des pages servies par ce Mac lui-même (serveur HTTPS local, certificat de test) : aucun site d'Internet n'est joint. `python3 Outils/raccourci_sante.py` refait le raccourci « Ma santé ». `node Outils/assembler.cjs` refait `Apercu-Reglages.html`.
+`node --test Tests/*.cjs` teste le cerveau et l'écoute. `Tests/parole.test.cjs` vérifie la façon de parler, Internet, le résumé, et fait tourner le vrai `Sources/Esprit.m` avec de faux programmes Claude et ChatGPT. `Tests/atelier.test.cjs` compile le vrai `Sources/Atelier.m` et lance de vrais programmes dans la vraie bulle (macOS seulement, dans des dossiers jetables). `Tests/echanges.test.cjs` vérifie que les agents se parlent, avec de faux cerveaux et de fausses pages (aucun accès à Internet). `Tests/appairage.test.cjs`, `Tests/etatreel.test.cjs` et `Tests/reglages-textes.test.cjs` vérifient le code de l'iPhone, l'état réel et le nom des réglages macOS (le dernier compare même le nom au vrai nom lu dans Réglages Système, sans rien ouvrir). `Tests/prenom.test.cjs` vérifie la question du premier démarrage, et qu'aucun nom ni chemin personnel ne traîne dans le projet. `Tests/bureau.test.cjs` vérifie la lisibilité en clair et en sombre, les looks, les groupes, les projets, les testeurs, le temps libre, la promenade sur Internet (avec de fausses pages), le jardin, et ce que l'écran du bureau montre. `Tests/studio.test.cjs` construit et tourne un vrai petit film dans le vrai Blender, puis lance un script méchant pour vérifier que les bulles tiennent (sauté si Blender n'est pas là). Il vérifie aussi la boîte à outils « image de cinéma », les films debout, et qu'un modèle 3D piégé ne lance rien. `Tests/ajouts.test.cjs` compile le vrai `Sources/Ajouts.m` et le fait parler à de faux services MCP sur ce Mac (l'ancienne et la nouvelle norme) : aucun vrai service n'est joint, et la clé est rangée dans un faux Trousseau. `Tests/moteur.test.cjs` charge tout le cerveau dans le vrai moteur de l'application : il n'a ni `URL`, ni `setTimeout`, ni `console`, contrairement à Node. Un fichier de `Cerveau` qui s'en servirait marcherait dans les tests et pas dans l'application : pour une adresse web, passe par `Cerveau/lien.js`. `Tests/yeux.test.cjs` compile le vrai `Sources/Photographe.m` et lui fait photographier de vraies pages dans une fenêtre cachée, avec un piège qui compte les appels à Internet (aucun ne doit passer). `Tests/patron.test.cjs` vérifie la mémoire, les préférences et les missions enchaînées de JARVIS, avec de faux cerveaux. `Tests/bureaux.test.cjs`, `Tests/famille.test.cjs`, `Tests/soutien.test.cjs`, `Tests/sites.test.cjs` et `Tests/fenetre.test.cjs` vérifient les trois bureaux, ce qu'on y change, l'oral blanc, le code reçu par mail, la confidence, les moteurs et l'écran à cinq rangées. `Tests/navigateur.test.cjs` compile le vrai `Sources/Navigateur.m` et lui fait lire de fausses pages servies par ce Mac. `Tests/rangement.test.cjs` range de vrais fichiers, dans un dossier jetable. `Tests/courrier.test.cjs` vérifie le Facteur avec de faux mails : aucun vrai mail n'est lu ni envoyé. `Tests/recherche.test.cjs` compile le vrai `Sources/Lecteur.m` et le fait lire des pages servies par ce Mac lui-même (serveur HTTPS local, certificat de test) : aucun site d'Internet n'est joint. `python3 Outils/raccourci_sante.py` refait le raccourci « Ma santé ». `node Outils/assembler.cjs` refait `Apercu-Reglages.html` ; `node Outils/assembler.cjs maths sortie.html` montre un autre bureau. Pour ajouter un bureau tout prêt : `MODELES`, dans `Cerveau/bureaux.js`.

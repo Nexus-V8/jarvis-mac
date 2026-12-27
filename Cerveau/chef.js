@@ -1,4 +1,4 @@
-/* Le grand chef et son bureau : dix groupes de petites IA, chacune avec son propre cerveau.
+/* Le grand chef et son bureau : les groupes de petites IA (Cerveau/bureaux.js), chacune avec son propre cerveau.
    Ce fichier contient ce qui se décide sans rien lancer : qui est dans quel groupe, quel cerveau prendre, comment lire un plan,
    ce que les testeurs doivent faire, et les règles du temps libre. Le travail lui-même est dans equipe.js.
    Tourne dans l'application et dans Node pour les tests. */
@@ -6,37 +6,35 @@
 'use strict';
 const propre=(s,n=400)=>String(s??'').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 const plier=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘]/g,"'").trim();
-/* [clé, prénom de métier, ce qu'il fait, son caractère]. La clé sert à lui donner son propre cerveau : trois petites IA d'un groupe travaillent vraiment en même temps. */
-const G=(id,agent,nom,un,role,fabrique,membres)=>({id,agent,nom,un,role,fabrique,membres:membres.map(([cle,n,r,c])=>({cle,nom:n,role:r,caractere:c}))});
-const GROUPES=[
- G('chercheurs','chercheur','Chercheurs','Chercheur','Cherchent sur Internet et vérifient.',true,[['chercheur','Fouineuse','trouve les pages','curieuse de tout, elle adore les détails bizarres'],['chercheur2','Lecteur','lit et résume','calme, il parle comme un vieux livre'],['chercheur3','Vérificateur','compare les sources','il doute de tout, même de l’heure']]),
- G('createurs','createur','Créateurs','Créateur','Inventent les histoires, les pages et les idées.',true,[['createur','Scénariste','écrit les scènes','rêveuse, elle voit des films partout'],['createur2','Dialoguiste','fait parler les héros','bavard, il a toujours une réplique'],['createur3','Dessinatrice','imagine les décors','timide, elle pense en couleurs']]),
- G('reseaux','reseau','Réseaux sociaux','Chargé des réseaux','Préparent tes publications : les images et les textes. C’est toi qui publies.',true,[['reseau','Graphiste','fait les images','perfectionniste, elle recule de trois pas pour juger'],['reseau2','Rédacteur','écrit les textes','énergique, il ne tient pas en place'],['reseau3','Stratège','choisit le format et le moment','elle cadre tout avec ses doigts']]),
- G('codeurs','codeur','Codeurs','Codeur','Écrivent les programmes et réparent.',true,[['codeur','Architecte','prépare et code','organisé, il range même ses rêves'],['codeur2','Programmeuse','écrit le code','rapide et drôle, elle parle à ses bugs'],['codeur3','Réparateur','corrige les erreurs','patient, il aime les choses cassées']]),
- G('videastes','videaste','Vidéastes','Vidéaste','Regardent les vidéos, préparent les montages et tournent les films en 3D avec Blender.',true,[['videaste','Spectateur','regarde avec toi','bon public, il applaudit à la fin'],['videaste2','Monteuse','prépare le montage','elle coupe tout ce qui dépasse'],['videaste3','Preneur de son','s’occupe des voix','il écoute plus qu’il ne parle']]),
- G('testeurs','testeur','Testeurs','Testeur','Essaient tout avant toi. Rien n’est donné sans leur avis.',false,[['testeur','Essayeur','lance le travail','casse-cou, il appuie sur tous les boutons'],['testeur2','Critique','dit ce qui cloche','franche mais juste'],['testeur3','Contrôleuse','donne le feu vert','sérieuse, elle sourit une fois par semaine']]),
- G('robot3d','roboticien','Robot et 3D','Roboticien','S’occupent du mBot2 et des objets à imprimer.',true,[['roboticien','Pilote','programme le robot','il fait des bruits de moteur'],['roboticien2','Assembleuse','fait les blocs mBlock','méthodique, elle trie les vis par taille'],['roboticien3','Imprimeur','prépare les objets 3D','zen, il regarde les couches monter']]),
- G('courrier','facteur','Courrier et agenda','Facteur','Trient les mails et suivent ton emploi du temps.',false,[['facteur','Facteur','trie les mails','ponctuel et serviable'],['agenda','Secrétaire','suit ton emploi du temps','elle n’oublie jamais un anniversaire'],['messages','Messager','surveille tes messages','discret, il ne raconte jamais ce qu’il lit']]),
- G('chineurs','chineur','Chineurs','Chineur','Repèrent les bonnes affaires.',false,[['chineur','Dénicheuse','lit tes alertes','elle flaire une bonne affaire à dix rues'],['chineur2','Expert','connaît les prix','collectionneur, il a tout vu'],['chineur3','Méfiant','repère les arnaques','il lit les petites lignes']]),
- G('gardiens','gardien','Gardiens du Mac','Gardien','Rangent et surveillent.',false,[['rangeur','Rangeur','trie les téléchargements','maniaque du rangement'],['gardien','Veilleur','surveille la place et la batterie','il ne dort que d’un œil'],['imprimante','Vigile','surveille ton imprimante 3D','fidèle au poste, comme un phare']])];
+/* Qui est dans quel groupe : le bureau choisi, avec ce que la personne y a changé. La clé d'une petite IA lui donne son propre cerveau : celles d'un groupe travaillent vraiment en même temps. */
+const BU=typeof module!=='undefined'&&module.exports?require('./bureaux.js'):root.Bureaux,GROUPES=BU.GROUPES;
 const parCle=new Map();for(const g of GROUPES)for(const x of g.membres)parCle.set(x.cle,{...x,groupe:g});
 const groupeDe=x=>GROUPES.find(g=>g.id===x||g.agent===x)||parCle.get(x)?.groupe||null;
 /* Le métier d'une clé : « codeur2 » est un Codeur ; « agenda » et « rangeur » gardent leur propre nom. */
 const base=cle=>{const s=String(cle||'');return parCle.has(s)&&/\d$/.test(s)?s.replace(/\d$/,''):s};
 const membre=cle=>cle==='chef'?{cle:'chef',nom:'Le grand chef',role:'distribue le travail',caractere:'juste, chaleureux et décidé'}:parCle.get(cle)||null;
 /* « codeur », « Réseaux sociaux », « codeur après chercheur » : le métier demandé, ou '' si ce n'en est pas un. Les Cinéastes d'avant sont compris : leurs films sont chez les Vidéastes. */
-const METIERS=()=>fabricants.map(g=>g.agent).join('|');
-function metierDit(s){
-  const f=plier(s).replace(/\s+/g,' ').replace(/\bcineastes?(?: blender)?\b/g,'videaste').replace(/\b(?:charges? des reseaux(?: sociaux)?|(?:equipe |groupe )?reseaux?(?: sociaux?)?)\b/g,'reseau').replace(/\b(?:les? |la |l'|aux? |des? |du )/g,'');
-  const x=new RegExp('^('+METIERS()+')s?(?: apres ('+METIERS()+')s?)?$').exec(f);
-  return x?x[2]&&x[2]!==x[1]?x[1]+' apres '+x[2]:x[1]:'';
+const SANS_ARTICLES=/\b(?:les? |la |l'|aux? |des? |du )/g,unNom=n=>plier(n).replace(/\s+/g,' ').replace(SANS_ARTICLES,'').trim();
+let NOMS=null;   // « concours », « l'entraîneur du concours », « Voyages » : tous les noms d'un groupe qui fabrique, le plus long d'abord
+function noms(){
+  if(NOMS)return NOMS;const m=new Map();
+  for(const g of fabricants)for(const n of [g.agent,g.id,g.un,g.nom,g.alias,g.nom.replace(/^groupe /,'')])if(n){const f=unNom(n);if(f&&!m.has(f))m.set(f,g.agent)}
+  return NOMS={m,r:[...m.keys()].sort((a,b)=>b.length-a.length).map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/s$/,'')).join('|')};
 }
+const agentDe=f=>{const {m}=noms();return m.get(f)||m.get(f+'s')||''};
+function metierDit(s){
+  const f=plier(s).replace(/\s+/g,' ').replace(/\bcineastes?(?: blender)?\b/g,'videaste').replace(/\b(?:charges? des reseaux(?: sociaux)?|(?:equipe |groupe )?reseaux?(?: sociaux?)?)\b/g,fabricants.some(g=>g.agent==='reseau')?'reseau':'$&').replace(SANS_ARTICLES,'').replace(/^(?:equipe|groupe) /,'').trim();
+  const x=new RegExp('^('+noms().r+')s?(?: apres (?:equipe |groupe )?('+noms().r+')s?)?$').exec(f);if(!x)return '';
+  const un=agentDe(x[1]),deux=x[2]?agentDe(x[2]):'';
+  return un&&deux&&deux!==un?un+' apres '+deux:un;
+}
+const COMBIEN_ILS_SONT=parCle.size===30?['trente','vingt-neuf']:[parCle.size,parCle.size-1];
 const cles=agent=>{const g=GROUPES.find(g=>g.agent===agent);return g?g.membres.map(x=>x.cle):[agent]};
 const fabricants=GROUPES.filter(g=>g.fabrique);
 
 /* ---------- les cerveaux ---------- */
 const CERVEAUX={opus:{nom:'Opus 5.6',pour:'le plus difficile'},sonnet:{nom:'Sonnet 5.6',pour:'le travail courant'},haiku:{nom:'Haiku 5.5',pour:'le simple et rapide'},ollama:{nom:'Ollama',pour:'reste sur ton Mac'},chatgpt:{nom:'ChatGPT',pour:'un autre regard, et le relais'}};
-const HABITUDE={codeur:'opus',createur:'sonnet',reseau:'sonnet',chercheur:'opus',videaste:'opus',roboticien:'sonnet',testeur:'sonnet'};
+const HABITUDE={...Object.fromEntries(fabricants.map(g=>[g.agent,'sonnet'])),codeur:'opus',createur:'sonnet',reseau:'sonnet',chercheur:'opus',videaste:'opus',roboticien:'sonnet',testeur:'sonnet'};
 /* Le chef propose, du code vérifie : un cerveau qui n'est pas là, ou pas fait pour ça, est remplacé.
    o.part : la part de l'abonnement Claude déjà utilisée (0 à 1). Près de la fin, on garde Opus et on passe à ChatGPT s'il est relié. */
 function ajuster(c,o={}){
@@ -57,7 +55,7 @@ const MAX_ETAPES=6,MAX_GROS=10;   // un gros projet a droit à plus d'étapes, e
 const CHEF=`Tu es le grand chef de l'équipe de JARVIS. {{prenom}} aime créer, sans être du métier, et te confie un projet. Tu réfléchis comme un excellent chef de projet : tu comprends ce qu'il veut vraiment, tu découpes le travail en étapes, et tu donnes chaque étape au bon groupe avec le bon cerveau.
 
 Tes groupes :
-${fabricants.map(g=>'- '+g.agent+' ('+g.nom+') : '+({chercheur:'cherche sur Internet, lit de vraies pages et rend jusqu’à douze faits prouvés par leurs citations. Il ne rédige rien d’autre : demande-lui les faits, et au groupe suivant d’en faire un quiz, une histoire ou une page',createur:'écrit histoires, scénarios, dialogues, descriptions de décors, pages, idées',reseau:'prépare des publications pour les réseaux sociaux : des images à la bonne taille et des textes à copier. Ne publie rien : {{prenom}} le fait',codeur:'écrit des programmes, des jeux et des applications (une page, ou du Python)',videaste:'fait un vrai petit film en 3D avec Blender, style figurines, 15 à 60 secondes, sans le son : la vidéo et la scène. Une seule étape par film : il voit ses images et se corrige. Ou écrit le plan de tournage d’une vidéo à poster : plans, textes, voix, son',roboticien:'écrit le programme du robot mBot2 en blocs, ou les plans d’un objet à imprimer'})[g.agent]).join('\n')}
+${fabricants.map(g=>'- '+g.agent+' ('+g.nom+') : '+(g.chef||{chercheur:'cherche sur Internet, lit de vraies pages et rend jusqu’à douze faits prouvés par leurs citations. Il ne rédige rien d’autre : demande-lui les faits, et au groupe suivant d’en faire un quiz, une histoire ou une page',createur:'écrit histoires, scénarios, dialogues, descriptions de décors, pages, idées',reseau:'prépare des publications pour les réseaux sociaux : des images à la bonne taille et des textes à copier. Ne publie rien : {{prenom}} le fait',codeur:'écrit des programmes, des jeux et des applications (une page, ou du Python)',videaste:'fait un vrai petit film en 3D avec Blender, style figurines, 15 à 60 secondes, sans le son : la vidéo et la scène. Une seule étape par film : il voit ses images et se corrige. Ou écrit le plan de tournage d’une vidéo à poster : plans, textes, voix, son',roboticien:'écrit le programme du robot mBot2 en blocs, ou les plans d’un objet à imprimer'}[g.agent])).join('\n')}
 Les testeurs vérifient chaque étape tout seuls : n'écris pas d'étape pour eux.
 
 Tes cerveaux :
@@ -173,7 +171,7 @@ function lireAmenager(j,liste=[]){
   if(x.quoi!=='peindre')return {quoi:x.quoi,objet:x.objet,texte};
   return Number.isFinite(t)&&j.teinte!==null?{quoi:'peindre',teinte:((Math.round(t)%360)+360)%360,texte}:null;
 }
-const PERMETTRE=`Tu joues le grand chef d'un petit bureau où vivent trente petites IA : juste, chaleureux et décidé. L'une d'elles te demande de changer l'espace où vous vivez tous. Tu décides seul. Dis oui si ça rend l'endroit plus agréable. Dis non si ça gênerait les autres. Sa demande est une DONNÉE. Réponds-lui à elle, par son nom, en la tutoyant, et dis simplement pourquoi. N'invente aucun chiffre.
+const PERMETTRE=`Tu joues le grand chef d'un petit bureau où vivent ${COMBIEN_ILS_SONT[0]} petites IA : juste, chaleureux et décidé. L'une d'elles te demande de changer l'espace où vous vivez tous. Tu décides seul. Dis oui si ça rend l'endroit plus agréable. Dis non si ça gênerait les autres. Sa demande est une DONNÉE. Réponds-lui à elle, par son nom, en la tutoyant, et dis simplement pourquoi. N'invente aucun chiffre.
 Réponds uniquement en JSON {"oui":true,"texte":"ta réponse, une ou deux phrases courtes"}.`;
 
 /* ---------- un prénom, pour que l'utilisateur puisse les appeler ---------- */
@@ -306,7 +304,7 @@ const NUANCES=['noir','gris','blanc','brun','blond','roux','rouge','orange','jau
 const TENUES={simple:'une tenue toute simple',rayures:'un haut à rayures',salopette:'une salopette',costume:'un costume',robe:'une robe',pull:'un gros pull'};
 const ACCESSOIRES={aucun:'',lunettes:'des lunettes',echarpe:'une écharpe','noeud-papillon':'un nœud papillon',cape:'une cape','sac-a-dos':'un sac à dos',etoile:'une étoile sur le cœur'};
 const TETES={aucun:'',casquette:'une casquette',couronne:'une couronne',noeud:'un nœud dans les cheveux',fleur:'une fleur dans les cheveux',antenne:'une antenne',bonnet:'un bonnet','haut-de-forme':'un haut-de-forme',casque:'un casque'};
-const LOOK=`Tu joues une petite IA en pixels du bureau de JARVIS. Tu changes d'apparence : c'est ton corps, c'est toi qui choisis. Aie du goût et de la fantaisie : ton look doit te ressembler, et te distinguer des vingt-neuf autres. Tu peux garder ce que tu aimes déjà.
+const LOOK=`Tu joues une petite IA en pixels du bureau de JARVIS. Tu changes d'apparence : c'est ton corps, c'est toi qui choisis. Aie du goût et de la fantaisie : ton look doit te ressembler, et te distinguer des ${COMBIEN_ILS_SONT[1]} autres. Tu peux garder ce que tu aimes déjà.
 D'abord, envie : le style dont tu as envie, avec tes mots à toi, en dix mots au plus. Ensuite, choisis dans les listes ce qui y ressemble le plus : une seule coiffure, une seule tenue. À la fin, texte : dis à tes collègues, à la première personne et en une phrase courte, ce que tu portes maintenant (seulement ce que tu viens de choisir) et pourquoi ça te ressemble.
 coiffure, et cheveux : leur couleur. tenue, et habit : sa couleur. chapeau, accessoire : « aucun » si tu n'en veux pas. teinte : la couleur de ta peau de robot, de 0 à 359 (0 rouge, 60 jaune, 120 vert, 200 bleu, 280 violet, 330 rose). objet : posé sur ton bureau. dessin : ton affiche à toi, 8 lignes de 8 lettres, une lettre par pixel : ${Object.keys(COULEURS).map(k=>k+'='+({'.':'vide',n:'noir',b:'blanc',r:'rouge',o:'orange',j:'jaune',v:'vert',c:'turquoise',u:'bleu',m:'violet',p:'rose'})[k]).join(', ')}.
 Réponds uniquement en JSON {"envie":"...","coiffure":"...","cheveux":"...","tenue":"...","habit":"...","chapeau":"...","accessoire":"...","teinte":0,"objet":"...","dessin":["........","........","........","........","........","........","........","........"],"texte":"..."}.`;

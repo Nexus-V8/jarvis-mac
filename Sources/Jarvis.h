@@ -258,6 +258,14 @@ NSString *plier(NSString *s);            /* minuscules, sans accent ni ponctuati
 +(BOOL)ipPublique:(NSString *)ip;   /* faux pour ce Mac, ton réseau chez toi et les adresses réservées */
 @end
 
+/* Le navigateur des petites IA : ses comptes à lui, à part de Chrome et de Safari. Il lit une page sans rien toucher, ou s'ouvre devant toi pour que tu te connectes. */
+@interface Navigateur : NSObject
++(NSArray *)actions;
++(void)agir:(NSString *)k valeur:(NSString *)a second:(NSString *)b reponse:(Reponse)r;
++(BOOL)adresseAcceptee:(NSString *)adresse site:(NSString *)site;   /* https, et bien sur ce site */
++(void)modeEssai:(BOOL)oui;   /* pour les essais seulement : accepte ce Mac, et ne garde rien */
+@end
+
 /* Les mains : tout ce qui agit sur le Mac. */
 @interface Mains : NSObject
 @property(nonatomic,copy) void (^minuteurFini)(NSString *texte);

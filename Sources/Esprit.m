@@ -367,7 +367,7 @@ static id sansPlafond(id x){
 -(void)arreter{self.ticket++;[self.active fermer];self.active=nil;if(self.codexEnCours.running)[self.codexEnCours terminate];self.codexEnCours=nil;[self.enCours cancel];self.enCours=nil;}
 -(void)penser:(NSDictionary *)d reponse:(Reponse)r{
     NSString *sys=Texte(d[@"systeme"]),*q=Texte(d[@"demande"]);
-    if(!sys.length||!q.length||sys.length>14000||q.length>([d[@"equipe"] boolValue]&&[d[@"code"] boolValue]?120000:32000)){r(nil,@"Demande trop longue pour moi.");return;}
+    if(!sys.length||!q.length||sys.length>20000||q.length>([d[@"equipe"] boolValue]&&[d[@"code"] boolValue]?120000:32000)){r(nil,@"Demande trop longue pour moi.");return;}
     [self arreter];
     NSString *qui=[Reglages lire:@"cerveau"],*force=Texte(d[@"cerveau"]);
     if([force isEqual:@"local"]){if([Esprit petitPret])[self ollama:sys demande:q donnees:d essai:0 reponse:r];else r(nil,@"Le petit cerveau n’est pas prêt.");return;}

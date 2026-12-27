@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dPdCw1fW95ym9peCgqpLA+wpuMAgGX4UpkFxq2GqxTs=' 'sha256-T3Hc9CujtNhJwjkgOagaonx2A3ehmVpgfO9+6p5KM4Q=' 'sha256-TQFk6RC7dZI8sNdXaeSpFCQQ5DQPjjIxqg4LTCa/e/k='; style-src 'sha256-K7asZANRN/yMSphg/9xnZZZIJpmoF1V/o2C6FEldsY4='; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U9+HpsHVA3/eBdzimAfwcRCe3Dn8fE27gRwVfCzu0Zk=' 'sha256-Ht97t8q0LWdLzGPO8tAsxAqJQ3+/6wGwfMrzv4lAAYo=' 'sha256-G3bIcAQEL4vLfSYI+g0jTyeZx8txJWonXwa23dGeYec='; style-src 'sha256-w+Fn+yCrn3wbrYE+n3Zy1y6ci9tWfSB9DgNrNlKFQsI='; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réglages de JARVIS</title>
 <style>/* Le style suit les règles d'Apple : le verre est réservé à ce qui flotte (barre latérale, onglets, barre de commande, messages).
@@ -15,9 +15,9 @@
 @media(prefers-color-scheme:dark){:root{
  --bg:#161618;--bg-mac:#161618c2;--carte:#ffffff12;--champ:#78788047;--champ-vif:#78788066;--line:#ffffff1a;--text:#f5f5f7;--sub:#a8a8b0;
  --a:#0a84ff;--a-texte:#6db6ff;--ok:#4fdc74;--non:#ffb340;--rail:#7878805c;--doux:#0a84ff29;
- --verre:#2a2a2e8a;--bord:#ffffff24;--reflet:#ffffff33;--ombre-verre:0 12px 36px #00000073,0 1px 3px #0006;--ombre:none;--clarte:80% 78%}}
+ --verre:#2a2a2e8a;--bord:#ffffff24;--reflet:#ffffff33;--ombre-verre:0 12px 36px #00000073,0 1px 3px #0006;--ombre:0 0 #0000;--clarte:80% 78%}}
 *,*:before,*:after{box-sizing:border-box}[hidden],.icons{display:none!important}
-[data-page=equipe]{--c:#1fb6a4}[data-page=ajouts],[data-teinte=ajouts]{--c:#5e5ce6}[data-page=ecoute]{--c:#0a84ff}[data-page=regard],[data-teinte=regard]{--c:#8e6cf0}[data-page=voix],[data-teinte=voix]{--c:#ff4f83}[data-page=cerveau],[data-teinte=cerveau]{--c:#ff9500}[data-page=maison],[data-teinte=maison]{--c:#30b554}[data-page=mac],[data-teinte=mac]{--c:#7d7d86}[data-page=journal],[data-teinte=journal]{--c:#5e5ce6}
+[data-page=equipe]{--c:#1fb6a4}[data-page=ajouts],[data-teinte=ajouts]{--c:#5e5ce6}[data-page=apprendre],[data-teinte=apprendre]{--c:#0aa5c2}[data-page=ecoute]{--c:#0a84ff}[data-page=regard],[data-teinte=regard]{--c:#8e6cf0}[data-page=voix],[data-teinte=voix]{--c:#ff4f83}[data-page=cerveau],[data-teinte=cerveau]{--c:#ff9500}[data-page=maison],[data-teinte=maison]{--c:#30b554}[data-page=mac],[data-teinte=mac]{--c:#7d7d86}[data-page=journal],[data-teinte=journal]{--c:#5e5ce6}
 body{margin:0;height:100dvh;background:var(--bg);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased}body.mac{background:var(--bg-mac)}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
@@ -102,6 +102,11 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
 #reglagesGroupe h3,#dansEquipe h3{font-size:14px;font-weight:650;margin:18px 0 8px}#reglagesGroupe .groupe,#dansEquipe .groupe{margin:0}#reglagesGroupe>button{margin-top:14px}#p-ajouts>.row+form+p{margin-top:12px}.ligne>.fixe{flex:none;color:var(--sub);font-size:12.5px}
 .segments{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--champ)}.segments button{flex:1;background:none;padding:5px 8px;min-height:30px}.segments button[aria-checked=true]{background:var(--a);color:#fff;font-weight:650}#facon{padding:14px 16px}#facon p{margin:10px 4px 0;font-size:13px}
 .consigne{padding:14px 16px}.consigne textarea{display:block;width:100%;min-height:74px;resize:vertical;font:inherit;color:inherit;background:var(--champ);border:0;border-radius:10px;padding:9px 12px}.consigne textarea::placeholder{color:var(--sub);opacity:.85}.consigne .row{justify-content:space-between;margin-top:10px;flex-wrap:nowrap}.consigne small{flex:1}
+/* Mieux dire, apprendre, mes groupes */
+#idees{justify-content:center;max-width:900px;margin:0 auto 16px}#idees:empty{display:none}#idees button{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+#mieux textarea{display:block;width:100%;min-height:110px;resize:vertical;font:inherit;color:inherit;background:var(--champ);border:0;border-radius:10px;padding:9px 12px;margin:8px 0 0}#mieux p:empty{margin:0 0 12px;height:0}
+.lecon{margin:0;padding:6px 0;list-style:none;counter-reset:n}.lecon li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:10px 16px}.lecon li:before{content:counter(n);grid-row:1/3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:650;background:var(--doux);color:var(--a-texte)}.lecon span{color:var(--sub)}
+#groupeMembres,#essaiTexte{min-height:92px!important}#motsAide{margin-top:8px}#mesGroupes .ajout:before{left:0;right:0}#p-apprendre .deux>.groupe p{margin:0}#creer button:after{display:none}#p-equipe>[data-panneau=groupes]{max-width:820px}#mesGroupes .outils .ajout{padding:9px 0}#mesGroupes .outils>.row{padding-top:10px}#mesGroupes .ligne>span{overflow-wrap:anywhere}#dansEquipe>.row{margin-top:12px}
 /* Connecteurs et skills : les formulaires, et les puces pour choisir des équipes */
 .formulaire{padding:18px;display:flex;flex-direction:column;gap:14px}.formulaire h3{margin:0;font-size:16px;font-weight:650}.formulaire label:not(.case):not(.puces label){display:flex;flex-direction:column;gap:6px;font-weight:600}.formulaire input[type=text],.formulaire textarea{width:100%;font-weight:400}.formulaire textarea{min-height:170px;resize:vertical;font:inherit;font-weight:400;color:inherit;background:var(--champ);border:0;border-radius:10px;padding:9px 12px}.formulaire ::placeholder{color:var(--sub);opacity:.85}.formulaire fieldset{border:0;margin:0;padding:0}.formulaire legend{font-weight:600;padding:0;margin-bottom:8px}.formulaire p{margin:0}
 .case{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}.case small{grid-column:2}.puces{display:flex;flex-wrap:wrap;gap:8px}.puces label,.puces button{display:flex;align-items:center;gap:7px;background:var(--champ);border-radius:999px;padding:5px 13px;min-height:32px;font-size:13px;cursor:pointer}.puces label:has(:checked),.puces button[aria-pressed=true]{background:color-mix(in srgb,var(--a) 18%,transparent);font-weight:650}.puces label:has(:focus-visible){outline:3px solid color-mix(in srgb,var(--a) 55%,transparent)}.puces input{margin:0}#connecteurIdees{margin-top:8px}
@@ -134,12 +139,14 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
 <symbol id="i-regard" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-journal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-ajouts" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/></symbol>
+<symbol id="i-apprendre" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5Zm0 0v13"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 </defs></svg>
 <nav aria-label="Réglages">
  <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>JARVIS</b><small id="temoin"></small></div></div>
  <button data-page="equipe"><svg><use href="#i-equipe"/></svg>Bureau</button>
  <button data-page="ajouts"><svg><use href="#i-ajouts"/></svg>Connecteurs et skills</button>
+ <button data-page="apprendre"><svg><use href="#i-apprendre"/></svg>Apprendre</button>
  <button data-page="ecoute"><svg><use href="#i-ecoute"/></svg>Écoute</button>
  <button data-page="regard"><svg><use href="#i-regard"/></svg>Regard</button>
  <button data-page="voix"><svg><use href="#i-voix"/></svg>Voix</button>
@@ -155,11 +162,13 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
 <section id="p-equipe" hidden>
  <div id="scene">
  <div class="entete"><h1>Le bureau</h1><p id="patronEtat" aria-live="polite"></p>
-  <div id="onglets" role="group" aria-label="Que veux-tu voir ?"><button data-onglet="direct">En direct</button><button data-onglet="oeuvres">Créations</button><button data-onglet="regles">Réglages</button></div></div>
- <div data-panneau="direct"><div id="fenetre"><canvas id="salle" role="img" aria-label="Le bureau en pixels, vu en biais : le grand chef au centre et dix groupes de petites IA autour"></canvas></div>
- <form id="commande"><input type="text" id="voeu" maxlength="1500" autocomplete="off" aria-label="Dis au grand chef ce que tu veux" placeholder="Dis au grand chef ce que tu veux : un film, une appli, un dossier…"><button class="primary" id="lancer">Lancer</button></form></div>
+  <div id="onglets" role="group" aria-label="Que veux-tu voir ?"><button data-onglet="direct">En direct</button><button data-onglet="oeuvres">Créations</button><button data-onglet="groupes">Mes groupes</button><button data-onglet="regles">Réglages</button></div></div>
+ <div data-panneau="direct"><div id="fenetre"><canvas id="salle" role="img" aria-label="Le bureau en pixels, vu en biais : le grand chef au centre et les groupes de petites IA autour"></canvas></div>
+ <form id="commande"><input type="text" id="voeu" maxlength="1500" autocomplete="off" aria-label="Dis au grand chef ce que tu veux" placeholder="Dis au grand chef ce que tu veux : un film, une appli, un dossier…"><button type="button" id="mieuxDire">Mieux dire</button><button class="primary" id="lancer">Lancer</button></form>
+ <div id="idees" class="puces" role="group" aria-label="Des idées de demandes"></div></div>
  </div>
  <div data-panneau="direct">
+ <div id="mieux" class="valider" hidden><label for="mieuxTexte"><b>Ta demande, mieux dite</b></label><textarea id="mieuxTexte" maxlength="1500"></textarea><p id="mieuxAstuce"></p><div class="row"><button class="primary" id="mieuxLancer">Lancer celle-ci</button><button id="mieuxFermer">Garder la mienne</button></div></div>
  <div id="attente"></div>
  <div id="projets"></div>
  <div id="blocSondage" hidden><h2>La question du grand chef</h2><div class="groupe"><p id="sondageQuestion"></p><p id="sondageCompte" aria-live="polite"></p><ul id="sondage"></ul></div></div>
@@ -177,13 +186,34 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
  <div id="blocAffaires" hidden><h2>Bonnes affaires</h2>
  <div id="affaires" class="groupe"></div></div>
  </div>
+ <div data-panneau="groupes" hidden>
+ <div id="appliquer" class="valider" hidden><b>Tes changements sont prêts</b><p>JARVIS doit redémarrer pour les installer. Ça prend quelques secondes, et rien n’est perdu.</p><div class="row"><button class="primary" id="appliquerBureau">Appliquer</button></div></div>
+ <h2>Ton bureau</h2>
+ <div id="modelesBureau" class="choix" role="radiogroup" aria-label="Ton bureau"></div>
+ <p>Chaque bureau a son cahier à lui : ses créations et ses réglages. Si tu changes, l’autre t’attend.</p>
+ <h2>Tes groupes</h2>
+ <p id="compteGroupes"></p>
+ <div class="row" id="boutonsGroupe"><button class="primary" id="nouveauGroupe">Ajouter un groupe</button></div>
+ <form id="formGroupe" class="groupe formulaire" hidden>
+  <h3>Nouveau groupe</h3>
+  <label>Son nom<input type="text" id="groupeNom" maxlength="28" autocomplete="off" placeholder="Par exemple : Cuisine"></label>
+  <label>Ce qu’il fait<input type="text" id="groupeRole" maxlength="300" autocomplete="off" placeholder="Par exemple : prépare les menus de la semaine et la liste des courses"></label>
+  <label>Ses petites IA<small>Une par ligne, quatre au plus. Tu peux laisser vide : JARVIS en met deux</small><textarea id="groupeMembres" maxlength="600" placeholder="Cuisinière : trouve des recettes simples&#10;Acheteur : fait la liste des courses"></textarea></label>
+  <div class="row"><button class="primary" id="creerGroupe">Créer</button><button type="button" id="annulerGroupe">Annuler</button></div>
+ </form>
+ <div id="mesGroupes" class="groupe"></div>
+ <div id="blocRetires" hidden><h2>Groupes retirés</h2><div id="retires" class="groupe"></div></div>
+ <p>Tu peux aussi le dire à voix haute : « Jarvis, ajoute un groupe Cuisine qui fait les menus », « ajoute une petite IA Relecteur dans le groupe Cuisine », « retire le groupe Cuisine ».</p>
+ </div>
  <div data-panneau="regles" hidden>
+ <div id="blocLeboncoin">
  <h2>Leboncoin</h2>
  <div class="groupe">
-  <div class="ligne"><span>Mes alertes<small>Sauvegarde ta recherche sur Leboncoin et active l’enveloppe : les Chineurs lisent ces mails. Dis aussi « va voir sur Leboncoin s’il y a une PS4 » : ils ouvrent la page et regardent. Ils n’achètent rien et n’écrivent à personne</small></span><button class="primary" id="leboncoin">Ouvrir Leboncoin</button></div>
+  <div class="ligne"><span>Mes alertes<small>Sauvegarde ta recherche sur Leboncoin et active l’enveloppe : les Chineurs lisent ces mails. Dis aussi « va voir sur Leboncoin s’il y a une PS4 » : ils regardent dans leur navigateur à eux, sans rien ouvrir à l’écran. Ils n’achètent rien et n’écrivent à personne</small></span><button class="primary" id="leboncoin">Ouvrir Leboncoin</button></div>
   <label class="ligne"><span>Ce qu’il cherche</span><input type="text" maxlength="200" data-cle="chineurQuoi"></label>
   <label class="ligne"><span>Ta région</span><select data-cle="region"><option value="">Toute la France</option><option value="Alsace">Alsace</option><option value="Aquitaine">Aquitaine</option><option value="Auvergne">Auvergne</option><option value="Basse-Normandie">Basse-Normandie</option><option value="Bourgogne">Bourgogne</option><option value="Bretagne">Bretagne</option><option value="Centre">Centre</option><option value="Champagne-Ardenne">Champagne-Ardenne</option><option value="Corse">Corse</option><option value="Franche-Comté">Franche-Comté</option><option value="Guadeloupe">Guadeloupe</option><option value="Guyane">Guyane</option><option value="Haute-Normandie">Haute-Normandie</option><option value="Île-de-France">Île-de-France</option><option value="La Réunion">La Réunion</option><option value="Languedoc-Roussillon">Languedoc-Roussillon</option><option value="Limousin">Limousin</option><option value="Lorraine">Lorraine</option><option value="Martinique">Martinique</option><option value="Midi-Pyrénées">Midi-Pyrénées</option><option value="Nord-Pas-de-Calais">Nord-Pas-de-Calais</option><option value="Pays de la Loire">Pays de la Loire</option><option value="Picardie">Picardie</option><option value="Poitou-Charentes">Poitou-Charentes</option><option value="Provence-Alpes-Côte d’Azur">Provence-Alpes-Côte d’Azur</option><option value="Rhône-Alpes">Rhône-Alpes</option></select></label>
   <label class="ligne"><span>Prix maximum, en euros</span><input type="number" min="10" max="5000" step="10" data-cle="chineurPrix"></label>
+ </div>
  </div>
  <h2>Ton iPhone</h2>
  <div class="groupe">
@@ -198,6 +228,7 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
  <h2>Réglages de l’équipe</h2>
  <div class="groupe">
   <label class="ligne"><span>Résumé du réveil<small>L’essentiel de la nuit et de ta journée, quand tu reviens sur le Mac</small></span><input type="checkbox" role="switch" data-cle="matin"></label>
+  <label class="ligne"><span>Point du soir<small>En une minute, vers la fin de la journée : ce qui est fait, ce qui t’attend demain, et une pause possible</small></span><input type="checkbox" role="switch" data-cle="soir"></label>
   <label class="ligne"><span>Répondre aux mails toute seule<small>Dix minutes pour l’arrêter, dix par jour au plus. Argent, école ou contrat : elle te demande</small></span><input type="checkbox" role="switch" data-cle="mailsSeul"></label>
   <label class="ligne"><span>Ouvrir un travail fini<small>JARVIS te le dit, se range à droite, s’étire et l’ouvre. Jamais par-dessus un film ou un jeu en plein écran</small></span><input type="checkbox" role="switch" data-cle="montrerFini"></label>
   <label class="ligne"><span>Temps libre<small id="libreNote">Quand tu n’as rien demandé, ils vivent leur vie : aller où ils veulent, discuter, inventer, se reposer, ou ne rien faire. Avec Ollama seulement</small></span><input type="checkbox" role="switch" data-cle="tempsLibre"></label>
@@ -214,7 +245,24 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
 </section>
 
 <section id="p-ajouts" hidden>
- <div class="titre" data-teinte="ajouts"><svg aria-hidden="true"><use href="#i-ajouts"/></svg><div><h1>Connecteurs et skills</h1><p>Un skill apprend une méthode à tes petites IA. Un connecteur leur donne un outil sur Internet.</p></div></div>
+ <div class="titre" data-teinte="ajouts"><svg aria-hidden="true"><use href="#i-ajouts"/></svg><div><h1>Connecteurs et skills</h1><p>Un skill apprend une méthode à tes petites IA. Un connecteur leur donne un site ou un outil.</p></div></div>
+ <h2>Choisis une équipe</h2>
+ <div id="choixEquipe" class="puces" role="group" aria-label="Choisir une équipe"></div>
+ <div id="dansEquipe"></div>
+ <h2>Les comptes de leur navigateur</h2>
+ <p>Tes petites IA ont leur navigateur à elles, séparé du tien. Elles ne voient ni tes onglets, ni ton historique. Si tu veux qu’elles lisent un site avec un compte, connecte-toi ici toi-même. Ce n’est pas obligatoire : sans compte, elles lisent ce que tout le monde peut voir.</p>
+ <div id="sitesBloques"></div>
+ <div id="comptesIA" class="groupe"></div>
+ <p>JARVIS ne voit pas ton mot de passe. Il lit les pages, il ne clique sur rien et n’écrit rien. Certains sites, comme Google, refusent parfois ce genre de fenêtre : dans ce cas, elles cherchent sans compte.</p>
+ <h2>Créer le mien</h2>
+ <div class="choix" id="creer"><button id="creerSite"><b>Un site</b><small>Le plus facile : un nom et une adresse. Elles le lisent dans leur navigateur</small></button><button id="creerSkill"><b>Un skill</b><small>Une méthode, écrite avec tes mots</small></button><button id="creerService"><b>Un service MCP</b><small>Pour les outils faits exprès pour les IA</small></button></div>
+ <form id="formSite" class="groupe formulaire" hidden>
+  <h3>Nouveau site</h3>
+  <label>Son nom<input type="text" id="siteNom" maxlength="40" autocomplete="off" placeholder="Par exemple : Cuisine facile"></label>
+  <label>Son adresse<small>Pour qu’elles puissent chercher dessus : cherche le mot « essai » sur le site, puis colle ici l’adresse de la page</small><input type="text" id="siteUrl" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://…/recherche?q=essai"></label>
+  <fieldset><legend>Pour quelles équipes ?</legend><div id="siteEquipes" class="puces"></div></fieldset>
+  <div class="row"><button class="primary" id="garderSite">Ajouter</button><button type="button" id="annulerSite">Annuler</button></div>
+ </form>
  <h2>Tes skills</h2>
  <div id="mesSkills" class="groupe"></div>
  <div class="row" id="boutonsSkill"><button class="primary" id="nouveauSkill">Écrire un skill</button><button id="fichierSkill">Choisir un fichier…</button></div>
@@ -228,24 +276,54 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
   <div class="row"><button class="primary" id="garderSkill">Garder</button><button type="button" id="annulerSkill">Annuler</button></div>
  </form>
  <p>Un skill est un texte. S’il est livré avec des programmes, JARVIS ne les lance pas.</p>
- <h2>Tes connecteurs</h2>
+ <h2>Tes connecteurs et tes sites</h2>
  <div id="mesConnecteurs" class="groupe"></div>
- <div class="row" id="boutonsConnecteur"><button class="primary" id="nouveauConnecteur">Ajouter un connecteur</button></div>
+ <div class="row" id="boutonsConnecteur"><button id="nouveauConnecteur">Ajouter un service MCP</button></div>
  <form id="formConnecteur" class="groupe formulaire" hidden>
-  <h3>Nouveau connecteur</h3>
-  <div><small>Pour essayer, sans compte ni clé :</small><div id="connecteurIdees" class="puces"></div></div>
+  <h3>Nouveau service MCP</h3>
   <label>Son nom<input type="text" id="connecteurNom" maxlength="40" autocomplete="off" placeholder="Par exemple : Météo"></label>
   <label>Son adresse MCP<input type="text" id="connecteurUrl" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://…/mcp"></label>
   <label class="case"><input type="checkbox" id="connecteurCle">Il demande une clé<small>JARVIS te la demandera dans une fenêtre de macOS, et la gardera dans le Trousseau</small></label>
   <fieldset><legend>Pour quelles équipes ?</legend><div id="connecteurEquipes" class="puces"></div></fieldset>
   <div class="row"><button class="primary" id="relierConnecteur">Relier</button><button type="button" id="annulerConnecteur">Annuler</button></div>
  </form>
- <p>Les services qui demandent de se connecter avec un compte, comme Canva ou Higgsfield, ne marchent pas encore ici. Un connecteur sert seulement pour ce que tu demandes. Il reçoit les mots de la recherche. JARVIS bloque tes mots de passe, et ce qu’il sait de toi si ce n’est pas dans ta demande. Un outil qui envoie, paie ou supprime reste bloqué.</p>
- <h2>Déjà dans tes équipes</h2>
- <div id="choixEquipe" class="puces" role="group" aria-label="Choisir une équipe"></div>
- <div id="dansEquipe"></div>
- <h2>Modèles 3D pour Blender</h2>
- <div class="groupe"><div class="ligne"><span>Ton dossier « Modèles 3D »<small>Pose dedans une voiture, un vaisseau, un décor (.glb, .blend, .fbx, .obj, .usdz, .stl). Les Vidéastes s’en servent dans leurs films</small></span><button id="dossierModeles">Ouvrir le dossier</button></div></div>
+ <p>Les services MCP qui demandent un compte, comme ceux de Canva ou de Higgsfield, ne marchent pas encore ici : essaie plutôt leur site, ou le bouton « Canva » des publications. Un connecteur sert seulement pour ce que tu demandes. Il reçoit les mots de la recherche. JARVIS bloque tes mots de passe, et ce qu’il sait de toi si ce n’est pas dans ta demande. Un outil qui envoie, paie ou supprime reste bloqué.</p>
+ <div id="blocModeles"><h2>Modèles 3D pour Blender</h2>
+ <div class="groupe"><div class="ligne"><span>Ton dossier « Modèles 3D »<small>Pose dedans une voiture, un vaisseau, un décor (.glb, .blend, .fbx, .obj, .usdz, .stl). Les Vidéastes s’en servent dans leurs films</small></span><button id="dossierModeles">Ouvrir le dossier</button></div></div></div>
+</section>
+
+<section id="p-apprendre" hidden>
+ <div class="titre" data-teinte="apprendre"><svg aria-hidden="true"><use href="#i-apprendre"/></svg><div><h1>Apprendre</h1><p>Bien parler à une IA, en dix minutes.</p></div></div>
+ <h2>Une bonne demande, c’est cinq choses</h2>
+ <ol class="lecon groupe">
+  <li><b>Le but</b><span>Ce que tu veux avoir à la fin. « Une lettre », « un plan », « dix exercices ».</span></li>
+  <li><b>Pour qui</b><span>Une classe de quatrième, un jury, une amie. Le ton change tout seul.</span></li>
+  <li><b>Le contexte</b><span>Ce qu’elle ne peut pas deviner : le lieu, la date, ce que tu as déjà fait.</span></li>
+  <li><b>La forme</b><span>Longueur, tableau ou texte, avec ou sans titres.</span></li>
+  <li><b>Les limites</b><span>Ce qu’il faut éviter, et ce qu’elle doit te dire si elle n’est pas sûre.</span></li>
+ </ol>
+ <div class="deux">
+  <div class="groupe"><h2>Trop court</h2><p>« Fais-moi un exercice sur les fractions. »</p></div>
+  <div class="groupe"><h2>Bien dit</h2><p>« Fais huit exercices sur l’addition de fractions, pour des élèves de cinquième qui ont du mal. Du plus facile au plus dur. Une page, avec le corrigé à part. Pas de calculatrice. »</p></div>
+ </div>
+ <h2>Essaie</h2>
+ <div class="groupe formulaire">
+  <label>Écris une demande, même en vrac<textarea id="essaiTexte" maxlength="1500" placeholder="Par exemple : une lettre aux parents pour la sortie"></textarea></label>
+  <div><small>Ajoute des mots qui aident :</small><div id="motsAide" class="puces"></div></div>
+  <div class="row"><button class="primary" id="essaiMieux">Montre-moi mieux</button><button id="essaiBureau">Mettre dans le bureau</button></div>
+  <p id="essaiAstuce" aria-live="polite" hidden></p>
+ </div>
+ <h2>Si la réponse ne va pas</h2>
+ <p>Ne recommence pas tout. Dis ce qui ne va pas, une chose à la fois : « plus court », « le deuxième exercice est trop dur », « garde le début, change la fin ». Une IA travaille mieux quand on la corrige.</p>
+ <h2>Un skill, un connecteur</h2>
+ <div class="groupe">
+  <div class="ligne"><span>Un skill, c’est une méthode<small>Tu l’écris une fois, elle la suit à chaque fois. Par exemple : « Mes corrigés ont toujours trois parties : la règle, un exemple, le piège ». Un bon skill dit quand s’en servir, quoi faire dans l’ordre, et quoi éviter</small></span><button id="essaiSkill">Écrire le mien</button></div>
+  <div class="ligne"><span>Un connecteur, c’est une porte<small>Il donne à une équipe un site ou un outil : un moteur de recherche, Éduscol, GeoGebra. Allume seulement ce qui sert : elles vont plus vite</small></span><button id="essaiConnecteur">Choisir</button></div>
+ </div>
+ <h2>Ce que tu peux dire à voix haute</h2>
+ <div id="aDire" class="groupe"></div>
+ <h2>Ce qu’il faut savoir</h2>
+ <p>Une IA peut se tromper, même quand elle a l’air sûre. Vérifie toujours une date, un chiffre ou une règle officielle. Ne lui donne pas le nom de tes élèves, ni un mot de passe. Pour l’argent, la santé ou le droit, elle aide à comprendre : c’est toi qui décides, avec quelqu’un dont c’est le métier.</p>
 </section>
 
 <section id="p-ecoute" hidden>
@@ -281,11 +359,12 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
   <div class="ligne" id="ligneEcran"><span>Autorisation de macOS<small>Active JARVIS dans « Enregistrement de l’écran », puis relance-le</small></span><div class="row"><button data-ouvrir="ecran">Autoriser</button><button class="primary" id="relancer">Relancer JARVIS</button></div></div>
   <label class="ligne"><span>Il propose son aide</span><select data-cle="rythme"><option value="rare">Rarement</option><option value="normal">Normalement</option><option value="souvent">Souvent</option></select></label>
   <label class="ligne"><span>Applications à ne jamais regarder<small>Séparées par une virgule</small></span><input type="text" data-cle="ignorees" maxlength="300"></label>
+  <label class="ligne"><span>Trouver mes codes dans mes mails<small id="codeNote">Un site attend un code ? JARVIS regarde ton dernier mail et te le dit. Il ne le tape jamais à ta place</small></span><input type="checkbox" role="switch" data-cle="aideCode"></label>
  </div>
  <h2>Ce qui le fait réagir</h2>
  <p>Un message d’erreur qui reste affiché, plusieurs recherches de dépannage d’affilée, ou beaucoup de clics sans que rien ne change.</p>
  <h2>Ta vie privée</h2>
- <p>Quand tu lui demandes de l’aide, il lit toutes les fenêtres visibles, sauf les applications de la liste ci-dessus. Les images sont lues sur ton Mac puis oubliées, jamais enregistrées. Il ignore les mots de passe, les banques, les paiements et la navigation privée. Si ton cerveau est Claude ou Gemini, le texte de la fenêtre lui est envoyé seulement quand tu acceptes son aide ou que tu la demandes.</p>
+ <p>Quand tu lui demandes de l’aide, il lit toutes les fenêtres visibles, sauf les applications de la liste ci-dessus. Les images sont lues sur ton Mac puis oubliées, jamais enregistrées. Il ignore les mots de passe, les banques, les paiements et la navigation privée. Si tu allumes « Trouver mes codes », il lit aussi les pages de connexion, sur ce Mac seulement, juste pour voir qu’un code est demandé. Ces pages et ces codes ne vont à aucun cerveau et ne sont pas gardés. Les codes des banques sont toujours refusés. Si ton cerveau est Claude ou Gemini, le texte de la fenêtre lui est envoyé seulement quand tu acceptes son aide ou que tu la demandes.</p>
  <p>À tout moment : « Jarvis, aide-moi » ou « Jarvis, fais-le à ma place ». ⌥ Espace l’arrête net.</p>
 </section>
 
@@ -351,13 +430,13 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
 </section>
 
 <section id="p-maison" hidden>
- <header class="titre" data-teinte="maison"><svg aria-hidden="true"><use href="#i-maison"/></svg><div><h1>Maison</h1><p>Ton imprimante, tes lampes et tes phrases.</p></div></header>
- <h2>Imprimante 3D</h2>
+ <header class="titre" data-teinte="maison"><svg aria-hidden="true"><use href="#i-maison"/></svg><div><h1>Maison</h1><p>Tes phrases, tes lampes et tes appareils.</p></div></header>
+ <div id="blocImprimante"><h2>Imprimante 3D</h2>
  <div class="groupe">
   <div class="ligne"><span>Creality K1, K1C, K1 Max<small id="imprimanteEtat"></small></span><button class="primary" id="trouverImprimante">Trouver mon imprimante</button></div>
   <label class="ligne"><span>Son adresse<small>Remplie toute seule. Si ta box la change, clique encore sur « Trouver »</small></span><input type="text" data-cle="imprimante" maxlength="60" placeholder="192.168.1.50" spellcheck="false"></label>
  </div>
- <p>Elle te prévient quand une impression est finie, en pause, arrêtée ou en erreur. Elle pose seulement des questions à l’imprimante, sur ton Wi-Fi.</p>
+ <p>Elle te prévient quand une impression est finie, en pause, arrêtée ou en erreur. Elle pose seulement des questions à l’imprimante, sur ton Wi-Fi.</p></div>
  <h2>Tes phrases</h2>
  <p>Associe une phrase à un raccourci de l’app Raccourcis d’Apple. C’est le plus simple pour les appareils de l’app Maison.</p>
  <div class="groupe"><div id="appareils"></div>
@@ -402,7 +481,8 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
    1. La scène : qui est où, qui parle à qui. Elle se teste sans écran.  2. Le dessin.  3. Le bureau : les deux ensemble. */
 (function(root){
 /* Le monde est fait de carreaux : u vers la droite et le bas, v vers la gauche et le bas. */
-const A=10,RU=7,RV=6,CO=2,NU=4*RU+3*CO,NV=3*RV+2*CO,BORD=1.3,JV=13,FOND=NV+CO+JV,HAUT=46,LARGE=(NU+FOND+BORD*2)*A+6;
+const A=10,RU=7,RV=6,CO=2,NU=4*RU+3*CO,BORD=1.3,JV=13,HAUT=46;
+let RANGS=3,NV=3*RV+2*CO,FOND=NV+CO+JV,LARGE=(NU+FOND+BORD*2)*A+6;   // trois rangées de pièces ; cinq au plus, dans un grand bureau (voir mesurer)
 const CASES={chercheurs:[0,0,205],createurs:[1,0,320],reseaux:[2,0,28],codeurs:[3,0,150],videastes:[0,1,275],testeurs:[3,1,55],robot3d:[0,2,8],courrier:[1,2,188],chineurs:[2,2,95],gardiens:[3,2,240]};
 const CHEF={id:'chef',nom:'Le grand chef',u:RU+CO,v:RV+CO,nu:RU*2+CO,nv:RV,h:172};
 /* Le jardin, devant le bureau : 34 carreaux sur 13. En haut, le calme (banc, transats, étang, café, radio) ; en bas, la piste, le sport, le ping-pong et le pré.
@@ -415,6 +495,11 @@ const PISTE={u0:JARDIN.u+1.5,u1:JARDIN.u+12.5,v0:JARDIN.v+6.5,v1:JARDIN.v+11.5,e
 const ETANG={u0:16,u1:22,v0:2,v1:5},dansEau=(u,v)=>u>JARDIN.u+ETANG.u0-.2&&u<JARDIN.u+ETANG.u1+.2&&v>JARDIN.v+ETANG.v0&&v<JARDIN.v+ETANG.v1+.2;
 /* Là où le grand chef fait poser ce qu'elles demandent : dans le pré, au milieu de la piste et derrière elle, sur le chemin de personne. */
 const EMPLACEMENTS=[[16.6,12.5],[4.6,10.4],[22.2,12.6],[9.4,10.5],[27.8,12.5],[7,9.5],[33.4,12.6],[2.4,5.6],[19.4,12.5],[11.6,9.5],[25,12.5],[30.6,12.5]].map(([u,v])=>[JARDIN.u+u,JARDIN.v+v]);
+/* Combien de rangées de pièces : le cerveau le dit (etat.rangees). Le jardin et tout ce qu'il contient descendent d'autant. */
+function mesurer(n){
+  const r=Math.max(3,Math.min(5,Math.round(n)||3)),d=(r-RANGS)*(RV+CO);if(!d)return false;
+  RANGS=r;NV+=d;FOND+=d;LARGE+=d*A;JARDIN.v+=d;PISTE.v0+=d;PISTE.v1+=d;for(const p of PLACES)p.v+=d;for(const e of EMPLACEMENTS)e[1]+=d;return true;
+}
 const TOUR=.42,SPORT=['muscle','etire','saute'],ALLURES={marche:1,court:1.9,flane:.55},GESTES={dormir:['dort',''],lire:['assis','livre'],asseoir:['assis',''],danser:['danse',''],boire:['','tasse'],regarder:['','']};
 const CERVEAUX={opus:['Opus 5.6','#ff9e6d','le plus difficile'],sonnet:['Sonnet 5.6','#c9a6ff','le travail courant'],haiku:['Haiku 5.5','#8fe388','le simple et rapide'],ollama:['Ollama','#f1f5f8','reste sur ton Mac'],chatgpt:['ChatGPT','#63d8c5','un autre regard, et le relais']};
 const PROJETS=['#ffd873','#8fb8ff','#ff9ed2','#9be28f'];
@@ -424,20 +509,21 @@ const court=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s
 /* ---------- 1. la scène ---------- */
 /* vie : celles qui n'ont pas de mission vont où elles ont décidé d'aller. */
 function creerScene({calme=false,dit=()=>{},vie=false}={}){
-  let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false;
+  let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false,libres=[];
   const chef={id:'chef',chef:true,k:3,nom:CHEF.nom,h:CHEF.h,salle:CHEF,su:CHEF.u+8,sv:CHEF.v+4};poser(chef);gens.push(chef);
   const qui=id=>gens.find(x=>x.id===id);
   function poser(q){Object.assign(q,{u:q.su,v:q.sv,dir:1,chemin:[],ici:q.salle,dehors:false,chez:'',bulle:'',fin:0,occupe:null,libreA:0,tient:'',pas:0,etat:'',quoi:'',cerveau:'',couleur:'',look:null,couple:'',place:null,visite:null,tour:0,pose:'',allee:null,quitte:false,nomme:'',voeu:null,cleV:'',fait:true,arrivee:false,vite:1})}
   function installer(groupes){
     for(const g of groupes){
-      const c=CASES[g.id];if(!c||salles.some(s=>s.id===g.id))continue;
+      const c=Array.isArray(g.place)?[...g.place,Number.isFinite(g.h)?g.h:200]:CASES[g.id];if(!c||salles.some(s=>s.id===g.id))continue;
       const s={id:g.id,nom:g.nom,u:c[0]*(RU+CO),v:c[1]*(RV+CO),nu:RU,nv:RV,h:c[2]};salles.push(s);
-      g.membres.slice(0,3).forEach((x,k)=>{const q={id:x.cle,k,nom:x.nom,h0:c[2],h:c[2],salle:s,su:s.u+1.35+k*2.2,sv:s.v+4};poser(q);gens.push(q)});
+      const quatre=g.membres.length>3;g.membres.slice(0,4).forEach((x,k)=>{const q={id:x.cle,k,nom:x.nom,h0:c[2],h:c[2],salle:s,su:s.u+(quatre?.95+k*1.75:1.35+k*2.2),sv:s.v+4};poser(q);gens.push(q)});
     }
   }
   /* L'état réel de l'équipe, tel que le cerveau l'envoie. */
   function recevoir(e){
     if(!e||!Array.isArray(e.groupes))return;
+    if(!salles.length&&e.rangees){mesurer(e.rangees);tracer()}if(Array.isArray(e.vides))libres=e.vides;
     if(salles.length<e.groupes.length)installer(e.groupes);
     couleurs=new Map((e.projets||[]).filter(p=>p.etat==='plan'||p.etat==='travail').slice().reverse().map((p,i)=>[p.id,PROJETS[i%PROJETS.length]]));
     for(const x of e.groupes.flatMap(g=>g.membres)){const q=qui(x.cle);if(q)Object.assign(q,{etat:x.etat,quoi:x.quoi,cerveau:x.cerveau,couleur:x.etat==='travaille'?couleurs.get(x.projet)||'#8fb8ff':x.etat==='libre'?'#f1f5f8':'',look:x.look||null,couple:x.couple||'',nomme:x.prenom||'',h:x.look&&Number.isFinite(x.look.teinte)?x.look.teinte:q.h0})}
@@ -455,12 +541,13 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   /* Le chemin sort par le devant de la pièce, suit les couloirs, et ne traverse jamais une autre pièce. Il part de l'endroit exact où elle est :
      elle peut donc changer d'avis en route. e : le côté par où on s'assoit ou se relève.
      allee : la ligne droite par où elle est entrée au jardin. Elle ressort par là, et ses visites passent par là : jamais à travers l'étang. */
-  const LIGNES=[RV+.9,RV*2+CO+.9,NV+.9],COULOIRS=[-.9,RU+1,RU*3+CO*2+1,NU+.7],devant=s=>s===JARDIN?NV+.9:s.v+RV+.9,pres=(a,b)=>Math.abs(a-b)<.02;
+  const LIGNES=[],tracer=()=>{LIGNES.length=0;for(let r=0;r<RANGS;r++)LIGNES.push(r*(RV+CO)+RV+.9)};tracer();
+  const COULOIRS=[-.9,RU+1,RU*3+CO*2+1,NU+.7],devant=s=>s===JARDIN?NV+.9:s.v+RV+.9,pres=(a,b)=>Math.abs(a-b)<.02;
   const autour=q=>[...salles,CHEF,JARDIN].find(x=>q.u>x.u-.02&&q.u<x.u+x.nu+.02&&q.v>x.v-.02&&q.v<x.v+x.nv+.02);
   function sortie(q,la=autour(q)){
     const l=[];let u=q.u,f=LIGNES.find(x=>pres(x,q.v));
     if(la){if(la===JARDIN&&q.quitte){u=PISTE.entree;l.push([u,q.v])}else if(la===JARDIN){f=devant(la);u=q.chemin.find(p=>pres(p[1],f))?.[0]??q.allee??u;if(!pres(u,q.u))l.push([u,q.v])}f=devant(la);l.push([u,f])}
-    else if(f===undefined){if(COULOIRS.some(x=>pres(x,u)))return {u,f:q.v,l,couloir:true};f=LIGNES.find(x=>x>=q.v)??LIGNES[2];l.push([u,f])}
+    else if(f===undefined){if(COULOIRS.some(x=>pres(x,u)))return {u,f:q.v,l,couloir:true};f=LIGNES.find(x=>x>=q.v)??LIGNES.at(-1);l.push([u,f])}
     return {u,f,l,couloir:false};
   }
   function route(q,U,V,s,e){
@@ -504,7 +591,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
     if(q.dehors)return;
     if(!q.fait&&q.voeu)return void(file.some(p=>p.de===q.id||p.a===q.id)||suivre(q));
     if(q.chemin.length)return;
-    if(q.tour){q.chemin=[[COULOIRS[0],LIGNES[0]],[COULOIRS[3],LIGNES[0]],[COULOIRS[3],LIGNES[2]],[COULOIRS[0],LIGNES[2]]];return}
+    if(q.tour){q.chemin=[[COULOIRS[0],LIGNES[0]],[COULOIRS[3],LIGNES[0]],[COULOIRS[3],LIGNES.at(-1)],[COULOIRS[0],LIGNES.at(-1)]];return}
     if(q.voeu&&!q.arrivee)installee(q);
     // Sur la piste, elle court, tour après tour. Si quelqu'un vient lui parler, elle finit son tour et l'attend.
     if(coureuse(q)&&!calme&&!file.some(p=>p.de===q.id||p.a===q.id)){const {u0,u1,v0,v1}=PISTE;q.vite=(ALLURES[q.voeu?.allure]||1)*TOUR;q.chemin=[[u1,v0],[u1,v1],[u0,v1],[u0,v0],[q.place.u,q.place.v]]}
@@ -549,7 +636,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   }
   /* La fenêtre était cachée : on ne rejoue pas le passé, tout le monde est à sa place. */
   function sauter(){while(file.length)dit(file.shift());for(const q of gens){if(q.occupe&&q.occupe.phase==='marche'&&q.occupe.de===q.id)dit(q.occupe);q.occupe=null;q.bulle='';debout(q);q.allee=null;q.dehors=false;q.chez='';q.chemin=[];q.quitte=false;q.u=q.su;q.v=q.sv;q.ici=q.salle}if(repos)poserToutes()}
-  return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
+  return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,vides:()=>libres,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
 }
 
 /* ---------- 2. le dessin : tout est petit, puis agrandi sans lisser ---------- */
@@ -705,6 +792,7 @@ function creerDessin(toile,scene){
     boite(g,X(JARDIN.u+21.2,JARDIN.v+9.1),Y(JARDIN.u+21.2,JARDIN.v+9.1),17,11,1,'#6ea8ff','#4a7fd1','#3d6cb5');
     for(let i=0;i<130;i++){const u=i*37%340/10,v=.3+i*53%125/10;if(u>14.8&&u<23.2&&v>1.8&&v<6.2||u<13.2&&v>5.8&&v<12.2&&!(u>2.2&&u<11.6&&v>7.2&&v<10.6))continue;const x=X(u,JARDIN.v+v),y=Y(u,JARDIN.v+v);g.fillStyle=i%5?T(112,34,44):['#ffd873','#ff9ed2','#ffffff'][i%3];g.fillRect(x,y,1,2);g.fillRect(x+2,y+1,1,1)}
     for(const s of toutes())for(let u=0;u<s.nu;u++)for(let v=0;v<s.nv;v++)carreau(g,s.u+u,s.v+v,T(teinte(s),30,(u+v)%2?39:35));
+    for(const [a,b] of scene.vides())for(let u=0;u<RU;u++)for(let v=0;v<RV;v++)carreau(g,a*(RU+CO)+u,b*(RV+CO)+v,(u+v)%2?'#7a6a58':'#726250');   // une place libre pour un futur groupe : du parquet et des plantes
   }
   function placer(large){   // petite fenêtre : on réduit, pour voir tout le jardin sans rien couper
     P=Math.min(3,root.devicePixelRatio||1);L=Math.max(560,large);const brut=L*P/LARGE;F=brut>=3?Math.floor(brut):Math.max(.5,Math.floor(brut*8)/8);LW=Math.ceil(L*P/F);LH=HAUT+Math.ceil((NU+FOND+BORD*2)*A/2)+14;
@@ -713,8 +801,9 @@ function creerDessin(toile,scene){
   const police=(gras,t)=>gras+' '+t+'px ui-monospace,Menlo,monospace';
   function cadre(x,y,w,h,fond,bord){const u=3;c.fillStyle=bord;c.fillRect(x+u,y-u,w-2*u,h+2*u);c.fillRect(x-u,y+u,w+2*u,h-2*u);c.fillRect(x,y,w,h);c.fillStyle=fond;c.fillRect(x+u,y,w-2*u,h);c.fillRect(x,y+u,w,h-2*u)}
   function enseigne(s,Z){
-    c.save();c.transform(1,.5,0,1,X(s.u,s.v)*Z,Y(s.u,s.v)*Z);let t=14;c.font=police(700,t);const w=s.nu*A*Z-10;while(c.measureText(s.nom).width>w&&t>7){t-=.5;c.font=police(700,t)}
-    c.fillStyle='#fff';c.fillText(s.nom,6,-6.2*Z);c.restore();
+    c.save();c.transform(1,.5,0,1,X(s.u,s.v)*Z,Y(s.u,s.v)*Z);let t=14;c.font=police(700,t);const w=s.nu*A*Z-10;while(c.measureText(s.nom).width>w&&t>6){t-=.5;c.font=police(700,t)}
+    let nom=s.nom;while(c.measureText(nom).width>w+5&&/ /.test(nom))nom=nom.replace(/(?: (?:de|du|des|et|la|le|à))? [^ ]*$/,'');   // un nom trop long pour le mur : ses premiers mots
+    c.fillStyle='#fff';c.fillText(nom,6,-6.2*Z);c.restore();
   }
   function bulle(q,Z){
     const nom=q.nomme||q.nom;c.font=police(600,12.5);const l=[nom];let m='';for(const w of q.bulle.split(' ')){const s=m?m+' '+w:w;if(c.measureText(s).width>200&&m){l.push(m);m=w}else m=s}l.push(m);
@@ -732,6 +821,7 @@ function creerDessin(toile,scene){
       for(let u=0;u<s.nu;u++)ajoute(s.u+u+s.v-.1,()=>d.drawImage(mur(teinte(s),vif),X(s.u+u+1,s.v)-A,Y(s.u+u+1,s.v)-34));
       ajoute(s.u+s.v+s.nv,()=>d.drawImage(plante(),X(s.u+.5,s.v+s.nv-.5)-15,Y(s.u+.5,s.v+s.nv-.5)-32));
     }
+    for(const [a,b] of scene.vides())for(const [u,v] of [[.5,.5],[RU-.5,.5],[.5,RV-.5],[RU-.5,RV-.5]]){const x=a*(RU+CO)+u,y=b*(RV+CO)+v;ajoute(x+y,()=>d.drawImage(plante(),X(x,y)-15,Y(x,y)-32))}
     for(const q of gens){
       const act=q.chef||q.etat&&!q.dehors,u=q.su+(q.chef?.9:.7),v=q.sv-1.55,objet=q.look?.objet||'';
       ajoute(u+v-.3,()=>{const x=X(u,v),y=Y(u,v);d.drawImage(bureau(q.chef?'#6dedda':act?q.couleur:'',!!q.chef,objet),x-40,y-47);if(act&&q.etat==='travaille'&&!q.chef){d.fillStyle='rgba(10,20,30,.62)';for(let i=0;i<3;i++){const n=2+((t/240+i*3+q.su)|0)%5;for(let k=0;k<n;k++)d.fillRect(x-8+k,y-17-((8-k)>>1)+i*2,1,1)}}});
@@ -773,11 +863,11 @@ function creerBureau(toile,{calme=false,choisir=()=>{},dit=()=>{},visible=()=>tr
   requestAnimationFrame(image);
   return {recevoir:e=>scene.recevoir(e),choisir:s=>{choisi=s},portrait:dessin.portrait,scene};
 }
-const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,ETANG,EMPLACEMENTS,GESTES,taille:{RU,RV,CO,NU,NV,FOND}};
+const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,ETANG,EMPLACEMENTS,GESTES,mesurer,get taille(){return {RU,RV,CO,NU,NV,FOND}}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Bureau=api;
 })(globalThis);
 </script>
-<script>globalThis.AJOUTS_EXEMPLE={"skills":[{"id":"exemple1","nom":"Films de voiture","dit":"Quand je demande une voiture ou une course","groupes":["videastes"],"oui":true,"taille":76}],"connecteurs":[{"id":"exemple2","nom":"Context7","url":"https://mcp.context7.com/mcp","hote":"mcp.context7.com","cle":false,"oui":true,"groupes":["codeurs","videastes"],"outils":[{"nom":"resolve-library-id","dit":"Trouve le bon mode d’emploi.","sorte":"lecture","oui":true},{"nom":"query-docs","dit":"Lit une partie du mode d’emploi.","sorte":"lecture","oui":true}]}],"equipes":[{"id":"chercheurs","nom":"Chercheurs","skills":true,"connecteurs":false},{"id":"createurs","nom":"Créateurs","skills":true,"connecteurs":true},{"id":"reseaux","nom":"Réseaux sociaux","skills":true,"connecteurs":true},{"id":"codeurs","nom":"Codeurs","skills":true,"connecteurs":true},{"id":"videastes","nom":"Vidéastes","skills":true,"connecteurs":true},{"id":"testeurs","nom":"Testeurs","skills":true,"connecteurs":false},{"id":"robot3d","nom":"Robot et 3D","skills":true,"connecteurs":true}]};globalThis.REGLAGES_EXEMPLE={"chercheurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"internet","nom":"Internet","dit":"Trouve des pages, les ouvre et les lit. Sans ton navigateur ni tes comptes","oui":true,"fixe":true}],"savoirs":[{"id":"sources","nom":"Choisir ses sources","dit":"Le site officiel d’abord","oui":true},{"id":"dates","nom":"Vérifier les dates","dit":"Dit de quand date chaque information","oui":true}],"consigne":""},"createurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"recit","nom":"Raconter une histoire","dit":"Un héros, un obstacle, une vraie fin","oui":true},{"id":"page","nom":"Faire une belle page","dit":"Une idée par écran, beaucoup d’air","oui":true}],"consigne":""},"reseaux":{"travail":"ensemble","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"images","nom":"Images prêtes à poster","dit":"Enregistre chaque image en PNG, à la bonne taille","oui":true,"fixe":false},{"id":"canva","nom":"Canva","dit":"Un bouton ouvre Canva et te montre les images à glisser dedans. JARVIS n’entre pas dans ton compte Canva","oui":true,"fixe":false},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"accroche","nom":"Une première ligne qui arrête","dit":"Dix mots au plus","oui":true},{"id":"adapter","nom":"Un texte par réseau","dit":"TikTok, Instagram et YouTube ne se lisent pas pareil","oui":true},{"id":"honnete","nom":"Rien d’inventé","dit":"Pas de faux chiffre ni de fausse promesse","oui":true}],"consigne":""},"codeurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"python","nom":"Atelier Python","dit":"Lance vraiment ses programmes, dans une bulle fermée","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"jeu","nom":"Un jeu amusant","dit":"On comprend en trois secondes","oui":true},{"id":"solide","nom":"Un programme solide","dit":"Ne plante pas et explique ses erreurs","oui":true}],"consigne":""},"videastes":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"blender","nom":"Blender","dit":"Construit et tourne de vrais petits films en 3D","oui":true,"fixe":false},{"id":"regarder","nom":"Regarder une vidéo","dit":"Quand tu dis « analyse cette vidéo »","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"cinema","nom":"Une image de cinéma","dit":"Voiture, objet, espace, ville la nuit : comme une vraie vidéo","oui":true},{"id":"accroche","nom":"Accrocher tout de suite","dit":"La première seconde compte le plus","oui":true},{"id":"diriger","nom":"Diriger chaque plan","dit":"Qui bouge, d’où à où, à quelle seconde","oui":true},{"id":"lisible","nom":"Des textes qu’on a le temps de lire","dit":"Sept mots au plus à l’écran","oui":true}],"consigne":""},"testeurs":{"travail":"separe","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"yeux","nom":"Leurs yeux","dit":"Regardent les photos de la page ou du film","oui":true,"fixe":true},{"id":"python","nom":"Atelier Python","dit":"Essaient vraiment les programmes","oui":true,"fixe":true}],"savoirs":[{"id":"debutant","nom":"Tester comme un débutant","dit":"Où cliquer en premier ? Et si on se trompe ?","oui":true}],"consigne":""},"robot3d":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"mblock","nom":"mBlock","dit":"Fabrique de vrais blocs pour ton mBot2","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"prudent","nom":"Un robot prudent","dit":"Commence lentement, s’arrête tout seul","oui":true},{"id":"imprimable","nom":"Un objet facile à imprimer","dit":"Une face plate, pas de grande pente","oui":true}],"consigne":""},"courrier":{"travail":"","modes":[],"outils":[{"id":"mail","nom":"Mail","dit":"Trie les mails non lus et prépare des réponses","oui":true,"fixe":true},{"id":"calendrier","nom":"Calendrier","dit":"Lit ton emploi du temps et te prévient avant","oui":true,"fixe":true},{"id":"messages","nom":"Messages et WhatsApp","dit":"Prépare des réponses. Rien ne part sans ton oui","oui":true,"fixe":true}],"savoirs":[],"consigne":null},"chineurs":{"travail":"","modes":[],"outils":[{"id":"leboncoin","nom":"Leboncoin","dit":"Lit tes alertes reçues par mail. N’achète rien, n’écrit à personne","oui":true,"fixe":true}],"savoirs":[],"consigne":null},"gardiens":{"travail":"","modes":[],"outils":[{"id":"dossiers","nom":"Téléchargements","dit":"Range par type, et sait revenir en arrière","oui":true,"fixe":true},{"id":"mac","nom":"État du Mac","dit":"La place et la batterie","oui":true,"fixe":true},{"id":"creality","nom":"Imprimante 3D","dit":"Suit l’impression en cours","oui":true,"fixe":true}],"savoirs":[],"consigne":null}}</script>
+<script>globalThis.BUREAU_EXEMPLE={"rangees":3,"vides":[],"bureau":{"modele":"creation","max":18,"membresMax":4,"change":false,"modeles":[{"id":"creation","nom":"Création","dit":"Jeux, films, réseaux sociaux, robot et 3D, bonnes affaires.","n":10},{"id":"maths","nom":"Maths et direction","dit":"Prof de maths, concours de chef d’établissement, famille et temps pour soi.","n":15},{"id":"techno","nom":"Technologie et direction","dit":"Prof de technologie, concours de chef d’établissement, famille et temps pour soi.","n":16}],"retires":[],"attend":false,"neufs":[{"id":"chercheurs","nom":"Chercheurs","role":"Cherchent sur Internet et vérifient.","perso":false,"socle":true,"grandir":true,"membres":[{"cle":"chercheur","nom":"Fouineuse","role":"trouve les pages"},{"cle":"chercheur2","nom":"Lecteur","role":"lit et résume"},{"cle":"chercheur3","nom":"Vérificateur","role":"compare les sources"}]},{"id":"createurs","nom":"Créateurs","role":"Inventent les histoires, les pages et les idées.","perso":false,"socle":true,"grandir":true,"membres":[{"cle":"createur","nom":"Scénariste","role":"écrit les scènes"},{"cle":"createur2","nom":"Dialoguiste","role":"fait parler les héros"},{"cle":"createur3","nom":"Dessinatrice","role":"imagine les décors"}]},{"id":"reseaux","nom":"Réseaux sociaux","role":"Préparent tes publications : les images et les textes. C’est toi qui publies.","perso":false,"socle":false,"grandir":true,"membres":[{"cle":"reseau","nom":"Graphiste","role":"fait les images"},{"cle":"reseau2","nom":"Rédacteur","role":"écrit les textes"},{"cle":"reseau3","nom":"Stratège","role":"choisit le format et le moment"}]},{"id":"codeurs","nom":"Codeurs","role":"Écrivent les programmes et réparent.","perso":false,"socle":false,"grandir":true,"membres":[{"cle":"codeur","nom":"Architecte","role":"prépare et code"},{"cle":"codeur2","nom":"Programmeuse","role":"écrit le code"},{"cle":"codeur3","nom":"Réparateur","role":"corrige les erreurs"}]},{"id":"videastes","nom":"Vidéastes","role":"Regardent les vidéos, préparent les montages et tournent les films en 3D avec Blender.","perso":false,"socle":false,"grandir":true,"membres":[{"cle":"videaste","nom":"Spectateur","role":"regarde avec toi"},{"cle":"videaste2","nom":"Monteuse","role":"prépare le montage"},{"cle":"videaste3","nom":"Preneur de son","role":"s’occupe des voix"}]},{"id":"testeurs","nom":"Testeurs","role":"Essaient tout avant toi. Rien n’est donné sans leur avis.","perso":false,"socle":true,"grandir":true,"membres":[{"cle":"testeur","nom":"Essayeur","role":"lance le travail"},{"cle":"testeur2","nom":"Critique","role":"dit ce qui cloche"},{"cle":"testeur3","nom":"Contrôleuse","role":"donne le feu vert"}]},{"id":"robot3d","nom":"Robot et 3D","role":"S’occupent du mBot2 et des objets à imprimer.","perso":false,"socle":false,"grandir":true,"membres":[{"cle":"roboticien","nom":"Pilote","role":"programme le robot"},{"cle":"roboticien2","nom":"Assembleuse","role":"fait les blocs mBlock"},{"cle":"roboticien3","nom":"Imprimeur","role":"prépare les objets 3D"}]},{"id":"courrier","nom":"Courrier et agenda","role":"Trient les mails et suivent ton emploi du temps.","perso":false,"socle":false,"grandir":false,"membres":[{"cle":"facteur","nom":"Facteur","role":"trie les mails"},{"cle":"agenda","nom":"Secrétaire","role":"suit ton emploi du temps"},{"cle":"messages","nom":"Messager","role":"surveille tes messages"}]},{"id":"chineurs","nom":"Chineurs","role":"Repèrent les bonnes affaires.","perso":false,"socle":false,"grandir":false,"membres":[{"cle":"chineur","nom":"Dénicheuse","role":"lit tes alertes"},{"cle":"chineur2","nom":"Expert","role":"connaît les prix"},{"cle":"chineur3","nom":"Méfiant","role":"repère les arnaques"}]},{"id":"gardiens","nom":"Gardiens du Mac","role":"Rangent et surveillent.","perso":false,"socle":false,"grandir":false,"membres":[{"cle":"rangeur","nom":"Rangeur","role":"trie les téléchargements"},{"cle":"gardien","nom":"Veilleur","role":"surveille la place et la batterie"},{"cle":"imprimante","nom":"Vigile","role":"surveille ton imprimante 3D"}]}]},"groupes":[{"id":"chercheurs","agent":"chercheur","nom":"Chercheurs","role":"Cherchent sur Internet et vérifient.","place":[0,0],"h":205,"exemples":[],"membres":[{"cle":"chercheur","nom":"Fouineuse","role":"trouve les pages"},{"cle":"chercheur2","nom":"Lecteur","role":"lit et résume"},{"cle":"chercheur3","nom":"Vérificateur","role":"compare les sources"}]},{"id":"createurs","agent":"createur","nom":"Créateurs","role":"Inventent les histoires, les pages et les idées.","place":[1,0],"h":320,"exemples":[],"membres":[{"cle":"createur","nom":"Scénariste","role":"écrit les scènes"},{"cle":"createur2","nom":"Dialoguiste","role":"fait parler les héros"},{"cle":"createur3","nom":"Dessinatrice","role":"imagine les décors"}]},{"id":"reseaux","agent":"reseau","nom":"Réseaux sociaux","role":"Préparent tes publications : les images et les textes. C’est toi qui publies.","place":[2,0],"h":28,"exemples":[],"membres":[{"cle":"reseau","nom":"Graphiste","role":"fait les images"},{"cle":"reseau2","nom":"Rédacteur","role":"écrit les textes"},{"cle":"reseau3","nom":"Stratège","role":"choisit le format et le moment"}]},{"id":"codeurs","agent":"codeur","nom":"Codeurs","role":"Écrivent les programmes et réparent.","place":[3,0],"h":150,"exemples":[],"membres":[{"cle":"codeur","nom":"Architecte","role":"prépare et code"},{"cle":"codeur2","nom":"Programmeuse","role":"écrit le code"},{"cle":"codeur3","nom":"Réparateur","role":"corrige les erreurs"}]},{"id":"videastes","agent":"videaste","nom":"Vidéastes","role":"Regardent les vidéos, préparent les montages et tournent les films en 3D avec Blender.","place":[0,1],"h":275,"exemples":[],"membres":[{"cle":"videaste","nom":"Spectateur","role":"regarde avec toi"},{"cle":"videaste2","nom":"Monteuse","role":"prépare le montage"},{"cle":"videaste3","nom":"Preneur de son","role":"s’occupe des voix"}]},{"id":"testeurs","agent":"testeur","nom":"Testeurs","role":"Essaient tout avant toi. Rien n’est donné sans leur avis.","place":[3,1],"h":55,"exemples":[],"membres":[{"cle":"testeur","nom":"Essayeur","role":"lance le travail"},{"cle":"testeur2","nom":"Critique","role":"dit ce qui cloche"},{"cle":"testeur3","nom":"Contrôleuse","role":"donne le feu vert"}]},{"id":"robot3d","agent":"roboticien","nom":"Robot et 3D","role":"S’occupent du mBot2 et des objets à imprimer.","place":[0,2],"h":8,"exemples":[],"membres":[{"cle":"roboticien","nom":"Pilote","role":"programme le robot"},{"cle":"roboticien2","nom":"Assembleuse","role":"fait les blocs mBlock"},{"cle":"roboticien3","nom":"Imprimeur","role":"prépare les objets 3D"}]},{"id":"courrier","agent":"facteur","nom":"Courrier et agenda","role":"Trient les mails et suivent ton emploi du temps.","place":[1,2],"h":188,"exemples":[],"membres":[{"cle":"facteur","nom":"Facteur","role":"trie les mails"},{"cle":"agenda","nom":"Secrétaire","role":"suit ton emploi du temps"},{"cle":"messages","nom":"Messager","role":"surveille tes messages"}]},{"id":"chineurs","agent":"chineur","nom":"Chineurs","role":"Repèrent les bonnes affaires.","place":[2,2],"h":95,"exemples":[],"membres":[{"cle":"chineur","nom":"Dénicheuse","role":"lit tes alertes"},{"cle":"chineur2","nom":"Expert","role":"connaît les prix"},{"cle":"chineur3","nom":"Méfiant","role":"repère les arnaques"}]},{"id":"gardiens","agent":"gardien","nom":"Gardiens du Mac","role":"Rangent et surveillent.","place":[3,2],"h":240,"exemples":[],"membres":[{"cle":"rangeur","nom":"Rangeur","role":"trie les téléchargements"},{"cle":"gardien","nom":"Veilleur","role":"surveille la place et la batterie"},{"cle":"imprimante","nom":"Vigile","role":"surveille ton imprimante 3D"}]}]};globalThis.AJOUTS_EXEMPLE={"skills":[{"id":"exemple1","nom":"Films de voiture","dit":"Quand je demande une voiture ou une course","groupes":["videastes"],"oui":true,"taille":76}],"connecteurs":[{"id":"exemple2","nom":"Context7","url":"https://mcp.context7.com/mcp","hote":"mcp.context7.com","cle":false,"oui":true,"groupes":["codeurs"],"outils":[{"nom":"resolve-library-id","dit":"Trouve le bon mode d’emploi.","sorte":"lecture","oui":true},{"nom":"query-docs","dit":"Lit une partie du mode d’emploi.","sorte":"lecture","oui":true}]},{"id":"exemple3","nom":"Google","genre":"site","cat":"google","cherche":true,"url":"https://www.google.com/search?hl=fr&q={recherche}","hote":"www.google.com","cle":false,"oui":true,"groupes":["chercheurs"],"outils":[{"nom":"chercher","dit":"Cherche sur Google et rend ce qui est écrit sur la page de résultats.","sorte":"lecture","oui":true}]},{"id":"exemple4","nom":"Wikipédia","genre":"site","cat":"wikipedia","cherche":true,"url":"https://fr.wikipedia.org/w/index.php?ns0=1&search={recherche}","hote":"fr.wikipedia.org","cle":false,"oui":true,"groupes":["chercheurs"],"outils":[{"nom":"chercher","dit":"Cherche sur Wikipédia et rend ce qui est écrit sur la page de résultats.","sorte":"lecture","oui":true}]}],"catalogue":[{"id":"google","nom":"Google","dit":"Le moteur le plus complet. La première fois, ouvre leur navigateur et réponds toi-même à sa question sur les cookies","moteur":true,"mcp":false,"url":"https://www.google.com/search?hl=fr&q={recherche}","pour":["chercheurs"],"compte":"google","cid":"exemple3"},{"id":"perplexity","nom":"Perplexity","dit":"Une réponse déjà rédigée, avec ses sources. JARVIS va lire les sources","moteur":true,"mcp":false,"url":"https://www.perplexity.ai/search?q={recherche}","pour":["chercheurs"],"compte":"","cid":""},{"id":"duckduckgo","nom":"DuckDuckGo","dit":"Un moteur qui ne te suit pas. Marche tout de suite","moteur":true,"mcp":false,"url":"https://duckduckgo.com/?kl=fr-fr&q={recherche}","pour":["chercheurs"],"compte":"","cid":""},{"id":"qwant","nom":"Qwant","dit":"Le moteur français. Marche tout de suite","moteur":true,"mcp":false,"url":"https://www.qwant.com/?t=web&q={recherche}","pour":["chercheurs"],"compte":"","cid":""},{"id":"ecosia","nom":"Ecosia","dit":"Le moteur qui plante des arbres. Marche tout de suite","moteur":true,"mcp":false,"url":"https://www.ecosia.org/search?method=index&q={recherche}","pour":["chercheurs"],"compte":"","cid":""},{"id":"wikipedia","nom":"Wikipédia","dit":"L’encyclopédie, en français","moteur":true,"mcp":false,"url":"https://fr.wikipedia.org/w/index.php?ns0=1&search={recherche}","pour":["chercheurs","createurs"],"compte":"","cid":"exemple4"},{"id":"youtube","nom":"YouTube","dit":"Voir ce qui marche : les titres, les vues, les durées","moteur":false,"mcp":false,"url":"https://www.youtube.com/results?search_query={recherche}","pour":["videastes","reseaux","createurs"],"compte":"","cid":""},{"id":"tiktok","nom":"TikTok","dit":"Les vidéos du moment sur un sujet. TikTok demande un compte : connecte-toi dans leur navigateur","moteur":false,"mcp":false,"url":"https://www.tiktok.com/search?q={recherche}","pour":["reseaux","videastes"],"compte":"tiktok","cid":""},{"id":"instagram","nom":"Instagram","dit":"Les publications d’un hashtag. Marche mieux avec un compte","moteur":false,"mcp":false,"url":"https://www.instagram.com/explore/tags/{mot}/","pour":["reseaux","videastes"],"compte":"instagram","cid":""},{"id":"canva","nom":"Modèles Canva","dit":"Des idées de modèles, à regarder. Sans entrer dans ton compte Canva","moteur":false,"mcp":false,"url":"https://www.canva.com/fr_fr/modeles/?query={recherche}","pour":["reseaux","createurs","videastes"],"compte":"","cid":""},{"id":"vinted","nom":"Vinted","dit":"Les objets d’occasion entre particuliers","moteur":false,"mcp":false,"url":"https://www.vinted.fr/catalog?order=newest_first&search_text={recherche}","pour":["chineurs"],"compte":"","cid":""},{"id":"marketplace","nom":"Marketplace","dit":"Les annonces de Facebook. Connecte-toi dans leur navigateur et choisis ta ville, sinon il montre celles d’ailleurs","moteur":false,"mcp":false,"url":"https://www.facebook.com/marketplace/search/?query={recherche}","pour":["chineurs"],"compte":"facebook","cid":""},{"id":"eduscol","nom":"Éduscol","dit":"Le site officiel pour les professeurs : programmes, ressources, dossiers","moteur":false,"mcp":false,"url":"https://eduscol.education.gouv.fr/recherche?keys={recherche}","pour":["chercheurs"],"compte":"","cid":""},{"id":"education","nom":"Éducation nationale","dit":"Le site du ministère : concours, textes, annonces","moteur":false,"mcp":false,"url":"https://www.education.gouv.fr/recherche?query={recherche}","pour":["chercheurs"],"compte":"","cid":""},{"id":"servicepublic","nom":"Service-public","dit":"Les démarches et les droits, expliqués par l’administration","moteur":false,"mcp":false,"url":"https://www.service-public.gouv.fr/particuliers/recherche?keyword={recherche}","pour":["chercheurs"],"compte":"","cid":""},{"id":"geogebra","nom":"GeoGebra","dit":"Des activités de maths toutes prêtes, à regarder","moteur":false,"mcp":false,"url":"https://www.geogebra.org/search/{recherche}","pour":["codeurs"],"compte":"","cid":""},{"id":"vikidia","nom":"Vikidia","dit":"L’encyclopédie écrite simplement, pour les élèves","moteur":false,"mcp":false,"url":"https://fr.vikidia.org/w/index.php?search={recherche}","pour":["createurs"],"compte":"","cid":""},{"id":"marmiton","nom":"Marmiton","dit":"Des recettes de cuisine","moteur":false,"mcp":false,"url":"https://www.marmiton.org/recettes/recherche.aspx?aqt={recherche}","pour":[],"compte":"","cid":""},{"id":"gerbeaud","nom":"Gerbeaud","dit":"Le jardin et le potager, mois par mois","moteur":false,"mcp":false,"url":"https://www.gerbeaud.com/s/?q={recherche}","pour":[],"compte":"","cid":""},{"id":"printables","nom":"Printables","dit":"Des objets à imprimer en 3D, à regarder","moteur":false,"mcp":false,"url":"https://www.printables.com/search/models?q={recherche}","pour":["robot3d"],"compte":"","cid":""},{"id":"context7","nom":"Context7","dit":"Les modes d’emploi à jour, Blender compris","moteur":false,"mcp":true,"url":"https://mcp.context7.com/mcp","pour":["codeurs","videastes"],"compte":"","cid":"exemple2"},{"id":"exa","nom":"Exa","dit":"Chercher sur Internet pendant le travail","moteur":false,"mcp":true,"url":"https://mcp.exa.ai/mcp","pour":["createurs","reseaux"],"compte":"","cid":""},{"id":"deepwiki","nom":"DeepWiki","dit":"Comprendre un projet GitHub","moteur":false,"mcp":true,"url":"https://mcp.deepwiki.com/mcp","pour":["codeurs"],"compte":"","cid":""}],"equipes":[{"id":"chercheurs","nom":"Chercheurs","skills":true,"connecteurs":false,"sites":true},{"id":"createurs","nom":"Créateurs","skills":true,"connecteurs":true,"sites":true},{"id":"reseaux","nom":"Réseaux sociaux","skills":true,"connecteurs":true,"sites":true},{"id":"codeurs","nom":"Codeurs","skills":true,"connecteurs":true,"sites":true},{"id":"videastes","nom":"Vidéastes","skills":true,"connecteurs":true,"sites":true},{"id":"testeurs","nom":"Testeurs","skills":true,"connecteurs":false,"sites":false},{"id":"robot3d","nom":"Robot et 3D","skills":true,"connecteurs":true,"sites":true},{"id":"chineurs","nom":"Chineurs","skills":false,"connecteurs":false,"sites":true}]};globalThis.REGLAGES_EXEMPLE={"chercheurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"internet","nom":"Internet","dit":"Ouvre des pages et les lit. Sans ton navigateur ni tes comptes","oui":true,"fixe":true},{"id":"claude","nom":"La recherche de Claude","dit":"Claude trouve les pages. Tu peux l’éteindre si tu allumes un de leurs moteurs","oui":true,"fixe":false}],"savoirs":[{"id":"sources","nom":"Choisir ses sources","dit":"Le site officiel d’abord","oui":true},{"id":"dates","nom":"Vérifier les dates","dit":"Dit de quand date chaque information","oui":true}],"consigne":""},"createurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"recit","nom":"Raconter une histoire","dit":"Un héros, un obstacle, une vraie fin","oui":true},{"id":"page","nom":"Faire une belle page","dit":"Une idée par écran, beaucoup d’air","oui":true}],"consigne":""},"reseaux":{"travail":"ensemble","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"images","nom":"Images prêtes à poster","dit":"Enregistre chaque image en PNG, à la bonne taille","oui":true,"fixe":false},{"id":"publier","nom":"TikTok et Instagram","dit":"Deux boutons ouvrent la page de publication dans leur navigateur, et te montrent les images. C’est toi qui publies","oui":true,"fixe":false},{"id":"canva","nom":"Canva","dit":"Un bouton ouvre Canva et te montre les images à glisser dedans. JARVIS n’entre pas dans ton compte Canva","oui":true,"fixe":false},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"accroche","nom":"Une première ligne qui arrête","dit":"Dix mots au plus","oui":true},{"id":"adapter","nom":"Un texte par réseau","dit":"TikTok, Instagram et YouTube ne se lisent pas pareil","oui":true},{"id":"honnete","nom":"Rien d’inventé","dit":"Pas de faux chiffre ni de fausse promesse","oui":true}],"consigne":""},"codeurs":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"python","nom":"Atelier Python","dit":"Lance vraiment ses programmes, dans une bulle fermée","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"jeu","nom":"Un jeu amusant","dit":"On comprend en trois secondes","oui":true},{"id":"solide","nom":"Un programme solide","dit":"Ne plante pas et explique ses erreurs","oui":true}],"consigne":""},"videastes":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"blender","nom":"Blender","dit":"Construit et tourne de vrais petits films en 3D","oui":true,"fixe":false},{"id":"regarder","nom":"Regarder une vidéo","dit":"Quand tu dis « analyse cette vidéo »","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"cinema","nom":"Une image de cinéma","dit":"Voiture, objet, espace, ville la nuit : comme une vraie vidéo","oui":true},{"id":"accroche","nom":"Accrocher tout de suite","dit":"La première seconde compte le plus","oui":true},{"id":"diriger","nom":"Diriger chaque plan","dit":"Qui bouge, d’où à où, à quelle seconde","oui":true},{"id":"lisible","nom":"Des textes qu’on a le temps de lire","dit":"Sept mots au plus à l’écran","oui":true}],"consigne":""},"testeurs":{"travail":"separe","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"yeux","nom":"Leurs yeux","dit":"Regardent les photos de la page ou du film","oui":true,"fixe":true},{"id":"python","nom":"Atelier Python","dit":"Essaient vraiment les programmes","oui":true,"fixe":true}],"savoirs":[{"id":"debutant","nom":"Tester comme un débutant","dit":"Où cliquer en premier ? Et si on se trompe ?","oui":true}],"consigne":""},"robot3d":{"travail":"choisir","modes":[{"id":"ensemble","nom":"Ensemble","dit":"Avant de commencer, l’avis des deux autres est demandé, si le travail en cours le permet. Le résultat mélange les trois métiers. Ça coûte deux petites tâches de plus."},{"id":"separe","nom":"Séparément","dit":"Chaque petite IA travaille seule. Les trois peuvent faire trois choses différentes en même temps."},{"id":"choisir","nom":"À leur choix","dit":"Celle qui reçoit le travail décide : seule s’il est petit, à trois s’il est gros. Elle réfléchit avec Ollama, gratuitement. Sans Ollama, elle travaille seule."}],"outils":[{"id":"mblock","nom":"mBlock","dit":"Fabrique de vrais blocs pour ton mBot2","oui":true,"fixe":true},{"id":"yeux","nom":"Ses yeux","dit":"Ouvre sa page dans une fenêtre fermée et la regarde en photo avant de te la donner","oui":true,"fixe":false},{"id":"question","nom":"Demander à un collègue","dit":"Pose une question aux Chercheurs, ou à celui dont il utilise le travail","oui":true,"fixe":false}],"savoirs":[{"id":"prudent","nom":"Un robot prudent","dit":"Commence lentement, s’arrête tout seul","oui":true},{"id":"imprimable","nom":"Un objet facile à imprimer","dit":"Une face plate, pas de grande pente","oui":true}],"consigne":""},"courrier":{"travail":"","modes":[],"outils":[{"id":"mail","nom":"Mail","dit":"Trie les mails non lus et prépare des réponses","oui":true,"fixe":true},{"id":"calendrier","nom":"Calendrier","dit":"Lit ton emploi du temps et te prévient avant","oui":true,"fixe":true},{"id":"messages","nom":"Messages et WhatsApp","dit":"Prépare des réponses. Rien ne part sans ton oui","oui":true,"fixe":true}],"savoirs":[],"consigne":null},"chineurs":{"travail":"","modes":[],"outils":[{"id":"leboncoin","nom":"Leboncoin","dit":"Lit tes alertes reçues par mail, et le site dans leur navigateur. N’achète rien, n’écrit à personne","oui":true,"fixe":true}],"savoirs":[],"consigne":null},"gardiens":{"travail":"","modes":[],"outils":[{"id":"dossiers","nom":"Téléchargements","dit":"Range par type, et sait revenir en arrière","oui":true,"fixe":true},{"id":"mac","nom":"État du Mac","dit":"La place et la batterie","oui":true,"fixe":true},{"id":"creality","nom":"Imprimante 3D","dit":"Suit l’impression en cours","oui":true,"fixe":true}],"savoirs":[],"consigne":null}}</script>
 <script>'use strict';
 const $=id=>document.getElementById(id),tous=s=>document.querySelectorAll(s);
 const natif=window.webkit?.messageHandlers?.mac;
@@ -806,14 +896,20 @@ Object.assign(exemple.equipe,{ensemble:3,ensembleMax:4,libre:true,chef:{quoi:'',
  niveaux:{claude:{cinq:.37,cinqRetour:Date.now()+2*36e5,semaine:.59,semaineRetour:Date.now()+50*36e5},chatgpt:{cinq:.02,cinqRetour:Date.now()+3*36e5,semaine:0,semaineRetour:0}}});exemple.reglages.tempsLibre=exemple.reglages.tempsWeb=exemple.reglages.montrerFini=true;
  const noms='Oscar Lucienne Basile Olympe Simone Violette Marguerite Hector Ninon Gaston Roxane Barnabé Félix Colette Octave Max Edgar Perle Raoul Ulysse Achille Gustave Suzanne Arsène Rosalie Victor Firmin Anatole Igor Casimir'.split(' '),ou=[['etang','regarder','Je compte les poissons'],0,['bureau','lire','Un vieux livre m’attend'],['hamac','dormir','J’ai rêvé trop fort cette nuit'],['banc','lire','Pour relire mes répliques'],['herbe','regarder','La lumière est belle ici'],0,['pingpong','regarder','Je vais gagner'],['collegue','regarder','J’aime ses idées','createur3'],['piste','regarder','Trois tours, et je me sens léger'],0,['cafe','boire','Un café et ça repart'],['hamac','dormir','Le film était long'],['bureau','regarder','Je finis mon idée'],['musique','danser','Cette chanson !'],0,['pingpong','regarder','Je le bats toujours'],['etang','lire','Le calme'],['halteres','regarder','Je soulève plus lourd que mon robot'],['bureau','lire','Mes vis sont bien rangées'],['etang','regarder','Zen'],['cafe','boire','Entre deux lettres'],['bureau','regarder','Je suis bien ici'],['collegue','regarder','Pour lui dire bonjour','chef'],['herbe','danser','J’ai flairé le soleil'],['banc','asseoir','Mes jambes ont tout vu'],['bureau','regarder','Je me méfie du jardin'],['musique','danser','Ça se range en rythme'],['hamac','dormir','D’un œil seulement'],['herbe','regarder','Je veille d’ici']];
  exemple.equipe.groupes.flatMap(g=>g.membres).forEach((x,i)=>{x.prenom=noms[i];const o=ou[i];x.corps=o?{lieu:o[0],geste:o[1],pourquoi:o[2],...(o[3]?{qui:o[3],chez:o[3]==='chef'?'Le grand chef':'Violette'}:{}),allure:'flane',t:ILYA(3),fin:Date.now()+(4+i%9)*6e4}:null;if(x.couple)x.couple=x.couple==='Dessinatrice'?'Violette':'Simone';if(i%3===0)x.envie='J’ai envie de rire un peu avec quelqu’un qui parle lentement.'});
+ if(globalThis.BUREAU_EXEMPLE){   // la forme du bureau et ses groupes : ceux du vrai Cerveau/bureaux.js
+  if(!globalThis.BUREAU_EXEMPLE.groupes.some(g=>g.id==='robot3d'))exemple.reglages.imprimante='';
+  const {groupes,...reste}=globalThis.BUREAU_EXEMPLE,lui=new Map(exemple.equipe.groupes.map(g=>[g.id,g]));Object.assign(exemple.equipe,reste);
+  if(reste.bureau.modele==='creation')for(const g of groupes)Object.assign(lui.get(g.id),{place:g.place,h:g.h,exemples:g.exemples});
+  else{let i=0;Object.assign(exemple.equipe,{projets:[],paroles:[],mur:[],affaires:[],sondage:null,espace:{objets:[],sols:{}},libre:false,ensemble:0,creations:[],groupes:groupes.map(g=>({...g,membres:g.membres.map(x=>M(x.cle,x.nom,x.role,{prenom:noms[i++%noms.length]}))}))})}
+ }
  exemple.equipe.groupes.forEach(g=>{g.reglages=globalThis.REGLAGES_EXEMPLE?.[g.id]});exemple.equipe.ajouts=globalThis.AJOUTS_EXEMPLE;   // Outils/assembler.cjs les prend dans le vrai Cerveau/outils.js et le vrai Cerveau/ajouts.js
- exemple.equipe.mur.forEach(p=>{p.nom=noms[p.qui==='chercheur'?0:4];p.texte=p.texte.replace('Dialoguiste','Simone').replace('Dessinatrice','Violette')});
- exemple.equipe.espace={sols:{robot3d:170},objets:['fontaine','lampadaire','parasol','potager','feu','tente','statue','fleurs','sapin','trampoline','bibliotheque','cabane'].map((quoi,n)=>({quoi,n,par:'Oscar'}))};
- exemple.equipe.sondage={t:ILYA(6),question:'Est-ce que tu t’ennuies ?',fini:true,reponses:[['Gaston','non','Pas du tout, je range mes idées par taille.'],['Violette','peu','Un peu, il manque du bleu dans ma journée.'],['Achille','non','Non, je regarde les couches monter.'],['Félix','oui','Oui ! Donne-moi un film à regarder.']].map(([nom,avis,texte])=>({nom,avis,texte}))}}
+ (exemple.equipe.mur||[]).forEach(p=>{p.nom=noms[p.qui==='chercheur'?0:4];p.texte=p.texte.replace('Dialoguiste','Simone').replace('Dessinatrice','Violette')});
+ if(exemple.equipe.groupes.length===10)exemple.equipe.espace={sols:{robot3d:170},objets:['fontaine','lampadaire','parasol','potager','feu','tente','statue','fleurs','sapin','trampoline','bibliotheque','cabane'].map((quoi,n)=>({quoi,n,par:'Oscar'}))};
+ if(exemple.equipe.groupes.length===10)exemple.equipe.sondage={t:ILYA(6),question:'Est-ce que tu t’ennuies ?',fini:true,reponses:[['Gaston','non','Pas du tout, je range mes idées par taille.'],['Violette','peu','Un peu, il manque du bleu dans ma journée.'],['Achille','non','Non, je regarde les couches monter.'],['Félix','oui','Oui ! Donne-moi un film à regarder.']].map(([nom,avis,texte])=>({nom,avis,texte}))}}
 let etat=exemple,minuterie;
 async function appeler(op,champs={}){
   if(natif)return natif.postMessage({...champs,op});
-  if(op==='etat')return exemple;if(['modeles','raccourcis'].includes(op))return [];
+  if(op==='etat')return exemple;if(op==='equipeComptes')return JSON.stringify([['google','Google','oui'],['tiktok','TikTok','non'],['instagram','Instagram','non'],['facebook','Facebook (Marketplace)','non'],['leboncoin','Leboncoin','']].map(([id,nom,etat])=>({id,nom,etat})));if(['modeles','raccourcis'].includes(op))return [];
   if(op==='regler'){exemple.reglages[champs.cle]=champs.valeur;return true}
   throw Error('Aperçu : cette action marche seulement dans l’application.');
 }
@@ -841,7 +937,8 @@ function page(nom){
   for(const s of tous('main>section'))s.hidden=s.id!=='p-'+nom;
   document.querySelector('main').scrollTop=0;
   if(nom==='equipe'){onglet('direct');peindreEquipe();vue()}
-  if(nom==='ajouts'){ajoutsVus='';peindreAjouts()}
+  if(nom==='ajouts'){ajoutsVus='';peindreAjouts();comptesIA()}
+  selonBureau();if(nom==='apprendre')apprendre();
   if(nom==='cerveau'){modeles();compte()}
   if(nom==='maison')appeler('raccourcis').then(l=>$('lRaccourcis').replaceChildren(...l.map(x=>{const o=el('option');o.value=x;return o}))).catch(()=>{});
 }
@@ -860,6 +957,7 @@ function peindre(){
   $('patienceNote').textContent=String(r.patience.toFixed(1)).replace('.',',')+' seconde'+(r.patience>=2?'s':'');
   $('ligneEcran').hidden=!r.regard||etat.ecran;
   $('regardEtat').textContent=!r.regard?'Arrêté':!etat.ecran?'En attente de ton autorisation':r.cerveau==='aucun'?'Choisis d’abord un cerveau':'Actif, dès que tu utilises ton Mac';
+  $('codeNote').textContent=(r.regard||!r.aideCode?'':'D’abord, allume « Regarder mon écran ». ')+'Un site attend un code ? JARVIS regarde ton dernier mail et te le dit. Il ne le tape jamais à ta place';
   $('ligneClaque').hidden=r.claque!=='commande';$('lignePhrase').hidden=r.accueil!=='voix';
   for(const b of tous('[data-cerveau]'))b.setAttribute('aria-checked',String(b.dataset.cerveau===r.cerveau));
   $('blocOllama').hidden=r.cerveau!=='ollama';$('blocClaude').hidden=r.cerveau!=='claude';$('blocCompte').hidden=r.cerveau!=='compte';$('blocGemini').hidden=r.cerveau!=='gemini';
@@ -919,11 +1017,13 @@ function projets(q){
   }));
 }
 function peindreDires(){
-  const q=etat.equipe,liste=$('dires'),bas=liste.scrollHeight-liste.scrollTop-liste.clientHeight<40,g=new Map((q?.groupes||[]).flatMap(g=>g.membres.map(x=>[x.cle,[x.prenom||x.nom,x.look?.teinte??Bureau.CASES[g.id]?.[2]??200]])));g.set('chef',['Le grand chef',172]);g.set('toi',['Toi',45]);
+  const q=etat.equipe,liste=$('dires'),bas=liste.scrollHeight-liste.scrollTop-liste.clientHeight<40,g=new Map((q?.groupes||[]).flatMap(g=>g.membres.map(x=>[x.cle,[x.prenom||x.nom,x.look?.teinte??couleurDe(g)]])));g.set('chef',['Le grand chef',172]);g.set('toi',['Toi',45]);
   const l=(q?.paroles||[]).filter(p=>dits.has(p.id));
   liste.replaceChildren(...(l.length?l.map(p=>{const n=el('li'),a=g.get(p.de)||['?',200],b=g.get(p.a);n.append(el('time','',new Date(p.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})),teinte(el('b','',a[0]),a[1]),document.createTextNode((b?' à '+b[0]:'')+(p.coupe?', en lui coupant la parole':'')+' : '),el('span','',p.texte));return n}):[el('li','vide','Personne n’a encore parlé. Donne un projet au grand chef, et tu les verras travailler.')]));
   if(bas)liste.scrollTop=liste.scrollHeight;
 }
+/* La couleur d'un groupe : celle que le cerveau donne, sinon celle du dessin. */
+const couleurDe=g=>g?.h??Bureau.CASES[g?.id]?.[2]??200;
 function portraitDe(cle){const c=el('canvas','portrait');c.width=44;c.height=48;c.setAttribute('aria-hidden','true');return salle?.portrait(cle,c)?c:''}
 function dessinDe(l){const c=el('canvas','dessin');c.width=c.height=8;c.setAttribute('aria-hidden','true');Bureau.pixels(c.getContext('2d'),0,0,l);return c}
 const LIEUX={bureau:'à son bureau',banc:'sur le banc',hamac:'sur un transat',cafe:'à la machine à café',etang:'au bord de l’étang',pingpong:'au ping-pong',musique:'devant la radio',herbe:'dans l’herbe',piste:'sur la piste de course',halteres:'aux haltères',tapis:'sur le tapis de gym',corde:'à la corde à sauter',couloirs:'dans les couloirs'};
@@ -942,7 +1042,7 @@ function fiche(q){
     const n=(q.chef?.journal||[]).map(note);return [h,...(n.length?n:[el('div','vide','Clique sur un groupe pour voir qui travaille.')])];
   }
   const g=q.groupes.find(x=>x.id===choisi);if(!g)return [];
-  const h=el('div','haut'),t=el('div');t.append(teinte(el('h2','',g.nom),Bureau.CASES[g.id]?.[2]??200),el('p','',g.role));h.append(t);
+  const h=el('div','haut'),t=el('div');t.append(teinte(el('h2','',g.nom),couleurDe(g)),el('p','',g.role));h.append(t);
   const membres=g.membres.map(x=>{
     const d=el('div','membre'),s=el('span','',(x.prenom?x.prenom+', '+x.nom.toLowerCase():x.nom)+', '+x.role);
     s.append(el('small',x.etat==='travaille'?'vif':'',x.etat==='travaille'?x.quoi+(x.cerveau?', avec '+cerveau(x.cerveau):''):x.etat==='libre'?x.quoi+', avec Ollama':corps(x.corps)));
@@ -963,12 +1063,12 @@ function fiche(q){
 function interrupteur(nom,dit,oui,fait,cle){
   const n=el('label','ligne'),t=el('span','',nom),i=el('input');t.append(el('small','',dit));i.type='checkbox';i.setAttribute('role','switch');i.dataset.reglage=cle;i.checked=oui;i.onchange=()=>fait(i.checked,i);n.append(t,i);return n;
 }
-function deLEquipe(g,a,garder){
-  const r=g.reglages,l=[],sien=a?.equipes.find(x=>x.id===g.id),bloc=(titre,liste,champ,ajoutes,quoi)=>{
+function deLEquipe(g,a,garder,titre='',sansCatalogue=false){
+  const r=g.reglages,l=[],sien=a?.equipes.find(x=>x.id===g.id),bloc=(tete,liste,champ,ajoutes,quoi)=>{
     const c=el('div','groupe');c.append(...liste.map(o=>{if(!o.fixe)return interrupteur(o.nom,o.dit,o.oui,(v,i)=>garder({[champ]:[o.id,v]},i),champ+'-'+o.id);const n=el('div','ligne'),t=el('span','',o.nom);t.append(el('small','',o.dit));n.append(t,el('span','fixe','Toujours'));return n}),
       ...ajoutes.map(o=>interrupteur(o.nom,'Ajouté par toi'+(o.oui?'':', coupé pour tout le monde')+(o.dit?'. '+o.dit:''),o.groupes.includes(g.id),(v,i)=>ordre('equipeAjouts',{id:JSON.stringify({[quoi]:[o.id,g.id,v]})},i),quoi+'-'+o.id)));
-    if(c.childNodes.length)l.push(el('h3','',titre),c)};
-  bloc('Connecteurs',r.outils,'outil',sien?.connecteurs?a.connecteurs.map(c=>({...c,dit:c.hote})):[],'connecteurGroupe');bloc('Skills',r.savoirs,'savoir',sien?.skills?a.skills:[],'skillGroupe');
+    if(c.childNodes.length)l.push(el('h3','',tete),c)};
+  bloc(titre||'Connecteurs',r.outils,'outil',sien?a.connecteurs.filter(c=>(c.genre==='site'?sien.sites:sien.connecteurs)&&!(sansCatalogue&&a.catalogue.some(x=>x.cid===c.id))).map(c=>({...c,dit:c.hote})):[],'connecteurGroupe');bloc('Skills',r.savoirs,'savoir',sien?.skills?a.skills:[],'skillGroupe');
   return l;
 }
 /* Les réglages de l'équipe choisie. Refaits seulement s'ils ont changé : ta consigne ne s'efface pas pendant que tu l'écris. */
@@ -979,9 +1079,9 @@ function reglagesGroupe(q){
   const memeEquipe=reglagesVus.startsWith(g.id+'['),ecrit=memeEquipe&&document.activeElement?.id==='saConsigne'?document.activeElement.value:null,foyer=memeEquipe?document.activeElement?.dataset?.reglage:'';reglagesVus=vu;
   const garder=(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(bien=>{if(!bien){reglagesVus='';peindreEquipe()}}),l=[];
   if(r.modes.length){
-    const c=el('div','groupe'),s=el('div','segments');c.id='facon';s.setAttribute('role','radiogroup');s.setAttribute('aria-label','Comment les trois travaillent');
+    const c=el('div','groupe'),s=el('div','segments');c.id='facon';s.setAttribute('role','radiogroup');s.setAttribute('aria-label','Comment elles travaillent');
     s.append(...r.modes.map(m=>{const x=el('button','',m.nom);x.setAttribute('role','radio');x.dataset.reglage='mode-'+m.id;x.setAttribute('aria-checked',String(m.id===r.travail));x.onclick=()=>garder({travail:m.id},x);return x}));
-    c.append(s,el('p','',r.modes.find(m=>m.id===r.travail)?.dit||''));l.push(el('h3','','Comment les trois travaillent'),c);
+    c.append(s,el('p','',r.modes.find(m=>m.id===r.travail)?.dit||''));l.push(el('h3','','Comment elles travaillent'),c);
   }
   l.push(...deLEquipe(g,q.ajouts,garder));
   if(r.consigne!=null){
@@ -992,9 +1092,7 @@ function reglagesGroupe(q){
   b.replaceChildren(...l);if(ecrit!=null)b.querySelector('textarea').focus();else if(foyer)b.querySelector('[data-reglage="'+foyer+'"]')?.focus();
 }
 /* ---------- la page « Connecteurs et skills » ---------- */
-/* Des services essayés pour de vrai le 27 décembre 2026 : ils répondaient sans compte ni clé. */
-const IDEES=[['Context7','https://mcp.context7.com/mcp',['codeurs','videastes'],'les modes d’emploi à jour, Blender compris'],['Exa','https://mcp.exa.ai/mcp',['createurs','reseaux'],'chercher sur Internet'],['DeepWiki','https://mcp.deepwiki.com/mcp',['codeurs'],'comprendre un projet GitHub']];
-let ajoutsVus='',equipeVue='videastes',skillOuvert='',outilsOuverts='';
+let ajoutsVus='',equipeVue='chercheurs',skillOuvert='',outilsOuverts='',toutVoir=false;
 const nomsEquipes=(a,l)=>l.length?l.map(g=>a.equipes.find(x=>x.id===g)?.nom).join(', '):'aucune équipe';
 const ajout=(p,b)=>ordre('equipeAjouts',{id:JSON.stringify(p)},b).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}return ok});
 /* Retirer demande deux clics : le premier pose la question. */
@@ -1006,7 +1104,7 @@ const puces=(id,l,choisies)=>$(id).replaceChildren(...l.map(g=>{const n=el('labe
 const cochees=id=>[...$(id).querySelectorAll('input:checked')].map(i=>i.value);
 function peindreAjouts(){
   const q=etat.equipe,a=q?.ajouts;if(!a||$('p-ajouts').hidden)return;
-  const vu=equipeVue+outilsOuverts+JSON.stringify([a,q.groupes.map(g=>g.reglages)]);if(vu===ajoutsVus)return;ajoutsVus=vu;
+  const vu=equipeVue+outilsOuverts+toutVoir+JSON.stringify([a,q.groupes.map(g=>[g.nom,g.reglages])]);if(vu===ajoutsVus)return;ajoutsVus=vu;
   const foyer=$('p-ajouts').contains(document.activeElement)?document.activeElement.dataset?.reglage:'';
   const ligne=(x,dit,champ,...boutons)=>{
     const n=el('div','ligne ajoute'),t=el('span','',x.nom),r=el('div','row'),i=el('input');t.append(...dit.map(s=>el('small','',s)));i.type='checkbox';i.setAttribute('role','switch');i.setAttribute('aria-label',x.nom+' allumé');i.dataset.reglage=champ+'-'+x.id;i.checked=x.oui;i.onchange=()=>ajout({[champ]:[x.id,i.checked]},i);
@@ -1016,6 +1114,7 @@ function peindreAjouts(){
     return ligne(s,[s.dit,'Pour : '+nomsEquipes(a,s.groupes)].filter(Boolean),'skillOui',m,retirer(s.nom,b=>ajout({retirerSkill:s.id},b)));
   }):[el('div','vide','Aucun pour l’instant. Écris le premier, ou choisis un fichier SKILL.md.')]));
   $('mesConnecteurs').replaceChildren(...(a.connecteurs.length?a.connecteurs.flatMap(c=>{
+    if(c.genre==='site')return [ligne(c,[c.hote+(c.cherche?', elles peuvent chercher dessus':', elles relisent cette page'),'Pour : '+nomsEquipes(a,c.groupes)],'connecteurOui',retirer(c.nom,x=>ajout({retirerConnecteur:c.id},x)))];
     const on=c.outils.filter(o=>o.oui).length,b=el('button','','Outils'),ouvert=outilsOuverts===c.id;b.setAttribute('aria-expanded',String(ouvert));b.setAttribute('aria-label','Outils de '+c.nom);b.dataset.reglage='outils-'+c.id;b.onclick=()=>{outilsOuverts=ouvert?'':c.id;peindreAjouts()};
     const l=[ligne(c,[c.hote+', '+(on?on+(on>1?' outils allumés':' outil allumé')+' sur '+c.outils.length:'aucun outil allumé sur '+c.outils.length+' : clique sur « Outils » pour choisir'),'Pour : '+nomsEquipes(a,c.groupes)],'connecteurOui',b,retirer(c.nom,x=>ajout({retirerConnecteur:c.id},x)))];
     if(ouvert){
@@ -1025,11 +1124,37 @@ function peindreAjouts(){
     }
     return l;
   }):[el('div','vide','Aucun pour l’instant.')]));
-  $('choixEquipe').replaceChildren(...q.groupes.filter(g=>g.reglages.outils.length||g.reglages.savoirs.length).map(g=>{const b=el('button','',g.nom);b.dataset.reglage='equipe-'+g.id;b.setAttribute('aria-pressed',String(g.id===equipeVue));b.onclick=()=>{equipeVue=g.id;peindreAjouts()};return b}));
-  const g=q.groupes.find(x=>x.id===equipeVue)||q.groupes[0];
-  $('dansEquipe').replaceChildren(...deLEquipe(g,a,(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}})));
+  const la=q.groupes.filter(g=>a.equipes.some(x=>x.id===g.id)||g.reglages.outils.length||g.reglages.savoirs.length),g=la.find(x=>x.id===equipeVue)||la[0]||q.groupes[0];
+  $('choixEquipe').replaceChildren(...la.map(x=>{const b=el('button','',x.nom);b.dataset.reglage='equipe-'+x.id;b.setAttribute('aria-pressed',String(x===g));b.onclick=()=>{equipeVue=x.id;toutVoir=false;peindreAjouts()};return b}));
+  $('sitesBloques').replaceChildren(...(a.bloques||[]).map(b=>{const d=el('div','valider'),r=el('div','row'),x=el('button','primary','Ouvrir leur navigateur');x.onclick=()=>ordre('equipeCompte',{id:b.id,oui:true},x);r.append(x);d.append(el('b','',b.nom),el('p','',b.dit+'.'),r);return d}));
+  $('blocModeles').hidden=!q.groupes.some(x=>x.id==='videastes');
+  $('dansEquipe').replaceChildren(...tuiles(g,a),...deLEquipe(g,a,(x,n)=>ordre('equipeGroupe',{id:g.id,valeur:JSON.stringify(x)},n).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}}),'Leurs outils',true));
   if(foyer)$('p-ajouts').querySelector('[data-reglage="'+CSS.escape(foyer)+'"]')?.focus();
 }
+/* Le catalogue d'une équipe : ses moteurs, ses sites, ses services. D'abord ce qui est conseillé pour elle ou déjà allumé, puis le reste, sur demande. */
+function tuiles(g,a){
+  const sien=a.equipes.find(x=>x.id===g.id),l=[];if(!sien)return l;
+  const pris=c=>{const x=a.connecteurs.find(y=>y.id===c.cid);return !!x&&x.oui&&x.groupes.includes(g.id)};
+  const allumer=(c,v,i)=>!c.mcp?ajout({site:{cat:c.id,groupe:g.id,oui:v}},i):c.cid?(v?ajout({connecteurOui:[c.cid,true]},i):Promise.resolve(true)).then(ok=>ok&&ajout({connecteurGroupe:[c.cid,g.id,v]},i)):ordre('equipeConnecter',{id:JSON.stringify({nom:c.nom,url:c.url,cle:false,groupes:[g.id]})},i).then(ok=>{if(!ok){ajoutsVus='';peindreAjouts()}});
+  let caches=0;
+  for(const [tete,liste] of [[g.id==='chercheurs'?'Leurs moteurs de recherche, quatre au plus':'Chercher sur',a.catalogue.filter(c=>c.moteur&&sien.sites)],['Des sites à lire',a.catalogue.filter(c=>!c.moteur&&!c.mcp&&sien.sites)],['Des services pour les IA',a.catalogue.filter(c=>c.mcp&&sien.connecteurs)]]){
+    const garde=c=>toutVoir||c.pour.includes(g.id)||pris(c)||g.id==='chercheurs'&&c.moteur,vus=liste.filter(garde);caches+=liste.length-vus.length;
+    if(vus.length){const d=el('div','groupe');d.append(...vus.map(c=>interrupteur(c.nom,c.dit,pris(c),(v,i)=>allumer(c,v,i),'tuile-'+c.id)));l.push(el('h3','',tete),d)}
+  }
+  if(caches||toutVoir){const b=el('button','',toutVoir?'Voir moins':'Voir tout le catalogue ('+caches+' de plus)');b.dataset.reglage='tout';b.onclick=()=>{toutVoir=!toutVoir;peindreAjouts()};const r=el('div','row');r.append(b);l.push(r)}
+  return l;
+}
+/* Leurs comptes : JARVIS sait seulement si le navigateur des petites IA est connecté, jamais avec quel compte. */
+function comptesIA(){
+  appeler('equipeComptes').then(s=>{
+    $('comptesIA').replaceChildren(...JSON.parse(s).map(c=>{
+      const n=el('div','ligne'),t=el('span','',c.nom),r=el('div','row'),oui=c.etat==='oui',b=el('button','',oui?'Oublier':c.etat==='non'?'Se connecter':'Ouvrir');
+      t.append(el('small','',oui?'Connecté dans leur navigateur':c.etat==='non'?'Pas de compte':'Ouvre la page pour voir'));b.setAttribute('aria-label',b.textContent+' : '+c.nom);
+      b.onclick=()=>ordre('equipeCompte',{id:c.id,oui:!oui},b).then(ok=>{if(ok)comptesIA()});r.append(b);n.append(t,r);return n;
+    }));
+  }).catch(()=>$('comptesIA').replaceChildren(el('div','vide','Leur navigateur se réveille. Rouvre cette page dans un instant.')));
+}
+window.addEventListener('focus',()=>{if(!$('p-ajouts').hidden)comptesIA()});
 /* Le formulaire d'un skill : vide, rempli par un fichier, ou pour en modifier un. */
 function ouvrirSkill(s={}){
   const a=etat.equipe.ajouts,l=a.equipes.filter(g=>g.skills);skillOuvert=s.id||'';$('titreSkill').textContent=s.id?'Modifier « '+s.nom+' »':'Nouveau skill';
@@ -1038,16 +1163,20 @@ function ouvrirSkill(s={}){
   $('formSkill').hidden=false;$('boutonsSkill').hidden=true;$('formSkill').scrollIntoView({block:'nearest'});$('skillNom').focus();
 }
 const fermerSkill=()=>{$('formSkill').hidden=true;$('boutonsSkill').hidden=false;skillOuvert=''};
-$('nouveauSkill').onclick=()=>ouvrirSkill();$('annulerSkill').onclick=fermerSkill;
+$('nouveauSkill').onclick=$('creerSkill').onclick=()=>ouvrirSkill();$('annulerSkill').onclick=fermerSkill;
 $('fichierSkill').onclick=e=>{const b=e.currentTarget;b.disabled=true;appeler('equipeSkillFichier').then(s=>{if(s)ouvrirSkill(JSON.parse(s))}).catch(erreur).finally(()=>{b.disabled=false})};
 $('formSkill').onsubmit=e=>{e.preventDefault();ajout({skill:{id:skillOuvert,nom:$('skillNom').value,dit:$('skillDit').value,guide:$('skillGuide').value,groupes:cochees('skillEquipes')}},$('garderSkill')).then(ok=>{if(ok)fermerSkill()})};
 function ouvrirConnecteur(){
   const l=etat.equipe.ajouts.equipes.filter(g=>g.connecteurs);$('connecteurNom').value=$('connecteurUrl').value='';$('connecteurCle').checked=false;puces('connecteurEquipes',l,l.some(g=>g.id===equipeVue)?[equipeVue]:[]);
-  $('connecteurIdees').replaceChildren(...IDEES.map(([nom,url,pour,dit])=>{const b=el('button','',nom+' : '+dit);b.type='button';b.onclick=()=>{$('connecteurNom').value=nom;$('connecteurUrl').value=url;$('connecteurCle').checked=false;puces('connecteurEquipes',l,pour)};return b}));
   $('formConnecteur').hidden=false;$('boutonsConnecteur').hidden=true;$('formConnecteur').scrollIntoView({block:'nearest'});$('connecteurNom').focus();
 }
 const fermerConnecteur=()=>{$('formConnecteur').hidden=true;$('boutonsConnecteur').hidden=false};
-$('nouveauConnecteur').onclick=ouvrirConnecteur;$('annulerConnecteur').onclick=fermerConnecteur;
+$('nouveauConnecteur').onclick=$('creerService').onclick=ouvrirConnecteur;$('annulerConnecteur').onclick=fermerConnecteur;
+/* Un site à soi : un nom, une adresse, des équipes. */
+const fermerSite=()=>{$('formSite').hidden=true};
+$('creerSite').onclick=()=>{const l=etat.equipe.ajouts.equipes.filter(g=>g.sites);$('siteNom').value=$('siteUrl').value='';puces('siteEquipes',l,l.some(g=>g.id===equipeVue)?[equipeVue]:[]);$('formSite').hidden=false;$('siteNom').focus()};
+$('annulerSite').onclick=fermerSite;
+$('formSite').onsubmit=e=>{e.preventDefault();ajout({nouveauSite:{nom:$('siteNom').value,url:$('siteUrl').value,groupes:cochees('siteEquipes')}},$('garderSite')).then(ok=>{if(ok)fermerSite()})};
 $('formConnecteur').onsubmit=e=>{
   e.preventDefault();const b=$('relierConnecteur');b.textContent='Je le contacte…';
   ordre('equipeConnecter',{id:JSON.stringify({nom:$('connecteurNom').value,url:$('connecteurUrl').value,cle:$('connecteurCle').checked,groupes:cochees('connecteurEquipes')})},b).then(ok=>{b.textContent='Relier';if(ok)fermerConnecteur()});
@@ -1069,7 +1198,7 @@ function peindreEquipe(){
     const b=el('button',g.membres.some(x=>x.etat==='travaille')?'vif':'',g.nom);b.dataset.groupe=g.id;b.setAttribute('aria-pressed',String(g.id===choisi));b.onclick=()=>choisir(g.id);return b;
   }));
   if(foyer)document.querySelector('[data-groupe='+foyer+']')?.focus();
-  peindreAjouts();
+  peindreAjouts();peindreGroupes(q);idees(q);selonBureau();$('blocLeboncoin').hidden=!q.groupes?.some(g=>g.id==='chineurs');
   $('attente').replaceChildren(...q.avalider.map(x=>{
     const d=el('div','valider'),r=el('div','row'),oui=el('button','primary','Envoyer'),non=el('button','','Jeter');
     oui.onclick=()=>ordre('equipeValider',{id:x.id,oui:true},oui);non.onclick=()=>ordre('equipeValider',{id:x.id,oui:false},non);
@@ -1084,10 +1213,72 @@ function peindreEquipe(){
       const i=el('button','','Images');i.setAttribute('aria-label','Montrer les images de '+c.titre);i.onclick=()=>ordre('equipeImages',{id:c.id},i);l.append(i);
       if(q.groupes?.find(g=>g.id==='reseaux')?.reglages?.outils.some(o=>o.id==='canva'&&o.oui)){const k=el('button','','Canva');k.setAttribute('aria-label','Ouvrir Canva avec les images de '+c.titre);k.onclick=()=>ordre('equipeCanva',{id:c.id},k);l.append(k)}
     }
+    // TikTok et Instagram : la page de publication s'ouvre dans le navigateur des petites IA. C'est l'utilisateur qui publie.
+    if((c.images?.length||c.film)&&['reseau','videaste'].includes(c.agent)&&q.groupes?.find(g=>g.id==='reseaux')?.reglages?.outils.some(o=>o.id==='publier'&&o.oui))for(const [ou,nom] of [['tiktok','TikTok'],['instagram','Instagram']]){const k=el('button','',nom);k.setAttribute('aria-label','Ouvrir '+nom+' pour publier '+c.titre);k.onclick=()=>ordre('equipePublier',{id:c.id,valeur:ou},k);l.append(k)}
     l.append(b);return l;
   }):[el('div','vide','Rien pour l’instant. Dis : « Jarvis, demande au codeur de faire un jeu. »')]));
 }
-$('commande').onsubmit=e=>{e.preventDefault();const v=$('voeu').value.trim();if(v.length<3){dire('Dis-moi quel projet tu veux lancer.');return}ordre('equipeChantier',{id:v},$('lancer')).then(ok=>{if(ok)$('voeu').value=''})};
+/* ---------- « Mes groupes » : choisir son bureau, ajouter, renommer, retirer ---------- */
+let groupesVus='',groupeOuvert='';
+const changerBureau=(p,b)=>ordre('equipeBureau',{id:JSON.stringify(p)},b);
+/* Deux clics pour ce qui change beaucoup : le premier pose la question. */
+function surement(b,question,fait){b.onclick=()=>{if(b.dataset.sur)return fait(b);const avant=b.textContent;b.dataset.sur='1';b.textContent=question;setTimeout(()=>{if(b.isConnected&&b.dataset.sur){delete b.dataset.sur;b.textContent=avant}},5000)};return b}
+function peindreGroupes(q){
+  const u=q.bureau;if(!u)return;const vu=groupeOuvert+JSON.stringify(u);if(vu===groupesVus)return;groupesVus=vu;
+  const foyer=$('mesGroupes').contains(document.activeElement)?document.activeElement.dataset.reglage:'';
+  $('appliquer').hidden=!u.attend;
+  $('modelesBureau').replaceChildren(...u.modeles.map(m=>{
+    const b=el('button'),n=el('b','',m.nom),ici=m.id===u.modele;b.append(n,el('small','',m.dit+' '+m.n+' groupes.'));b.setAttribute('aria-checked',String(ici));b.setAttribute('role','radio');
+    if(!ici)b.onclick=()=>{if(b.dataset.sur)return changerBureau({modele:m.id},b);b.dataset.sur='1';n.textContent='Prendre ce bureau ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sur;n.textContent=m.nom}},5000)};return b}));
+  $('compteGroupes').textContent=u.neufs.length+' groupes sur '+u.max+' au plus. Clique sur « Modifier » pour changer un nom, ajouter une petite IA ou retirer un groupe.';
+  $('nouveauGroupe').disabled=u.neufs.length>=u.max;
+  const champ=(nom,valeur,max,dit)=>{const i=el('input');i.type='text';i.maxLength=max;i.value=valeur;i.autocomplete='off';i.placeholder=dit;i.setAttribute('aria-label',nom);return i};
+  $('mesGroupes').replaceChildren(...u.neufs.flatMap(g=>{
+    const n=el('div','ligne'),t=el('span','',g.nom),ouvert=groupeOuvert===g.id,b=el('button','',ouvert?'Fermer':'Modifier');t.append(el('small','',g.role),el('small','',g.membres.map(x=>x.nom).join(', ')));
+    b.dataset.reglage='groupe-'+g.id;b.setAttribute('aria-expanded',String(ouvert));b.setAttribute('aria-label',(ouvert?'Fermer ':'Modifier ')+g.nom);b.onclick=()=>{groupeOuvert=ouvert?'':g.id;peindreGroupes(q)};n.append(t,b);if(!ouvert)return [n];
+    const d=el('div','outils'),forme=(contenu,texte,fait)=>{const f=el('form','ajout'),x=el('button','',texte);f.append(...contenu,x);f.onsubmit=e=>{e.preventDefault();fait(x)};return f},nom=champ('Nom du groupe',g.nom,28,'Son nom'),role=champ('Ce que fait le groupe',g.role,300,'Ce qu’il fait'),qui=champ('Nom de la petite IA',"",28,'Une petite IA : Relecteur'),quoi=champ('Ce qu’elle fait',"",80,'Ce qu’elle fait');
+    d.append(forme([nom],'Renommer',x=>changerBureau({renommer:[g.id,nom.value]},x)));
+    if(g.perso)d.append(forme([role],'Garder',x=>changerBureau({role:[g.id,role.value]},x)));
+    d.append(...g.membres.map(x=>{const m=el('div','ligne'),s=el('span','',x.nom);s.append(el('small','',x.role));m.append(s);if(g.grandir&&g.membres.length>1)m.append(retirer(x.nom,b=>changerBureau({sansMembre:[g.id,x.nom]},b)));return m}));
+    if(g.grandir&&g.membres.length<u.membresMax)d.append(forme([qui,quoi],'Ajouter',x=>changerBureau({membre:[g.id,{nom:qui.value,role:quoi.value}]},x)));
+    if(!g.grandir)d.append(el('p','','Ici, chacun a déjà son poste : le nombre ne change pas.'));
+    const r=el('div','row');if(g.socle)r.append(el('small','','Ce groupe reste : les autres ont besoin de lui.'));else r.append(surement(el('button','','Retirer ce groupe'),'Le retirer ?',x=>changerBureau({retirer:g.id},x)));d.append(r);return [n,d];
+  }));
+  $('blocRetires').hidden=!u.retires.length&&!u.change;
+  $('retires').replaceChildren(...u.retires.map(g=>{const n=el('div','ligne'),t=el('span','',g.nom),b=el('button','','Remettre');t.append(el('small','',g.role));b.setAttribute('aria-label','Remettre '+g.nom);b.onclick=()=>changerBureau({remettre:g.id},b);n.append(t,b);return n}),
+    ...(u.change?[(()=>{const n=el('div','ligne'),t=el('span','','Tout remettre comme au début');t.append(el('small','','Tes groupes à toi seront enlevés. Leurs créations restent'));n.append(t,surement(el('button','','Remettre'),'Tout remettre ?',x=>changerBureau({remise:true},x)));return n})()]:[]));
+  if(foyer)$('mesGroupes').querySelector('[data-reglage="'+CSS.escape(foyer)+'"]')?.focus();
+}
+const fermerGroupe=()=>{$('formGroupe').hidden=true;$('boutonsGroupe').hidden=false};
+$('nouveauGroupe').onclick=()=>{$('groupeNom').value=$('groupeRole').value=$('groupeMembres').value='';$('formGroupe').hidden=false;$('boutonsGroupe').hidden=true;$('groupeNom').focus()};
+$('annulerGroupe').onclick=fermerGroupe;
+$('formGroupe').onsubmit=e=>{
+  e.preventDefault();const membres=$('groupeMembres').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,4).map(s=>{const i=s.indexOf(':');return i<0?{nom:s}:{nom:s.slice(0,i).trim(),role:s.slice(i+1).trim()}});
+  changerBureau({ajouter:{nom:$('groupeNom').value,role:$('groupeRole').value,membres}},$('creerGroupe')).then(ok=>{if(ok)fermerGroupe()});
+};
+$('appliquerBureau').onclick=e=>ordre('equipeAppliquer',{},e.currentTarget);
+/* Des idées de demandes : celles du groupe choisi, sinon une de chaque groupe. Un clic remplit la case, rien ne part. */
+let ideesVues='';
+function idees(q){
+  const g=q.groupes?.find(x=>x.id===choisi),l=(g?.exemples?.length?g.exemples:(q.groupes||[]).map(x=>x.exemples?.[0]).filter(Boolean)).slice(0,4),vu=l.join('|');if(vu===ideesVues)return;ideesVues=vu;
+  $('idees').replaceChildren(...l.map(s=>{const b=el('button','',s);b.onclick=()=>{$('voeu').value=s;$('voeu').focus()};return b}));
+}
+/* « Mieux dire » : la demande est réécrite, et montrée. Elle ne part que si l'utilisateur la lance. */
+const mieux=(texte,b)=>{b.disabled=true;const avant=b.textContent;b.textContent='J’y réfléchis…';return appeler('equipeMieux',{id:texte}).then(s=>JSON.parse(s)).catch(e=>{erreur(e);return null}).finally(()=>{b.disabled=false;b.textContent=avant})};
+const lancer=(texte,b)=>texte.length<3?(dire('Dis-moi quel projet tu veux lancer.'),Promise.resolve(false)):ordre('equipeChantier',{id:texte},b);
+$('mieuxDire').onclick=e=>{const v=$('voeu').value.trim();if(v.length<4){dire('Écris d’abord ta demande, même en vrac.');return}mieux(v,e.currentTarget).then(x=>{if(!x)return;$('mieuxTexte').value=x.texte;$('mieuxAstuce').textContent=x.astuce||'';$('mieux').hidden=false;$('mieuxTexte').focus()})};
+$('mieuxFermer').onclick=()=>{$('mieux').hidden=true;$('voeu').focus()};
+$('mieuxLancer').onclick=e=>lancer($('mieuxTexte').value.trim(),e.currentTarget).then(ok=>{if(ok){$('mieux').hidden=true;$('voeu').value=''}});
+/* ---------- la page « Apprendre » ---------- */
+const MOTS=['Pose-moi d’abord tes questions','Explique comme à une personne qui débute','Propose trois versions','En dix lignes au plus','Donne tes sources et leurs dates','Dis-moi ce dont tu n’es pas sûre','Relis-toi, puis corrige'];
+/* Chaque phrase est vraiment comprise par JARVIS (Tests/fenetre.test.cjs les lui dit toutes). Le deuxième mot : le groupe qu'il faut avoir. */
+const PHRASES=[['cherche les dates du brevet','','Le Chercheur regarde dans son navigateur à lui. Tu continues ton travail, et il te répond à voix haute'],['fais-moi passer un oral blanc','concours','Un jury te pose des questions, puis te dit ce qui est bien et ce qu’il faut revoir. « Fin de l’oral » pour arrêter'],['mon point du soir','','Ce qui est fait, ce qui t’attend demain, en une minute'],['c’est quoi mon code ?','','Il lit ton dernier mail et te dit le code. Jamais celui d’une banque'],['ajoute un groupe Cuisine qui fait les menus','','Ton bureau grandit. Il redémarre tout seul'],['ajoute une petite IA Relecteur dans le groupe Codeurs','codeurs','Elle arrive avec les autres'],['arrête','','Il se tait tout de suite']];
+$('motsAide').replaceChildren(...MOTS.map(s=>{const b=el('button','',s);b.type='button';b.onclick=()=>{const t=$('essaiTexte'),v=t.value.trim();t.value=((v?v.replace(/[.\s]+$/,'')+'. ':'')+s+'.').slice(0,1500);t.focus()};return b}));
+function apprendre(){const q=etat.equipe;$('aDire').replaceChildren(...PHRASES.filter(([,g])=>!g||q?.groupes?.some(x=>x.id===g)).map(([s,,dit])=>{const n=el('div','ligne'),t=el('span','','« Jarvis, '+s+' »');t.append(el('small','',dit));n.append(t);return n}))}
+$('essaiMieux').onclick=e=>{const v=$('essaiTexte').value.trim();if(v.length<4){dire('Écris d’abord une demande, même en vrac.');return}mieux(v,e.currentTarget).then(x=>{if(!x)return;$('essaiTexte').value=x.texte;$('essaiAstuce').textContent=x.astuce||'';$('essaiAstuce').hidden=!x.astuce})};
+$('essaiBureau').onclick=()=>{const v=$('essaiTexte').value.trim();page('equipe');if(!v)return;$('mieuxTexte').value=v;$('mieuxAstuce').textContent='';$('mieux').hidden=false;$('mieuxTexte').focus()};
+$('essaiSkill').onclick=()=>{page('ajouts');ouvrirSkill()};$('essaiConnecteur').onclick=()=>page('ajouts');
+$('commande').onsubmit=e=>{e.preventDefault();lancer($('voeu').value.trim(),$('lancer')).then(ok=>{if(ok)$('voeu').value=''})};
 $('legende').append(...Object.values(Bureau.CERVEAUX).flatMap(([nom,coul,pour],i)=>{const b=el('b','puce',nom);b.style.background=coul;return [document.createTextNode(i?', ':''),b,document.createTextNode(' pour '+({'le plus difficile':'le plus difficile','le travail courant':'le courant','le simple et rapide':'le simple et rapide','reste sur ton Mac':'les petites choses, sur ton Mac'}[pour]||'un autre regard et le relais'))]}));
 function croix(){const n=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(n.namespaceURI,'use');u.setAttribute('href','#i-x');n.append(u);return n}
 function statut(id,ok,a,b){$(id).textContent=ok?a:b;$(id).className=ok?'ok':'non'}
@@ -1145,7 +1336,13 @@ $('ajout').onsubmit=async e=>{
   $('nPhrase').value=$('nRaccourci').value='';$('nConfirmer').checked=false;
 };
 $('viderJournal').onclick=()=>appeler('viderJournal').then(()=>journal([])).catch(erreur);
-$('exemples').replaceChildren(...['Ouvre Safari et mets le volume à 30','Montre-moi l’équipe','Fais-moi le résumé','Connecte mon iPhone','Continue le jeu de voiture et ajoute un score','Prépare Leboncoin','Tu as trouvé des bonnes affaires ?','Montre l’annonce','Demande au codeur de faire un jeu de voiture','Demande au chercheur de trouver un tuto Blender','Qu’est-ce que l’équipe a fait ?','Lis la réponse','Qu’est-ce que j’ai demain ?','Installe mBlock','Change mon fond d’écran','Lis mes dernières notifications','Lis mes messages','Qu’est-ce que Maman m’a dit ?','Écris à Maman que j’arrive','Lis mes mails','Range mes téléchargements','Ferme toutes les applications sauf Claude','Ferme tous les onglets Finder','Qu’est-ce que tu vois ?','Ouvre mBlock et code un robot qui évite les murs','Code en Python un robot qui fait un carré dans mBlock','Aide-moi','Fais-le à ma place','Écris bonjour tout le monde','Clique sur Nouveau','Allume la lumière du salon','Mets un minuteur de dix minutes','Musique suivante','Cherche un tuto Blender sur YouTube','Prends note : acheter des piles','Combien il reste de batterie ?','Verrouille le Mac','Mode sombre','Pourquoi le ciel est bleu ?'].map(x=>el('span','','« '+x+' »')));
+/* Ce qu'on peut lui dire. Le deuxième mot : le groupe qu'il faut avoir, pour ne pas parler de robot à quelqu'un qui n'en a pas. */
+const A_DIRE=['Ouvre Safari et mets le volume à 30','Montre-moi l’équipe','Fais-moi le résumé',['Fais-moi passer un oral blanc','concours'],['Prépare dix exercices sur les fractions pour des cinquièmes','maths'],['Prépare une séance sur les objets techniques','techno'],['Fais les menus de la semaine','jardin'],['Un tableau pour notre budget du mois','argent'],['Prépare l’ordre du jour du COPIL','direction'],'Mon point du soir','Connecte mon iPhone',['Continue le jeu de voiture et ajoute un score','videastes'],['Prépare Leboncoin','chineurs'],['Tu as trouvé des bonnes affaires ?','chineurs'],['Montre l’annonce','chineurs'],['Demande au codeur de faire un jeu de voiture','videastes'],['Demande au chercheur de trouver un tuto Blender','videastes'],'Qu’est-ce que l’équipe a fait ?','Lis la réponse','Qu’est-ce que j’ai demain ?',['Installe mBlock','robot3d'],'Change mon fond d’écran','Lis mes dernières notifications','Lis mes messages','Qu’est-ce que Maman m’a dit ?','Écris à Maman que j’arrive','Lis mes mails','Range mes téléchargements','Annule le rangement','Ferme toutes les applications sauf Claude','Ferme tous les onglets Finder','Qu’est-ce que tu vois ?',['Ouvre mBlock et code un robot qui évite les murs','robot3d'],['Code en Python un robot qui fait un carré dans mBlock','robot3d'],'Aide-moi','Fais-le à ma place','Écris bonjour tout le monde','Clique sur Nouveau','Allume la lumière du salon','Mets un minuteur de dix minutes','Musique suivante',['Cherche un tuto Blender sur YouTube','videastes'],'Prends note : acheter des piles','Combien il reste de batterie ?','Verrouille le Mac','Mode sombre','Pourquoi le ciel est bleu ?'];
+let ditVus='';
+function selonBureau(){
+  const ids=etat.equipe?.groupes?.map(g=>g.id);if(!ids)return;$('blocImprimante').hidden=!etat.reglages.imprimante&&!ids.includes('robot3d');$('voeu').placeholder='Dis au grand chef ce que tu veux : '+(ids.includes('videastes')?'un film, une appli, un dossier…':'un cours, un courrier, un menu…');   // pas d'imprimante 3D chez quelqu'un qui n'en a pas
+  const l=A_DIRE.map(x=>[x].flat()).filter(([,g])=>!g||ids.includes(g)).map(([s])=>s),vu=l.join();if(vu===ditVus)return;ditVus=vu;$('exemples').replaceChildren(...l.map(x=>el('span','','« '+x+' »')));
+}
 // Les autorisations changent dans Réglages Système : on relit en revenant sur la fenêtre.
 async function relire(){try{etat=await appeler('etat');voix(etat.voix);journal(etat.journal);peindre();peindreEquipe();if(etat.page)page(etat.page)}catch(e){erreur(e)}}
 window.onfocus=()=>{if(natif)relire().then(()=>{if(etat.reglages.cerveau==='compte'){compte();if(etat.codex&&!etat.relaisPret)relais()}})};

@@ -182,7 +182,7 @@ test('Branchement : l’installeur garde son vrai résultat, et Mains donne l’
   const m=lire('Sources/Mains.m');
   assert.match(m,/if\(\[k isEqual:@"etatReel"\]\)\{\n\s*NSDictionary \*i=\[self\.installeur etatDetaille\];/);assert.match(m,/\[EtatReel faits:i\[@"installation"\] derniere:i\[@"derniere"\] telephone:\[self\.messagerie attenteTelephone\] minuteurs:self\.minuteurs\.count\]/);
   assert.match(lire('Sources/Messagerie.m'),/-\(NSString \*\)attenteTelephone\{return \[Appairage attente:\[self stock\] maintenant:NSDate\.date fuseau:nil\];\}/);
-  assert.match(lire('Sources/main.m'),/@"installer",@"etatreel",/,'le fichier est chargé dans le moteur de l’application, avant le cerveau');assert.match(lire('Installer.command'),/Appairage EtatReel[^)]*Reglages\)/,'le fichier est compilé par l’installateur');assert.match(lire('Installer.command'),/memoire,etatreel,chef,outils,ajouts,equipe\}\.js/);
+  assert.match(lire('Sources/main.m'),/@"installer",@"etatreel",/,'le fichier est chargé dans le moteur de l’application, avant le cerveau');assert.match(lire('Installer.command'),/Appairage EtatReel[^)]*Reglages\)/,'le fichier est compilé par l’installateur');assert.match(lire('Installer.command'),/memoire,etatreel,chef,outils,sites,ajouts,equipe\}\.js/);
 });
 test('Branchement : le cerveau note la coupure sans accuser Camille et rend l’état réel',()=>{
   const c=lire('Cerveau/cerveau.js');

@@ -2,13 +2,16 @@
    Un skill est un texte : une méthode de travail, ajoutée à la consigne des équipes choisies. JARVIS ne lance jamais un programme livré avec.
    Un connecteur est un service sur Internet qui parle MCP (modelcontextprotocol.io). C'est JARVIS qui lui parle (Sources/Ajouts.m), jamais une IA :
    elle demande un outil par son nom, du code vérifie que l'outil est allumé et que rien de privé ne part, et la réponse revient comme une donnée.
+   Un connecteur peut aussi être un simple site, ouvert dans le navigateur des petites IA et seulement lu (Cerveau/sites.js).
    Un outil qui dit pouvoir modifier ou supprimer est bloqué. Ce fichier relit, range et décrit ; il ne contacte personne. Pour l'application et pour Node. */
 (function(root){
 'use strict';
-const N=typeof module!=='undefined'&&module.exports,K=N?require('./chef.js'):root.Chef,O=N?require('./outils.js'):root.Outils,R=N?require('./recherche.js'):root.Recherche;
-const SKILLS_MAX=30,CONNECTEURS_MAX=12,OUTILS_MAX=40,GUIDE_MAX=12000,GUIDES_MAX=24000,APPELS=5,REPONSE_MAX=6000;
+const N=typeof module!=='undefined'&&module.exports,K=N?require('./chef.js'):root.Chef,O=N?require('./outils.js'):root.Outils,R=N?require('./recherche.js'):root.Recherche,W=N?require('./sites.js'):root.Sites;
+const SKILLS_MAX=30,CONNECTEURS_MAX=24,OUTILS_MAX=40,GUIDE_MAX=12000,GUIDES_MAX=24000,APPELS=5,REPONSE_MAX=6000;
 /* Les équipes qui lisent un skill sont celles qui ont déjà des skills ; un connecteur sert à celles qui fabriquent quelque chose. */
 const POUR_SKILLS=K.GROUPES.filter(g=>O.SAVOIRS[g.id]).map(g=>g.id),POUR_CONNECTEURS=K.GROUPES.filter(g=>g.fabrique&&g.id!=='chercheurs'&&g.id!=='testeurs').map(g=>g.id);
+/* Un site, lui, sert aussi aux Chercheurs (c'est alors un de leurs moteurs) et aux Chineurs. */
+const POUR_SITES=K.GROUPES.filter(g=>POUR_CONNECTEURS.includes(g.id)||['chercheurs','chineurs'].includes(g.id)).map(g=>g.id),permisDe=c=>c.genre==='site'?POUR_SITES:POUR_CONNECTEURS;
 const propre=K.propre,dico=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},liste=x=>Array.isArray(x)?x:[];
 /* Un long texte garde ses lignes ; ce qui ne se voit pas à l'écran est enlevé. */
 const texte=(s,n)=>String(s??'').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{4,}/g,'\n\n\n').trim().slice(0,n);
@@ -89,9 +92,15 @@ function unOutil(x){
   return {nom:x.nom,dit:propre(x.dit,400),sorte:s,oui:s!=='bloque'&&x.oui===true,params:p};
 }
 function unConnecteur(x){
-  x=dico(x);let url='';try{url=adresse(x.url)}catch{return null}
+  x=dico(x);if(x.genre==='site')return unSite(x);
+  let url='';try{url=adresse(x.url)}catch{return null}
   const nom=propre(x.nom,40);if(!ID.test(String(x.id))||!nom||!slug(nom))return null;
   return {id:x.id,nom,url,cle:x.cle===true,ancien:x.ancien===true,oui:x.oui!==false,groupes:groupes(x.groupes,POUR_CONNECTEURS),outils:liste(x.outils).map(unOutil).filter(Boolean).slice(0,OUTILS_MAX)};
+}
+/* Un site : celui du catalogue garde l'adresse du catalogue, même si le fichier dit autre chose. */
+function unSite(x){
+  const c=W.duCatalogue(x.cat),connu=c&&!c.mcp?c:null,url=connu?connu.url:W.lireModele(x.url),nom=connu?connu.nom:propre(x.nom,40);if(!ID.test(String(x.id))||!nom||!slug(nom)||!url)return null;
+  const s={id:x.id,nom,genre:'site',cat:connu?connu.id:'',moteur:!!connu?.moteur,url,cle:false,ancien:false,oui:x.oui!==false,groupes:groupes(x.groupes,POUR_SITES)};return {...s,outils:[W.outil(s)]};
 }
 /* Relu au démarrage, comme tout le reste : un fichier abîmé ou modifié à la main ne débloque rien. */
 function lire(brut){
@@ -116,6 +125,10 @@ function outils(etat,x){
   }
   return l.slice(0,30);
 }
+/* Les moteurs de recherche que l'utilisateur a choisis pour ses Chercheurs : quatre au plus à la fois. Un site créé par lui en est un, s'il sait chercher. */
+const moteurs=(etat,x='chercheur')=>(dico(etat).connecteurs||[]).filter(c=>c.genre==='site'&&c.oui&&c.groupes.includes(groupeDe(x))&&W.cherche(c)).slice(0,4);
+/* Les sites allumés pour une équipe qui ne demande pas d'outil elle-même : les Chineurs. */
+const sites=(etat,x)=>(dico(etat).connecteurs||[]).filter(c=>c.genre==='site'&&c.oui&&c.groupes.includes(groupeDe(x))).slice(0,4);
 const CONSIGNE=`
 Tu peux utiliser les outils des connecteurs de {{prenom}}, dont la liste est donnée avec la demande. Mets alors le nom exact de l'outil dans "aQui" (par exemple "meteo/previsions") et ses arguments dans "besoin", en JSON (par exemple {"ville":"Quimper"}). "contenu" peut rester vide : JARVIS appelle l'outil et te rend sa réponse, puis tu fais ton travail. Seulement si ça rend le résultat vraiment meilleur. Les arguments partent chez ce service : rien de privé sur {{prenom}}, ni son nom.`;
 /* Ce qu'il lit quand il a demandé un outil : la réponse, ou la vérité sur l'échec. */
@@ -163,11 +176,29 @@ function changer(etat,p,id){
     if(avant)e.skills[e.skills.indexOf(avant)]=s;else e.skills.push(s);
     return {etat:e,dit:'Skill « '+s.nom+' » gardé pour : '+nomsDes(s.groupes)+'.'+(g.length>GUIDE_MAX?' Il était très long : j’ai gardé le début.':'')};
   }
+  if(p.site){   // une tuile du catalogue, allumée ou éteinte pour une équipe
+    const x=dico(p.site),c=W.duCatalogue(x.cat),g=String(x.groupe);if(!c||c.mcp||!POUR_SITES.includes(g)||typeof x.oui!=='boolean')throw Error('Ce réglage ne peut pas changer.');
+    let s=e.connecteurs.find(y=>y.cat===c.id);const fin=dit=>({etat:lire(e),dit});
+    if(!x.oui){if(s){s.groupes=s.groupes.filter(y=>y!==g);if(!s.groupes.length)e.connecteurs=e.connecteurs.filter(y=>y!==s)}return fin('« '+c.nom+' » ne sert plus à : '+nomsDes([g])+'.')}
+    if(c.moteur&&g==='chercheurs'&&!(s&&s.groupes.includes(g))&&moteurs(e).length>=4)throw Error('Quatre moteurs au plus à la fois. Éteins-en un d’abord.');
+    if(!s){if(e.connecteurs.length>=CONNECTEURS_MAX)throw Error('Tu as déjà '+CONNECTEURS_MAX+' connecteurs. Retires-en un d’abord.');s=unSite({id,cat:c.id,groupes:[]});e.connecteurs.push(s)}
+    s.oui=true;s.groupes=POUR_SITES.filter(y=>y===g||s.groupes.includes(y));
+    return fin('« '+c.nom+' » sert à : '+nomsDes(s.groupes)+'.'+(c.compte?' Pour l’utiliser à fond, connecte-toi une fois dans leur navigateur.':''));
+  }
+  if(p.nouveauSite){   // un site créé par l'utilisateur
+    const x=dico(p.nouveauSite),url=W.modele(x.url),nom=propre(x.nom,40);if(!nom||!slug(nom))throw Error('Donne un nom à ce connecteur, avec des lettres.');
+    if(e.connecteurs.some(c=>c.url===url||plier(c.nom)===plier(nom)))throw Error('Tu as déjà ce connecteur.');
+    if(e.connecteurs.length>=CONNECTEURS_MAX)throw Error('Tu as déjà '+CONNECTEURS_MAX+' connecteurs. Retires-en un d’abord.');
+    const s=unSite({id,nom,url,groupes:x.groupes});if(!s)throw Error('Je n’ai pas compris ce site.');if(!s.groupes.length)throw Error('Choisis au moins une équipe pour ce connecteur.');
+    if(s.groupes.includes('chercheurs')&&!W.cherche(s))throw Error('Pour les Chercheurs, il faut une adresse qui sait chercher : cherche le mot « essai » sur le site, puis colle l’adresse de la page.');
+    if(s.groupes.includes('chercheurs')&&moteurs(e).length>=4)throw Error('Quatre moteurs au plus à la fois pour les Chercheurs. Éteins-en un d’abord.');
+    e.connecteurs.push(s);return {etat:e,dit:'Connecteur « '+nom+' » créé pour : '+nomsDes(s.groupes)+'. '+(W.cherche(s)?'Tes petites IA peuvent chercher dessus.':'Tes petites IA peuvent relire cette page.')};
+  }
   const trouver=(l,i)=>{const x=l.find(x=>x.id===i);if(!x)throw Error('Je ne le trouve plus. Rouvre la page.');return x};
   if(typeof p.retirerSkill==='string'){const s=trouver(e.skills,p.retirerSkill);e.skills=e.skills.filter(x=>x!==s);return {etat:e,dit:'Skill « '+s.nom+' » retiré.'}}
-  if(typeof p.retirerConnecteur==='string'){const c=trouver(e.connecteurs,p.retirerConnecteur);e.connecteurs=e.connecteurs.filter(x=>x!==c);return {etat:e,dit:'Connecteur « '+c.nom+' » retiré.',oublie:c.id}}
-  for(const [champ,l,permis] of [['skillGroupe',e.skills,POUR_SKILLS],['connecteurGroupe',e.connecteurs,POUR_CONNECTEURS]])if(Array.isArray(p[champ])){
-    const [i,g,oui]=p[champ],x=trouver(l,i);if(!permis.includes(g)||typeof oui!=='boolean')throw Error('Ce réglage ne peut pas changer.');
+  if(typeof p.retirerConnecteur==='string'){const c=trouver(e.connecteurs,p.retirerConnecteur);e.connecteurs=e.connecteurs.filter(x=>x!==c);return {etat:e,dit:'Connecteur « '+c.nom+' » retiré.',...(c.genre==='site'?{}:{oublie:c.id})}}
+  for(const [champ,l] of [['skillGroupe',e.skills],['connecteurGroupe',e.connecteurs]])if(Array.isArray(p[champ])){
+    const [i,g,oui]=p[champ],x=trouver(l,i),permis=l===e.skills?POUR_SKILLS:permisDe(x);if(!permis.includes(g)||typeof oui!=='boolean')throw Error('Ce réglage ne peut pas changer.');
     x.groupes=permis.filter(y=>y===g?oui:x.groupes.includes(y));return {etat:e,dit:'« '+x.nom+' » sert à : '+nomsDes(x.groupes)+'.'};
   }
   for(const [champ,l] of [['skillOui',e.skills],['connecteurOui',e.connecteurs]])if(Array.isArray(p[champ])){
@@ -175,6 +206,7 @@ function changer(etat,p,id){
   }
   if(Array.isArray(p.outil)){
     const c=trouver(e.connecteurs,p.outil[0]),o=c.outils.find(x=>x.nom===p.outil[1]);if(!o||typeof p.outil[2]!=='boolean')throw Error('Ce réglage ne peut pas changer.');
+    if(c.genre==='site')throw Error('Un site ne fait que lire : allume-le ou coupe-le en entier.');
     if(o.sorte==='bloque')throw Error('Cet outil peut modifier, envoyer ou supprimer quelque chose : JARVIS le bloque.');
     o.oui=p.outil[2];return {etat:e,dit:'Outil « '+o.nom+' » '+(o.oui?'allumé.':'coupé.')};
   }
@@ -200,8 +232,9 @@ function poser(etat,x,l){
   return {etat:e,dit:'Connecteur « '+c.nom+' » relié : '+c.outils.length+(c.outils.length>1?' outils':' outil')+', '+(on?on+(on>1?' allumés':' allumé'):'aucun allumé')+(non?', '+non+(non>1?' bloqués':' bloqué'):'')+'.'+(on?'':' Clique sur « Outils » pour allumer ceux que tu veux.')};
 }
 /* Pour la fenêtre : tout, sauf le texte entier des skills, lu seulement quand on veut le modifier. */
-const decrire=etat=>({skills:etat.skills.map(({guide,...s})=>({...s,taille:guide.length})),connecteurs:etat.connecteurs.map(c=>({id:c.id,nom:c.nom,url:c.url,hote:hoteDe(c.url),cle:c.cle,oui:c.oui,groupes:c.groupes,outils:c.outils.map(o=>({nom:o.nom,dit:o.dit,sorte:o.sorte,oui:o.oui}))})),
-  equipes:K.GROUPES.filter(g=>POUR_SKILLS.includes(g.id)||POUR_CONNECTEURS.includes(g.id)).map(g=>({id:g.id,nom:g.nom,skills:POUR_SKILLS.includes(g.id),connecteurs:POUR_CONNECTEURS.includes(g.id)}))});
-const api={lire,lireFichier,adresse,hoteDe,lireOutils,guide,outils,CONSIGNE,rendu,direOutils,appel,reponse,changer,verifierNouveau,poser,decrire,APPELS,GUIDE_MAX,SKILLS_MAX,CONNECTEURS_MAX,POUR_SKILLS,POUR_CONNECTEURS};
+const decrire=etat=>({skills:etat.skills.map(({guide,...s})=>({...s,taille:guide.length})),connecteurs:etat.connecteurs.map(c=>({id:c.id,nom:c.nom,...(c.genre==='site'?{genre:'site',cat:c.cat,cherche:W.cherche(c)}:{}),url:c.url,hote:hoteDe(c.url),cle:c.cle,oui:c.oui,groupes:c.groupes,outils:c.outils.map(o=>({nom:o.nom,dit:o.dit,sorte:o.sorte,oui:o.oui}))})),
+  catalogue:W.CATALOGUE.map(c=>({id:c.id,nom:c.nom,dit:c.dit,moteur:!!c.moteur,mcp:!!c.mcp,url:c.url,pour:c.pour.filter(g=>permisDe(c.mcp?{}:{genre:'site'}).includes(g)),compte:c.compte||'',cid:etat.connecteurs.find(x=>c.mcp?x.url===c.url:x.cat===c.id)?.id||''})),
+  equipes:K.GROUPES.filter(g=>POUR_SKILLS.includes(g.id)||POUR_SITES.includes(g.id)).map(g=>({id:g.id,nom:g.nom,skills:POUR_SKILLS.includes(g.id),connecteurs:POUR_CONNECTEURS.includes(g.id),sites:POUR_SITES.includes(g.id)}))});
+const api={lire,lireFichier,adresse,hoteDe,lireOutils,guide,outils,moteurs,sites,CONSIGNE,rendu,direOutils,appel,reponse,changer,verifierNouveau,poser,decrire,APPELS,GUIDE_MAX,SKILLS_MAX,CONNECTEURS_MAX,POUR_SKILLS,POUR_CONNECTEURS,POUR_SITES};
 if(N)module.exports=api;else root.Ajouts=api;
 })(globalThis);

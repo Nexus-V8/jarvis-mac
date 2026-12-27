@@ -95,11 +95,12 @@ Réponds uniquement en JSON {"reponses":[{"n":0,"texte":"...","delicat":true}]}.
 const SCHEMA={type:'object',properties:{reponses:{type:'array',items:{type:'object',properties:{n:{type:'integer'},texte:{type:'string'},delicat:{type:'boolean'}},required:['n','texte','delicat'],additionalProperties:false}}},required:['reponses'],additionalProperties:false};
 /* Ses moments occupés, sans les titres : de quoi proposer une heure, sans dévoiler à qui il a rendez-vous. */
 const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],jourDit=t=>{const d=new Date(t);return JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear()};
 const h2=t=>{const d=new Date(t),m=d.getMinutes();return d.getHours()+' h'+(m?(m<10?'0':'')+m:'')};
-function occupe(evenements,maintenant){
-  const l=(Array.isArray(evenements)?evenements:[]).filter(e=>e&&!e.jour&&e.fin>maintenant&&e.debut<e.fin).sort((a,b)=>a.debut-b.debut).slice(0,12);
+function occupe(evenements,maintenant,max=12){
+  const l=(Array.isArray(evenements)?evenements:[]).filter(e=>e&&!e.jour&&e.fin>maintenant&&e.debut<e.fin).sort((a,b)=>a.debut-b.debut).slice(0,max);
   return l.length?'\nMoments où {{prenom}} est occupé (n\'écris jamais pourquoi) : '+l.map(e=>JOURS[new Date(e.debut).getDay()]+' '+new Date(e.debut).getDate()+' de '+h2(e.debut)+' à '+h2(e.fin)).join(' ; ')+'.':'';
 }
-const api={adresse,nomAffiche,sensible,signaux,suspect,injection,classe,reponseSure,lignes,occupe,plier,propre,DIT,ACCUSER,REPONDRE,SCHEMA,NOREPLY,SERVICE};
+const api={adresse,nomAffiche,sensible,signaux,suspect,injection,classe,reponseSure,lignes,occupe,jourDit,plier,propre,DIT,ACCUSER,REPONDRE,SCHEMA,NOREPLY,SERVICE};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Courrier=api;
 })(globalThis);
