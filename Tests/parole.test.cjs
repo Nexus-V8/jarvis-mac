@@ -150,6 +150,11 @@ test('Esprit : à la limite de Claude, ChatGPT reçoit la même consigne, avec s
   r=esprit({},{equipe:true,web:true},true);assert.equal(r.codex,null,'l’équipe ne passe pas par là');
   r=esprit({},{equipe:true,web:true,cerveau:'chatgpt'});assert.equal(r.ap(r.codex,'--web-search'),'disabled','un agent envoyé chez ChatGPT n’a pas Internet');
 });
+test('Esprit : ChatGPT choisi comme cerveau répond à tout, sans Claude, même si le relais est éteint',surMac,()=>{
+  for(const d of [{},{equipe:true,modele:'opus',maximum:true},{profond:true}]){const r=esprit({cerveau:'chatgpt',relais:false},d);assert.equal(r.valeur,'reponse de chatgpt',JSON.stringify(d));assert.equal(r.claude,null,'Claude n’est jamais appelé');assert.equal(r.consigne,'Ton cerveau est ChatGPT, d’OpenAI.');assert.equal(r.ap(r.codex,'--web-search'),'disabled');assert.ok(r.codex.includes('shell_tool'),'ses outils restent coupés')}
+  assert.equal(esprit({cerveau:'chatgpt'},{equipe:true,modele:'opus',maximum:true}).ap(esprit({cerveau:'chatgpt'},{equipe:true,modele:'opus',maximum:true}).codex,'--effort'),'high');
+  const r=esprit({cerveau:'compte',relais:false},{cerveau:'chatgpt'});assert.equal(r.codex,null,'relais éteint : ChatGPT ne reçoit rien');assert.match(r.erreur,/pas encore relié/);
+});
 /* ---------- les vrais compteurs ---------- */
 const limites=(a,b)=>JSON.stringify({type:'rate_limit_event',rate_limit_info:{status:'allowed',unifiedWindows:{five_hour:a,seven_day:b}}})+'\n';
 test('Esprit : le niveau de Claude arrive avec sa réponse, sans question de plus ; un niveau illisible est ignoré',surMac,()=>{

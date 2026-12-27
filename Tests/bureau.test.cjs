@@ -186,6 +186,24 @@ test('« Où en est Claude ? » : les vrais chiffres, jamais inventés',()=>{
   assert.match(banc().q.compteur(),/Je ne connais pas encore le niveau de Claude/);
   assert.match(banc({r:{niveaux:NIV(.99,.2,0,0,n-9*3600e3)}}).q.compteur(),/Claude : 0 pour cent utilisés sur les cinq heures/,'l’heure de retour est passée : c’est reparti à zéro');
 });
+test('Sans compte Claude, le bureau montre le vrai cerveau : jamais « Opus » quand c’est ChatGPT ou Gemini qui travaille',async()=>{
+  for(const [principal,nom] of [['chatgpt','ChatGPT'],['gemini','Gemini'],['ollama','Ollama'],['compte','Claude'],[undefined,'Claude']]){
+    const vu=new Set(),b=banc({r:{principal},change:q=>{if(q)for(const x of q.etat().groupes.flatMap(g=>g.membres))if(x.cerveau)vu.add(x.cerveau)}});
+    b.q.mission('écris une histoire','createur');await b.jusque(()=>b.q.etat().creations.length===1);const claude=nom==='Claude';
+    assert.ok(vu.size>0);for(const c of vu)assert.equal(c===principal,!claude,principal+' : '+c);assert.ok(b.q.compteur().includes(' avec '+nom+' aujourd’hui'),b.q.compteur());
+    assert.equal(/Claude/.test(b.q.compteur()),claude);assert.equal(b.q.etat().principal,claude?'':principal);if(!claude)assert.equal(S.leCerveau(principal)[0],nom);
+    assert.ok(b.pense.every(d=>!d.cerveau),'une seule réserve : pas de deuxième cerveau inventé');
+  }
+});
+test('Un autre bureau arrive : l’ancien disparaît en entier, et la taille du sol suit',()=>{
+  const g=(m)=>{const c=require('node:child_process').spawnSync(process.execPath,['-e',`globalThis.BUREAU=${JSON.stringify(JSON.stringify({modele:m}))};const B=require('./Cerveau/bureaux.js'),K=require('./Cerveau/chef.js');console.log(JSON.stringify({rangees:B.rangees,vides:B.vides(),groupes:K.GROUPES.map(g=>({id:g.id,nom:g.nom,place:g.place,h:g.h,membres:g.membres.map(x=>({cle:x.cle,nom:x.nom,etat:''}))}))}))`],{cwd:require('node:path').join(__dirname,'..'),encoding:'utf8'});return JSON.parse(c.stdout)};
+  const etats={creation:g('creation'),maths:g('maths'),techno:g('techno')},s=S.creerScene({vie:true}),rangs=()=>S.taille.NV;
+  for(const de of ['creation','techno','maths','creation']){const e=etats[de],v=s.version();s.recevoir(e);
+    assert.deepEqual(s.salles.map(x=>x.id),e.groupes.map(x=>x.id),de);assert.equal(s.gens.length,1+e.groupes.flatMap(x=>x.membres).length);assert.equal(s.gens.filter(q=>q.chef).length,1);
+    assert.equal(new Set(s.salles.map(x=>x.u+','+x.v)).size,s.salles.length,'jamais deux pièces au même endroit');assert.equal(s.version(),v+1);assert.equal(rangs(),e.rangees*S.taille.RV+(e.rangees-1)*S.taille.CO);
+    for(let i=0;i<5;i++)s.tic(100);s.recevoir(e);assert.equal(s.version(),v+1,'le même bureau n’est pas refait')}
+  assert.ok(!s.salles.some(x=>x.id==='concours'));S.mesurer(3);
+});
 test('Claude bientôt fini : prévenu une seule fois à 80 %, une fois à 95 %, et le relais est annoncé',async()=>{
   const b=banc({r:{chatgpt:true,niveaux:NIV(.5,.4)}});await b.temps(1,5);assert.equal(b.dits.length,0);
   b.reg.niveaux=NIV(.82,.4);await b.temps(6,30);assert.equal(b.dits.length,1);assert.match(b.dits[0],/Claude est à 82 pour cent de ta limite des cinq heures.*ChatGPT prendra le relais/);

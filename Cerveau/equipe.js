@@ -173,6 +173,8 @@ function creerEquipe(hote){
   }
   const niveaux=()=>{const r=hote.reglages().niveaux;if(r&&typeof r==='object')for(const k of ['claude','chatgpt'])if(r[k])m.niveaux[k]=r[k];return m.niveaux};
   const usure=()=>K.niveau(niveaux().claude,maintenant||Date.now())?.part||0;
+  /* Le nom vrai du cerveau qui travaille : sans compte Claude, « Opus » ou « Sonnet » n'existent pas, tout passe par le cerveau choisi par la personne. */
+  const PRINCIPAUX={chatgpt:'ChatGPT',gemini:'Gemini',ollama:'Ollama'},principal=()=>Object.hasOwn(PRINCIPAUX,hote.reglages().principal||'')?hote.reglages().principal:'',vrai=c=>c&&principal()&&!['ollama','chatgpt'].includes(c)?principal():c||'',nomCerveau=c=>PRINCIPAUX[vrai(c)]||K.CERVEAUX[c]?.nom||'';
   const possible=(plus={})=>({local:!!hote.reglages().local,gpt:relais()&&(K.niveau(niveaux().chatgpt,maintenant||Date.now())?.part||0)<.97,part:usure(),...plus});
   async function penser(id,d0){
     const {modele:voulu,...d}=d0,ici=vif[id];
@@ -810,7 +812,7 @@ function creerEquipe(hote){
       m.missions.unshift({id:ids[i],t:l,agent:e.agent,texte:e.quoi,etat:'attente',projet:p.id,n:i+1,cerveau:e.cerveau,mot:e.mot,...(base?{base:base.id}:{}),...(e.apres.length?{apres:e.apres.map(k=>ids[k])}:{})});
     });
     const noms=[...new Set(plan.etapes.map(e=>K.groupeDe(e.agent).nom))];
-    noter('chef','Plan de « '+p.nom+' » : '+plan.etapes.map((e,i)=>(i+1)+'. '+nomDe(e.agent)+' ('+K.CERVEAUX[e.cerveau].nom+')').join(', ')+'.');
+    noter('chef','Plan de « '+p.nom+' » : '+plan.etapes.map((e,i)=>(i+1)+'. '+nomDe(e.agent)+' ('+nomCerveau(e.cerveau)+')').join(', ')+'.');
     dire('Le plan de « '+p.nom+' » est prêt : '+(large?'C’est un gros projet : j’autorise jusqu’à huit petites IA en même temps, quatre avec Claude et quatre avec ChatGPT. ':'')+(plan.etapes.length>1?plan.etapes.length+' étapes, avec les '+noms.join(', les ').replace(/, les ([^,]*)$/,' et les $1'):'une étape, pour les '+noms[0])+'. Je te préviens quand c’est fini.');
   }
   /* Le grand chef regarde le résultat avec ses yeux avant de l'annoncer. Une panne ne retarde rien : il n'en parle simplement pas. */
@@ -861,7 +863,7 @@ function creerEquipe(hote){
       if(ensembleMax()===MAX_GROS&&(x.cerveau==='chatgpt')!==(famille==='chatgpt'))x.cerveau=famille==='chatgpt'?'chatgpt':K.HABITUDE[x.agent]||'sonnet';
       const projet=projetDe(x.projet),lien={suite:x.suite,bases:[...new Set([...fichiers,x.base].filter(Boolean))],...(x.voix?{voix:true}:{}),...(x.cerveau?{cerveau:x.cerveau}:{}),...(projet?{projet:projet.id,entier:projet.demande,sortie:{}}:{})};
       x.etat='travaille';x.membre=qui;
-      if(projet)parler('chef',qui,x.mot||'C’est pour toi : '+propre(x.texte,120)+'. Prends '+K.CERVEAUX[x.cerveau||'sonnet'].nom+'.',projet.id);
+      if(projet)parler('chef',qui,x.mot||'C’est pour toi : '+propre(x.texte,120)+'. Prends '+nomCerveau(x.cerveau||'sonnet')+'.',projet.id);
       for(const p of avant)if(p.etat==='fini'&&p.membre&&p.membre!==qui)parler(p.membre,qui,m.creations.find(c=>c.id===p.creation)?.mot||'Mon fichier est fini, je te le passe.',x.projet||'',{porte:true});
       travailler(qui,x.texte,async()=>{try{const r=await metier(qui,x.texte,x.tel,dits.join('\n'),lien),s=r&&r.creation?r.dit:r;if(r&&r.creation)x.creation=r.creation;else if(lien.sortie?.creation)x.creation=lien.sortie.creation;x.sortie=String(s||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,' ').slice(0,3000);x.fin=maintenant;x.etat='fini'}catch(e){
         if(e instanceof Arrete){x.etat='rate';throw e}
@@ -1345,7 +1347,7 @@ function creerEquipe(hote){
     },
     /* « Où en est Claude ? » : les vrais chiffres donnés par Claude et ChatGPT, sans aucune question à une IA. */
     compteur(){
-      const r=hote.reglages();return K.direNiveaux(niveaux(),Math.max(maintenant,Date.now()))+' Mon équipe a fait '+m.appels.n+' tâches sur '+max()+' avec Claude aujourd’hui'+(r.chatgpt?', et '+(m.appels.g||0)+' sur '+max()+' avec ChatGPT':'')+'.';
+      const r=hote.reglages(),n=niveaux(),moi=PRINCIPAUX[principal()];return (moi?K.direNiveaux({chatgpt:principal()==='chatgpt'&&n.chatgpt||null},Math.max(maintenant,Date.now()),moi):K.direNiveaux(n,Math.max(maintenant,Date.now())))+' Mon équipe a fait '+m.appels.n+' tâches sur '+max()+' avec '+(moi||'Claude')+' aujourd’hui'+(r.chatgpt?', et '+(m.appels.g||0)+' sur '+max()+' avec ChatGPT':'')+'.';
     },
     /* « Analyse cette vidéo et refais-moi la même mais pour moi » : la vidéo joue, il continue sa vie, l’équipe raconte à la fin. */
     async video(voeu,refaire=false,ou=''){
@@ -1417,14 +1419,14 @@ function creerEquipe(hote){
     eveil(){const r=hote.reglages();return !!(r.equipe&&r.nuit&&secteur&&r.ia)},
     etat(){
       const r=hote.reglages();
-      return {actif:!!r.equipe,appels:m.appels.n,max:max(),relais:hote.reglages().chatgpt?{n:m.appels.g||0,max:max()}:null,local:!!hote.reglages().local,affaires:m.affaires.slice(0,20),repos:!dispo(),agents:AGENTS.filter(a=>ici(a.id)).map(a=>({...a,...(CREATION?{}:direAgent(a)),actif:actif(a.id),travaille:!!vif[a.id]&&!vif[a.id].discret,quoi:vif[a.id]?.quoi||'',journal:(m.carnets[a.id]||[]).slice(0,12)})),
+      return {actif:!!r.equipe,principal:principal(),appels:m.appels.n,max:max(),relais:hote.reglages().chatgpt?{n:m.appels.g||0,max:max()}:null,local:!!hote.reglages().local,affaires:m.affaires.slice(0,20),repos:!dispo(),agents:AGENTS.filter(a=>ici(a.id)).map(a=>({...a,...(CREATION?{}:direAgent(a)),actif:actif(a.id),travaille:!!vif[a.id]&&!vif[a.id].discret,quoi:vif[a.id]?.quoi||'',journal:(m.carnets[a.id]||[]).slice(0,12)})),
         creations:m.creations.slice(0,40),avalider:m.avalider,missions:m.missions.filter(x=>x.etat==='attente'||x.etat==='travaille'),
         // Le bureau à l'écran : seulement ce qui se passe vraiment.
         rangees:BU.rangees,vides:BU.vides(),bureau:{...BU.decrire(bureau),attend:JSON.stringify(bureau)!==JSON.stringify(BU.actuel),neufs:BU.composer(bureau).map(g=>({id:g.id,nom:g.nom,role:g.role,perso:!!g.perso,socle:BU.SOCLE.includes(g.id),grandir:BU.peutGrandir(g),membres:g.membres.map(x=>({cle:x.cle,nom:x.nom,role:x.role}))})),leger:!!BU.modele.leger,soir:!!BU.modele.soir},
-        groupes:K.GROUPES.map(g=>({id:g.id,agent:g.agent,nom:g.nom,un:g.un,role:g.role,fabrique:!!g.fabrique,local:!!g.local,place:g.place,h:g.h,exemples:g.exemples||[],reglages:O.decrire(m.groupes,g.id,{blender:r.blender}),membres:g.membres.map(x=>{const v=vif[x.cle],vrai=v&&(!v.discret||v.vie||v.ronde);return {cle:x.cle,nom:x.nom,prenom:m.vie.prenoms[x.cle]||'',role:x.role,etat:!vrai?'':v.vie?'libre':'travaille',quoi:vrai?v.quoi:'',cerveau:vrai&&v.cerveau||'',projet:vrai&&v.projet||'',couple:conjoint(x.cle)?nomme(conjoint(x.cle)):'',look:m.vie.looks[x.cle]||null,style:K.decrireLook(m.vie.looks[x.cle]),parle:m.vie.voix[x.cle]||'',envie:m.vie.passe[x.cle]?.[0]?.p||'',corps:m.vie.corps[x.cle]?{...m.vie.corps[x.cle],chez:m.vie.corps[x.cle].qui?nomme(m.vie.corps[x.cle].qui):''}:null}})})),
+        groupes:K.GROUPES.map(g=>({id:g.id,agent:g.agent,nom:g.nom,un:g.un,role:g.role,fabrique:!!g.fabrique,local:!!g.local,place:g.place,h:g.h,exemples:g.exemples||[],reglages:O.decrire(m.groupes,g.id,{blender:r.blender}),membres:g.membres.map(x=>{const v=vif[x.cle],actif=v&&(!v.discret||v.vie||v.ronde);return {cle:x.cle,nom:x.nom,prenom:m.vie.prenoms[x.cle]||'',role:x.role,etat:!actif?'':v.vie?'libre':'travaille',quoi:actif?v.quoi:'',cerveau:actif?vrai(v.cerveau):'',projet:actif&&v.projet||'',couple:conjoint(x.cle)?nomme(conjoint(x.cle)):'',look:m.vie.looks[x.cle]||null,style:K.decrireLook(m.vie.looks[x.cle]),parle:m.vie.voix[x.cle]||'',envie:m.vie.passe[x.cle]?.[0]?.p||'',corps:m.vie.corps[x.cle]?{...m.vie.corps[x.cle],chez:m.vie.corps[x.cle].qui?nomme(m.vie.corps[x.cle].qui):''}:null}})})),
         ajouts:{...J.decrire(m.ajouts),bloques:Object.entries(bloques).map(([id,b])=>({id,nom:b.nom,dit:W.direSouci(b,b.quoi)}))},
-        chef:{quoi:vif.chef?.quoi||'',cerveau:vif.chef?.cerveau||'',journal:(m.carnets.chef||[]).slice(0,12)},ensemble:enTravail(),ensembleMax:ensembleMax(),
-        projets:m.projets.slice(0,8).map(p=>({id:p.id,nom:p.nom,demande:p.demande,etat:p.etat,t:p.t,appels:p.appels||0,creation:p.creation||'',etapes:m.missions.filter(x=>x.projet===p.id).sort((a,b)=>a.n-b.n).map(x=>({n:x.n,groupe:K.groupeDe(x.agent).nom,quoi:x.texte,cerveau:x.cerveau,etat:x.etat,membre:x.membre?nomme(x.membre):''}))})),
+        chef:{quoi:vif.chef?.quoi||'',cerveau:vrai(vif.chef?.cerveau),journal:(m.carnets.chef||[]).slice(0,12)},ensemble:enTravail(),ensembleMax:ensembleMax(),
+        projets:m.projets.slice(0,8).map(p=>({id:p.id,nom:p.nom,demande:p.demande,etat:p.etat,t:p.t,appels:p.appels||0,creation:p.creation||'',etapes:m.missions.filter(x=>x.projet===p.id).sort((a,b)=>a.n-b.n).map(x=>({n:x.n,groupe:K.groupeDe(x.agent).nom,quoi:x.texte,cerveau:vrai(x.cerveau),etat:x.etat,membre:x.membre?nomme(x.membre):''}))})),
         paroles:m.paroles.slice(-80),sondage:m.sondage&&{...m.sondage,reponses:m.sondage.reponses.map(x=>({...x,nom:nomme(x.qui)}))},espace:{objets:m.vie.espace.objets.map(o=>({...o,par:nomme(o.par)})),sols:m.vie.espace.sols},mur:m.vie.posts.slice(0,12).map(p=>({...p,nom:nomme(p.qui)})),libre:!!r.local&&r.libre!==false,
         niveaux:{claude:(n=>n&&{cinq:K.part(n.cinq,Date.now()),cinqRetour:n.cinq?.retour||0,semaine:K.part(n.semaine,Date.now()),semaineRetour:n.semaine?.retour||0})(niveaux().claude)||null,chatgpt:(n=>n&&{cinq:K.part(n.cinq,Date.now()),cinqRetour:n.cinq?.retour||0,semaine:K.part(n.semaine,Date.now()),semaineRetour:n.semaine?.retour||0})(niveaux().chatgpt)||null}};
     }

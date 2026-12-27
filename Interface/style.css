@@ -52,6 +52,7 @@ p{color:var(--sub);margin:0 0 12px}small{display:block;color:var(--sub);font-siz
 .groupe,.projet,.mot,.valider{background:var(--carte);border-radius:16px;box-shadow:var(--ombre)}.groupe{margin:10px 0 14px}
 .ligne{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 16px;min-height:52px;position:relative}
 .ligne+.ligne:before,.ajout:before,.membre:before,.note:before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line)}
+.ligne[hidden]:first-child+.ligne:before{display:none}
 .ligne>span{flex:1 1 40%;min-width:0}.ligne input[type=text]{flex:0 1 270px;min-width:0}.ligne select{max-width:290px}.ligne input[type=number]{width:110px;flex:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ligne .row{justify-content:flex-end}
 .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 18px}.choix button{white-space:normal;text-align:left;padding:15px 16px;border-radius:16px;background:var(--carte);box-shadow:var(--ombre);display:flex;flex-direction:column;gap:4px;justify-content:flex-start;position:relative}.choix b{font-size:15px;font-weight:650;padding-right:28px}

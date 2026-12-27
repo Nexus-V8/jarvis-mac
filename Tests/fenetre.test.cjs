@@ -29,6 +29,12 @@ test('Chez la prof de maths, rien ne parle de robot, d’imprimante 3D ni de fil
   });
   assert.match(JS,/blocImprimante'\)\.hidden=!etat\.reglages\.imprimante&&!ids\.includes\('robot3d'\)/);
 });
+test('Dans l’application, le bureau d’exemple n’est jamais dessiné : la fenêtre attend le vrai',()=>{
+  const M=lire('Sources/main.m'),H=lire('Interface/index.html');assert.ok(M.includes('@"principal":[Reglages lire:@"cerveau"]'));assert.ok(M.includes('@"chatgpt":@([Esprit relaisPret]&&![[Reglages lire:@"cerveau"] isEqual:@"chatgpt"])'),'ChatGPT n’est pas compté deux fois');
+  const cartes=[...H.matchAll(/data-cerveau="(\w+)"( hidden)?/g)].map(x=>x[1]+(x[2]?' caché':''));assert.deepEqual(cartes,['compte caché','chatgpt','gemini','ollama','claude','aucun']);
+  assert.deepEqual([...lire('Sources/Reglages.m').match(/@"cerveau":@\[([^\]]*)\]/)[1].matchAll(/@"(\w+)"/g)].map(x=>x[1]).sort(),cartes.map(x=>x.split(' ')[0]).sort());
+  assert.match(JS,/let etat=natif\?\{\.\.\.exemple,equipe:null\}:exemple/);assert.match(JS,/const q=etat\.equipe;if\(!q\|\|!q\.agents\)return;/);
+});
 test('Les idées proposées dans le Bureau partent au groupe qui les propose',()=>{
   for(const modele of ['creation','maths','techno'])avec(modele,r=>{const E=r('Cerveau/equipe'),K=r('Cerveau/chef');let n=0;for(const g of K.GROUPES)for(const s of g.exemples||[]){n++;assert.ok(s.length<120,s);const qui=E.pourQui(s);assert.ok(K.groupeDe(qui)||K.membre(qui),s+' → '+qui)}if(modele!=='creation')assert.ok(n>=10,modele+' : '+n+' idées')});
 });

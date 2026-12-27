@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U9+HpsHVA3/eBdzimAfwcRCe3Dn8fE27gRwVfCzu0Zk=' 'sha256-Ht97t8q0LWdLzGPO8tAsxAqJQ3+/6wGwfMrzv4lAAYo=' 'sha256-G3bIcAQEL4vLfSYI+g0jTyeZx8txJWonXwa23dGeYec='; style-src 'sha256-w+Fn+yCrn3wbrYE+n3Zy1y6ci9tWfSB9DgNrNlKFQsI='; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zHS/pwPHdBs9HtzZ+8XLZeE9Q2uWcDYS2MIZoqxmZcc=' 'sha256-Ht97t8q0LWdLzGPO8tAsxAqJQ3+/6wGwfMrzv4lAAYo=' 'sha256-zl8KOSI9kI0ay7TXJAkXYOxGWOOrQ2JNkoAar6ryMAQ='; style-src 'sha256-amS9IO5kV/6ZOEpOSmXzOy1ouRUAffKFDYUIqObLFPw='; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réglages de JARVIS</title>
 <style>/* Le style suit les règles d'Apple : le verre est réservé à ce qui flotte (barre latérale, onglets, barre de commande, messages).
@@ -59,6 +59,7 @@ p{color:var(--sub);margin:0 0 12px}small{display:block;color:var(--sub);font-siz
 .groupe,.projet,.mot,.valider{background:var(--carte);border-radius:16px;box-shadow:var(--ombre)}.groupe{margin:10px 0 14px}
 .ligne{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 16px;min-height:52px;position:relative}
 .ligne+.ligne:before,.ajout:before,.membre:before,.note:before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line)}
+.ligne[hidden]:first-child+.ligne:before{display:none}
 .ligne>span{flex:1 1 40%;min-width:0}.ligne input[type=text]{flex:0 1 270px;min-width:0}.ligne select{max-width:290px}.ligne input[type=number]{width:110px;flex:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ligne .row{justify-content:flex-end}
 .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 18px}.choix button{white-space:normal;text-align:left;padding:15px 16px;border-radius:16px;background:var(--carte);box-shadow:var(--ombre);display:flex;flex-direction:column;gap:4px;justify-content:flex-start;position:relative}.choix b{font-size:15px;font-weight:650;padding-right:28px}
@@ -239,8 +240,8 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
  <label class="ligne"><span>Lire mes messages<small>iMessage, SMS et WhatsApp. Le Facteur te prévient et prépare tes réponses</small></span><input type="checkbox" role="switch" data-cle="veilleMessages"></label>
   <div class="ligne"><span>Accès aux messages<small>Dans « Accès complet au disque », active JARVIS</small></span><button data-ouvrir="disque">Autoriser</button></div>
  </div>
- <p>Le grand chef choisit le cerveau de chacun : <span id="legende"></span>.</p>
- <p>Les agents utilisent le même abonnement que toi : plus ils travaillent, plus ta limite baisse. Avec Claude, le début de tes mails et de tes messages non lus, et tes dernières phrases, partent chez Anthropic pour qu’ils puissent travailler. Quand ChatGPT prend le relais, elles partent chez OpenAI. Un message iMessage ou WhatsApp attend toujours ton accord. Quand une IA fait une page, des photos de cette page partent aussi au cerveau qui la vérifie : jamais ton écran. Rien n’est supprimé. Leurs fichiers sont dans le dossier JARVIS, Équipe.</p>
+ <p id="noteLegende">Le grand chef choisit le cerveau de chacun : <span id="legende"></span>.</p>
+ <p><span id="noteOu">Les agents utilisent le même abonnement que toi : plus ils travaillent, plus ta limite baisse. Avec Claude, le début de tes mails et de tes messages non lus, et tes dernières phrases, partent chez Anthropic pour qu’ils puissent travailler. Quand ChatGPT prend le relais, elles partent chez OpenAI.</span> Un message iMessage ou WhatsApp attend toujours ton accord. Quand une IA fait une page, des photos de cette page partent aussi au cerveau qui la vérifie : jamais ton écran. Rien n’est supprimé. Leurs fichiers sont dans le dossier JARVIS, Équipe.</p>
  </div>
 </section>
 
@@ -393,6 +394,7 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
  <header class="titre" data-teinte="cerveau"><svg aria-hidden="true"><use href="#i-cerveau"/></svg><div><h1>Cerveau</h1><p>Les commandes simples marchent sans cerveau. Il sert à discuter, comprendre les phrases compliquées et coder.</p></div></header>
  <div class="choix" role="radiogroup" aria-label="Cerveau">
   <button role="radio" data-cerveau="compte" hidden><b>Mon compte Claude</b><small>Le plus puissant. Compris dans un abonnement Pro ou Max. Environ 300 Mo.</small></button>
+  <button role="radio" data-cerveau="chatgpt"><b>ChatGPT</b><small>Puissant. Avec ton abonnement ChatGPT, dans sa limite.</small></button>
   <button role="radio" data-cerveau="gemini"><b>Gemini</b><small>Gratuit, bon niveau, 0 Mo. Limité chaque jour.</small></button>
   <button role="radio" data-cerveau="ollama"><b>Ollama</b><small>Gratuit et privé. Prend 1,4 à 5 Go, code des choses simples.</small></button>
   <button role="radio" data-cerveau="claude"><b>Clé Claude</b><small>Même puissance, sans abonnement. Payant à chaque demande.</small></button>
@@ -404,10 +406,11 @@ h3{font-size:14px;font-weight:650;margin:0;overflow-wrap:anywhere}.projet ol,#di
   <label class="ligne"><span>Puissance<small>Tes demandes comptent dans la limite de ton abonnement</small></span><select data-cle="force"><option value="fort">Maximum : Opus pour coder</option><option value="econome">Économe : dure plus longtemps</option></select></label>
   <label class="ligne"><span>Vraies questions<small>Pourquoi, comment, ton avis… En Maximum seulement</small></span><select data-cle="questions"><option value="sonnet">Sonnet</option><option value="opus">Opus</option></select></label>
  </div>
- <div id="blocRelais"><h2>Quand Claude est à sa limite</h2>
+ <div id="blocRelais"><h2 id="titreRelais">Quand Claude est à sa limite</h2>
  <div class="groupe">
-  <label class="ligne"><span>Passer sur ChatGPT<small>Avec ton abonnement ChatGPT, et la même réserve pour l’équipe</small></span><input type="checkbox" role="switch" data-cle="relais"></label>
+  <label class="ligne" id="ligneRelais"><span>Passer sur ChatGPT<small>Avec ton abonnement ChatGPT, et la même réserve pour l’équipe</small></span><input type="checkbox" role="switch" data-cle="relais"></label>
   <div class="ligne"><span>Ton compte ChatGPT<small id="gptEtat"></small></span><div class="row"><button class="primary" id="installerGPT">Installer</button><button class="primary" id="connecterGPT">Me connecter</button><button id="verifierGPT">Vérifier</button></div></div>
+  <div class="vide" id="notePrincipal" hidden>JARVIS passe par Codex, le programme officiel d’OpenAI. Tes demandes partent chez OpenAI, avec ton prénom et ce qu’il faut pour répondre. Ta santé et tes confidences restent sur ce Mac.</div>
  </div>
  </div>
  <div id="blocPetit"><h2>Petit cerveau sur le Mac</h2>
@@ -502,6 +505,8 @@ function mesurer(n){
 }
 const TOUR=.42,SPORT=['muscle','etire','saute'],ALLURES={marche:1,court:1.9,flane:.55},GESTES={dormir:['dort',''],lire:['assis','livre'],asseoir:['assis',''],danser:['danse',''],boire:['','tasse'],regarder:['','']};
 const CERVEAUX={opus:['Opus 5.6','#ff9e6d','le plus difficile'],sonnet:['Sonnet 5.6','#c9a6ff','le travail courant'],haiku:['Haiku 5.5','#8fe388','le simple et rapide'],ollama:['Ollama','#f1f5f8','reste sur ton Mac'],chatgpt:['ChatGPT','#63d8c5','un autre regard, et le relais']};
+/* Le cerveau choisi par la personne, quand ce n'est pas un compte Claude. Le grand chef ne le propose pas : il n'y a que lui. */
+const AUTRES={gemini:['Gemini','#8fb8ff','ton cerveau']},leCerveau=c=>CERVEAUX[c]||AUTRES[c];
 const PROJETS=['#ffd873','#8fb8ff','#ff9ed2','#9be28f'];
 const COULEURS={'.':'',n:'#1b2430',b:'#ffffff',r:'#ff6b6b',o:'#ffa94d',j:'#ffd873',v:'#6fd08c',c:'#6dedda',u:'#6ea8ff',m:'#c9a6ff',p:'#ff9ed2'};
 const court=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s};
@@ -509,7 +514,7 @@ const court=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s
 /* ---------- 1. la scène ---------- */
 /* vie : celles qui n'ont pas de mission vont où elles ont décidé d'aller. */
 function creerScene({calme=false,dit=()=>{},vie=false}={}){
-  let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false,libres=[];
+  let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false,libres=[],plan='',version=0;
   const chef={id:'chef',chef:true,k:3,nom:CHEF.nom,h:CHEF.h,salle:CHEF,su:CHEF.u+8,sv:CHEF.v+4};poser(chef);gens.push(chef);
   const qui=id=>gens.find(x=>x.id===id);
   function poser(q){Object.assign(q,{u:q.su,v:q.sv,dir:1,chemin:[],ici:q.salle,dehors:false,chez:'',bulle:'',fin:0,occupe:null,libreA:0,tient:'',pas:0,etat:'',quoi:'',cerveau:'',couleur:'',look:null,couple:'',place:null,visite:null,tour:0,pose:'',allee:null,quitte:false,nomme:'',voeu:null,cleV:'',fait:true,arrivee:false,vite:1})}
@@ -523,8 +528,10 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   /* L'état réel de l'équipe, tel que le cerveau l'envoie. */
   function recevoir(e){
     if(!e||!Array.isArray(e.groupes))return;
-    if(!salles.length&&e.rangees){mesurer(e.rangees);tracer()}if(Array.isArray(e.vides))libres=e.vides;
-    if(salles.length<e.groupes.length)installer(e.groupes);
+    // D'autres groupes, d'autres petites IA ou d'autres places : on vide tout et on refait le bureau. Jamais deux bureaux l'un sur l'autre.
+    const neuf=JSON.stringify([e.rangees||0,e.groupes.map(g=>[g.id,g.nom,g.place||0,g.membres.map(x=>x.cle)])]);
+    if(neuf!==plan){plan=neuf;version++;salles.length=0;file.length=0;gens.length=0;pret=false;if(e.rangees)mesurer(e.rangees);tracer();poser(chef);gens.push(chef);installer(e.groupes)}
+    if(Array.isArray(e.vides))libres=e.vides;
     couleurs=new Map((e.projets||[]).filter(p=>p.etat==='plan'||p.etat==='travail').slice().reverse().map((p,i)=>[p.id,PROJETS[i%PROJETS.length]]));
     for(const x of e.groupes.flatMap(g=>g.membres)){const q=qui(x.cle);if(q)Object.assign(q,{etat:x.etat,quoi:x.quoi,cerveau:x.cerveau,couleur:x.etat==='travaille'?couleurs.get(x.projet)||'#8fb8ff':x.etat==='libre'?'#f1f5f8':'',look:x.look||null,couple:x.couple||'',nomme:x.prenom||'',h:x.look&&Number.isFinite(x.look.teinte)?x.look.teinte:q.h0})}
     repos=vie&&e.libre!==false&&e.actif!==false;
@@ -636,7 +643,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   }
   /* La fenêtre était cachée : on ne rejoue pas le passé, tout le monde est à sa place. */
   function sauter(){while(file.length)dit(file.shift());for(const q of gens){if(q.occupe&&q.occupe.phase==='marche'&&q.occupe.de===q.id)dit(q.occupe);q.occupe=null;q.bulle='';debout(q);q.allee=null;q.dehors=false;q.chez='';q.chemin=[];q.quitte=false;q.u=q.su;q.v=q.sv;q.ici=q.salle}if(repos)poserToutes()}
-  return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,vides:()=>libres,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
+  return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,version:()=>version,vides:()=>libres,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
 }
 
 /* ---------- 2. le dessin : tout est petit, puis agrandi sans lisser ---------- */
@@ -834,7 +841,7 @@ function creerDessin(toile,scene){
     o.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());
     c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=F<1;c.clearRect(0,0,toile.width,toile.height);c.drawImage(petit,0,0,LW*F,LH*F);
     const Z=F/P;c.setTransform(P,0,0,P,0,0);c.textAlign='left';c.textBaseline='alphabetic';for(const s of toutes())enseigne(s,Z);
-    for(const q of gens)if(q.etat&&CERVEAUX[q.cerveau]&&!q.bulle){const [nom,coul]=CERVEAUX[q.cerveau];c.font=police(700,11);const w=c.measureText(nom).width+12,x=X(q.u,q.v)*Z-w/2,y=(Y(q.u,q.v)-(q.chef?38:33))*Z-13;c.fillStyle='#0f1820';c.fillRect(x-2,y-2,w+4,20);c.fillStyle=coul;c.fillRect(x,y,w,16);c.fillStyle='#101820';c.fillText(nom,x+6,y+12)}
+    for(const q of gens)if(q.etat&&leCerveau(q.cerveau)&&!q.bulle){const [nom,coul]=leCerveau(q.cerveau);c.font=police(700,11);const w=c.measureText(nom).width+12,x=X(q.u,q.v)*Z-w/2,y=(Y(q.u,q.v)-(q.chef?38:33))*Z-13;c.fillStyle='#0f1820';c.fillRect(x-2,y-2,w+4,20);c.fillStyle=coul;c.fillRect(x,y,w,16);c.fillStyle='#101820';c.fillText(nom,x+6,y+12)}
     // Leur prénom, sous leurs pieds : pour savoir qui appeler.
     c.font=police(700,Math.max(9,Math.min(12,Z*6)));c.textAlign='center';c.lineWidth=3;c.lineJoin='round';c.strokeStyle='rgba(10,16,24,.85)';
     for(const q of gens)if(q.nomme){const x=X(q.u,q.v)*Z,y=(Y(q.u,q.v)+(q.pose==='dort'||q.pose==='assis'?9:6))*Z+6;c.strokeText(q.nomme,x,y);c.fillStyle=T(q.h,80,84);c.fillText(q.nomme,x,y)}
@@ -849,7 +856,7 @@ function creerDessin(toile,scene){
 
 /* ---------- 3. le bureau ---------- */
 function creerBureau(toile,{calme=false,choisir=()=>{},dit=()=>{},visible=()=>true}={}){
-  const scene=creerScene({calme,dit,vie:true}),dessin=creerDessin(toile,scene);let choisi='',avant=0,dernier=0;
+  const scene=creerScene({calme,dit,vie:true}),dessin=creerDessin(toile,scene);let choisi='',avant=0,dernier=0,dessine=0;
   const large=()=>toile.parentElement.clientWidth;
   toile.addEventListener('click',e=>{const r=toile.getBoundingClientRect(),s=dessin.salleA(e.clientX-r.left,e.clientY-r.top);if(s)choisir(s)});
   function image(t){
@@ -857,13 +864,13 @@ function creerBureau(toile,{calme=false,choisir=()=>{},dit=()=>{},visible=()=>tr
     if(!visible()){avant=0;return}
     // Trente images par seconde quand on travaille ou qu'on parle, seize pour la vie du jardin, huit quand tout est calme : le Mac se repose aussi.
     if(t-dernier<(scene.anime()?32:scene.repos()?60:120))return;dernier=t;
-    if(large()&&dessin.largeur()!==Math.max(560,large()))dessin.placer(large());
+    if(large()&&(dessin.largeur()!==Math.max(560,large())||dessine!==scene.version())){dessine=scene.version();dessin.placer(large())}   // un autre bureau : le sol et sa taille changent aussi
     if(!avant||t-avant>1500)scene.sauter();else scene.tic(Math.min(140,t-avant));avant=t;dessin.dessiner(choisi);
   }
   requestAnimationFrame(image);
   return {recevoir:e=>scene.recevoir(e),choisir:s=>{choisi=s},portrait:dessin.portrait,scene};
 }
-const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,ETANG,EMPLACEMENTS,GESTES,mesurer,get taille(){return {RU,RV,CO,NU,NV,FOND}}};
+const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,leCerveau,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,ETANG,EMPLACEMENTS,GESTES,mesurer,get taille(){return {RU,RV,CO,NU,NV,FOND}}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Bureau=api;
 })(globalThis);
 </script>
@@ -906,7 +913,7 @@ Object.assign(exemple.equipe,{ensemble:3,ensembleMax:4,libre:true,chef:{quoi:'',
  (exemple.equipe.mur||[]).forEach(p=>{p.nom=noms[p.qui==='chercheur'?0:4];p.texte=p.texte.replace('Dialoguiste','Simone').replace('Dessinatrice','Violette')});
  if(exemple.equipe.groupes.length===10)exemple.equipe.espace={sols:{robot3d:170},objets:['fontaine','lampadaire','parasol','potager','feu','tente','statue','fleurs','sapin','trampoline','bibliotheque','cabane'].map((quoi,n)=>({quoi,n,par:'Oscar'}))};
  if(exemple.equipe.groupes.length===10)exemple.equipe.sondage={t:ILYA(6),question:'Est-ce que tu t’ennuies ?',fini:true,reponses:[['Gaston','non','Pas du tout, je range mes idées par taille.'],['Violette','peu','Un peu, il manque du bleu dans ma journée.'],['Achille','non','Non, je regarde les couches monter.'],['Félix','oui','Oui ! Donne-moi un film à regarder.']].map(([nom,avis,texte])=>({nom,avis,texte}))}}
-let etat=exemple,minuterie;
+let etat=natif?{...exemple,equipe:null}:exemple,minuterie;   // dans l'application, le bureau d'exemple n'est jamais dessiné : on attend le vrai
 async function appeler(op,champs={}){
   if(natif)return natif.postMessage({...champs,op});
   if(op==='etat')return exemple;if(op==='equipeComptes')return JSON.stringify([['google','Google','oui'],['tiktok','TikTok','non'],['instagram','Instagram','non'],['facebook','Facebook (Marketplace)','non'],['leboncoin','Leboncoin','']].map(([id,nom,etat])=>({id,nom,etat})));if(['modeles','raccourcis'].includes(op))return [];
@@ -965,7 +972,8 @@ function peindre(){
   statut('compteEtat',etat.compte,'Connecté','Pas encore connecté');$('connecterClaude').hidden=etat.compte;$('connecterClaude').disabled=!etat.claudeCode;
   $('iphoneEtat').textContent=etat.iphoneTexte||(r.iphoneChat?'Relié. Écris-toi un message dans Messages : elle répond au même endroit':'Un code à quatre chiffres à t’envoyer à toi-même, une seule fois');$('relierIphone').hidden=!!r.iphoneChat;$('debrancherIphone').hidden=!r.iphoneChat;
   document.querySelector('[data-cerveau=compte]').hidden=!r.compteClaude;$('blocPetit').hidden=r.cerveau==='aucun';
-  $('blocRelais').hidden=r.cerveau!=='compte';statut('gptEtat',etat.relaisPret,'Connecté, prêt à prendre le relais',etat.codex?'Installé, pas encore connecté':'Pas encore installé');$('installerGPT').hidden=etat.codex;$('connecterGPT').hidden=!etat.codex||etat.relaisPret;
+  const gpt=r.cerveau==='chatgpt';$('blocRelais').hidden=r.cerveau!=='compte'&&!gpt;$('ligneRelais').hidden=gpt;$('notePrincipal').hidden=!gpt;$('titreRelais').textContent=gpt?'Relier ChatGPT':'Quand Claude est à sa limite';
+  statut('gptEtat',etat.relaisPret,gpt?'Connecté':'Connecté, prêt à prendre le relais',etat.codex?'Installé, pas encore connecté':'Pas encore installé');$('installerGPT').hidden=etat.codex;$('connecterGPT').hidden=!etat.codex||etat.relaisPret;
   $('petitEtat').textContent=etat.petitPret?'Prêt. Gratuit et privé, il ne sert qu’aux tâches simples':r.petit?'Installation en cours, elle se fait toute seule':'Environ 4 Go avec Ollama. Tout s’installe tout seul';
   statut('geminiEtat',etat.cleGemini,'Clé enregistrée dans le Trousseau','Pas encore de clé');
   $('blocVoix').hidden=etat.qualiteVoix>=2;$('voixTitre').textContent='Ta voix actuelle est la voix de base du Mac. Relance l’installation pour ajouter la voix IA.';
@@ -991,7 +999,7 @@ let choisi='chef',salle=null;const dits=new Set();
 const quandT=t=>{const s=(Date.now()-t)/6e4;return s<1?'à l’instant':s<60?'il y a '+Math.round(s)+' min':s<1440?'il y a '+Math.round(s/60)+' h':'il y a '+Math.round(s/1440)+' j'};
 const quandV=t=>{const d=new Date(t),h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?'à '+h:d.toLocaleDateString('fr-FR',{weekday:'long'})+' à '+h};
 const ordre=(op,champs,b)=>{if(b)b.disabled=true;return appeler(op,champs).then(s=>{if(typeof s==='string'&&s)dire(s);return true}).catch(e=>{erreur(e);return false}).finally(()=>{if(b)b.disabled=false})};
-const teinte=(n,h)=>{n.classList.add('teinte');n.style.setProperty('--h',h);return n},cerveau=c=>Bureau.CERVEAUX[c]?.[0]||'';
+const teinte=(n,h)=>{n.classList.add('teinte');n.style.setProperty('--h',h);return n},cerveau=c=>Bureau.leCerveau(c)?.[0]||'';
 function choisir(id){choisi=id;salle?.choisir(id);peindreEquipe()}
 /* Un compteur : la part déjà utilisée, et l'heure où elle repart à zéro. */
 function jauge(nom,part,retour,seuil=.8){
@@ -999,13 +1007,15 @@ function jauge(nom,part,retour,seuil=.8){
   t.setAttribute('role','meter');t.setAttribute('aria-label',nom);t.setAttribute('aria-valuemin','0');t.setAttribute('aria-valuemax','100');t.setAttribute('aria-valuenow',String(n));
   if(part>=.95)d.classList.add('fini');else if(part>=seuil)d.classList.add('bientot');if(part>0&&retour)d.append(el('small','','repart '+quandV(retour)));return d;
 }
+const NOMS_IA={chatgpt:'ChatGPT',gemini:'Gemini',ollama:'Ollama'};   // le cerveau choisi, quand ce n'est pas un compte Claude
 function compteurs(q){
   const n=q.niveaux||{},carte=(nom,x,note)=>{const d=el('div','groupe compteur');d.append(el('h3','',nom));if(x)d.append(jauge('Cinq heures',x.cinq,x.cinqRetour),jauge('Semaine',x.semaine,x.semaineRetour));d.append(el('p','',note));return d};
   const c=n.claude&&Math.max(n.claude.cinq||0,n.claude.semaine||0);
+  const moi=q.principal,nomIA=NOMS_IA[moi]||'Claude';
   $('compteurs').replaceChildren(
-    carte('Claude',n.claude,!n.claude?'Je lirai son niveau à ta prochaine question.':c>=.95?(q.relais?'Presque fini : le travail passe sur ChatGPT.':'Presque fini. Relie ChatGPT pour continuer après.'):c>=.8?(q.relais?'Bientôt fini. Ensuite, ChatGPT prend le relais.':'Bientôt fini.'):'Il reste de la place.'),
-    ...(q.relais||n.chatgpt?[carte('ChatGPT',n.chatgpt,n.chatgpt?'Il prend le relais quand Claude est fini.':'Je lis son niveau, ça prend quelques secondes.')]:[]),
-    (()=>{const d=el('div','groupe compteur');d.append(el('h3','','La réserve de l’équipe'),jauge('Avec Claude',q.max?Math.min(1,q.appels/q.max):0,0,1.1));if(q.relais)d.append(jauge('Avec ChatGPT',q.relais.max?Math.min(1,q.relais.n/q.relais.max):0,0,1.1));d.append(el('p','',q.appels+' tâches sur '+q.max+' aujourd’hui avec Claude'+(q.relais?', '+q.relais.n+' sur '+q.relais.max+' avec ChatGPT':'')+'.'));return d})());
+    ...(moi?moi==='chatgpt'?[carte('ChatGPT',n.chatgpt,n.chatgpt?'C’est ton cerveau. Ces chiffres sont ceux de ton abonnement.':'Je lis son niveau, ça prend quelques secondes.')]:[]:[carte('Claude',n.claude,!n.claude?'Je lirai son niveau à ta prochaine question.':c>=.95?(q.relais?'Presque fini : le travail passe sur ChatGPT.':'Presque fini. Relie ChatGPT pour continuer après.'):c>=.8?(q.relais?'Bientôt fini. Ensuite, ChatGPT prend le relais.':'Bientôt fini.'):'Il reste de la place.')]),
+    ...(!moi&&(q.relais||n.chatgpt)?[carte('ChatGPT',n.chatgpt,n.chatgpt?'Il prend le relais quand Claude est fini.':'Je lis son niveau, ça prend quelques secondes.')]:[]),
+    (()=>{const d=el('div','groupe compteur');d.append(el('h3','','La réserve de l’équipe'),jauge('Avec '+nomIA,q.max?Math.min(1,q.appels/q.max):0,0,1.1));if(q.relais)d.append(jauge('Avec ChatGPT',q.relais.max?Math.min(1,q.relais.n/q.relais.max):0,0,1.1));d.append(el('p','',q.appels+' tâches sur '+q.max+' aujourd’hui avec '+nomIA+(q.relais?', '+q.relais.n+' sur '+q.relais.max+' avec ChatGPT':'')+'.'));return d})());
 }
 function projets(q){
   const l=(q.projets||[]).filter((p,i)=>p.etat==='plan'||p.etat==='travail'||i<2&&Date.now()-p.t<864e5),vifs=(q.projets||[]).filter(p=>p.etat==='plan'||p.etat==='travail').slice().reverse();
@@ -1189,7 +1199,8 @@ function peindreEquipe(){
   const attend=q.avalider.length;document.querySelector('[data-onglet=direct]').textContent='En direct'+(attend?' ('+attend+')':'');
   const n=q.ensemble||0;
   $('patronEtat').textContent=!q.actif?'Le bureau est en pause.':q.repos?'Pause : la limite est atteinte.':n?n+(n>1?' petites IA travaillent':' petite IA travaille')+(q.ensembleMax>4?' (gros projet : jusqu’à '+q.ensembleMax+')':'')+(q.projets?.some(p=>p.etat==='plan')?', et le chef prépare un plan.':'.'):q.chef?.quoi?'Le grand chef réfléchit.':q.libre?'Temps libre : chacun fait ce qu’il veut, même ne rien faire.':'Tout est calme. Le grand chef t’écoute.';
-  $('reserve').textContent=q.appels+' sur '+q.max+' avec Claude'+(q.relais?', '+q.relais.n+' sur '+q.relais.max+' avec ChatGPT':'');
+  const nomIA=NOMS_IA[q.principal]||'Claude';$('noteLegende').hidden=!!q.principal;if(q.principal)$('noteOu').textContent=q.principal==='ollama'?'Les agents travaillent avec Ollama, sur ce Mac.':'Les agents utilisent '+(q.principal==='chatgpt'?'le même abonnement que toi':'la même clé que toi')+' : plus ils travaillent, plus ta limite baisse. Le début de tes mails et de tes messages non lus, et tes dernières phrases, partent chez '+(q.principal==='chatgpt'?'OpenAI':'Google')+' pour qu’ils puissent travailler.';
+  $('reserve').textContent=q.appels+' sur '+q.max+' avec '+nomIA+(q.relais?', '+q.relais.n+' sur '+q.relais.max+' avec ChatGPT':'');
   projets(q);sondage(q);compteurs(q);peindreDires();
   $('blocAffaires').hidden=!q.affaires?.length;
   $('affaires').replaceChildren(...(q.affaires||[]).slice(0,6).map(c=>{const l=el('div','ligne'),x=el('span','',c.titre+', '+c.prix+' €'),b=el('button','','Voir');x.append(el('small','',(c.lieu?c.lieu+', ':'')+quandT(c.t)+'. Revente estimée : '+c.revente+' €. '+c.raison));b.onclick=()=>ordre('equipeAffaire',{id:c.id},b);l.append(x,b);return l}));
@@ -1312,7 +1323,7 @@ for(const b of tous('[data-onglet]'))b.onclick=()=>onglet(b.dataset.onglet);
 for(const c of tous('input[type=range]'))c.oninput=()=>remplir(c);
 if(natif)document.body.classList.add('mac');   // dans l'application, la fenêtre laisse passer un peu du fond d'écran
 for(const c of tous('[data-cle]'))c.onchange=()=>regler(c.dataset.cle,c.type==='checkbox'?c.checked:c.type==='range'||c.type==='number'?Number(c.value):c.value.trim());
-for(const b of tous('[data-cerveau]'))b.onclick=()=>regler('cerveau',b.dataset.cerveau).then(()=>{if(b.dataset.cerveau==='ollama')modeles()});
+for(const b of tous('[data-cerveau]'))b.onclick=()=>regler('cerveau',b.dataset.cerveau).then(()=>{if(b.dataset.cerveau==='ollama')modeles();if(b.dataset.cerveau==='chatgpt')relais()});
 for(const b of tous('[data-ouvrir]'))b.onclick=()=>ouvrir(b.dataset.ouvrir);
 for(const b of tous('[data-saisir]'))b.onclick=()=>appeler('cle',{nom:b.dataset.saisir}).then(ok=>{if(ok)dire('Clé enregistrée.')}).catch(erreur);
 for(const b of tous('[data-oublier]'))b.onclick=()=>appeler('oublier',{nom:b.dataset.oublier}).then(()=>dire('Clé effacée.')).catch(erreur);
@@ -1345,7 +1356,7 @@ function selonBureau(){
 }
 // Les autorisations changent dans Réglages Système : on relit en revenant sur la fenêtre.
 async function relire(){try{etat=await appeler('etat');voix(etat.voix);journal(etat.journal);peindre();peindreEquipe();if(etat.page)page(etat.page)}catch(e){erreur(e)}}
-window.onfocus=()=>{if(natif)relire().then(()=>{if(etat.reglages.cerveau==='compte'){compte();if(etat.codex&&!etat.relaisPret)relais()}})};
+window.onfocus=()=>{if(natif)relire().then(()=>{if(etat.reglages.cerveau==='compte'){compte();if(etat.codex&&!etat.relaisPret)relais()}if(etat.reglages.cerveau==='chatgpt'&&etat.codex&&!etat.relaisPret)relais()})};
 $('installerClaude').onclick=()=>appeler('installerClaude').then(()=>dire('Suis les étapes dans le Terminal, puis reviens ici.')).catch(erreur);
 $('connecterClaude').onclick=()=>appeler('connecterClaude').then(()=>dire('Connecte-toi dans ton navigateur, puis reviens ici.')).catch(erreur);
 $('installerGPT').onclick=()=>appeler('installerGPT').then(()=>dire('Suis les étapes dans le Terminal, puis reviens ici.')).catch(erreur);

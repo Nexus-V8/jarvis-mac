@@ -121,8 +121,8 @@
  <label class="ligne"><span>Lire mes messages<small>iMessage, SMS et WhatsApp. Le Facteur te prévient et prépare tes réponses</small></span><input type="checkbox" role="switch" data-cle="veilleMessages"></label>
   <div class="ligne"><span>Accès aux messages<small>Dans « Accès complet au disque », active JARVIS</small></span><button data-ouvrir="disque">Autoriser</button></div>
  </div>
- <p>Le grand chef choisit le cerveau de chacun : <span id="legende"></span>.</p>
- <p>Les agents utilisent le même abonnement que toi : plus ils travaillent, plus ta limite baisse. Avec Claude, le début de tes mails et de tes messages non lus, et tes dernières phrases, partent chez Anthropic pour qu’ils puissent travailler. Quand ChatGPT prend le relais, elles partent chez OpenAI. Un message iMessage ou WhatsApp attend toujours ton accord. Quand une IA fait une page, des photos de cette page partent aussi au cerveau qui la vérifie : jamais ton écran. Rien n’est supprimé. Leurs fichiers sont dans le dossier JARVIS, Équipe.</p>
+ <p id="noteLegende">Le grand chef choisit le cerveau de chacun : <span id="legende"></span>.</p>
+ <p><span id="noteOu">Les agents utilisent le même abonnement que toi : plus ils travaillent, plus ta limite baisse. Avec Claude, le début de tes mails et de tes messages non lus, et tes dernières phrases, partent chez Anthropic pour qu’ils puissent travailler. Quand ChatGPT prend le relais, elles partent chez OpenAI.</span> Un message iMessage ou WhatsApp attend toujours ton accord. Quand une IA fait une page, des photos de cette page partent aussi au cerveau qui la vérifie : jamais ton écran. Rien n’est supprimé. Leurs fichiers sont dans le dossier JARVIS, Équipe.</p>
  </div>
 </section>
 
@@ -275,6 +275,7 @@
  <header class="titre" data-teinte="cerveau"><svg aria-hidden="true"><use href="#i-cerveau"/></svg><div><h1>Cerveau</h1><p>Les commandes simples marchent sans cerveau. Il sert à discuter, comprendre les phrases compliquées et coder.</p></div></header>
  <div class="choix" role="radiogroup" aria-label="Cerveau">
   <button role="radio" data-cerveau="compte" hidden><b>Mon compte Claude</b><small>Le plus puissant. Compris dans un abonnement Pro ou Max. Environ 300 Mo.</small></button>
+  <button role="radio" data-cerveau="chatgpt"><b>ChatGPT</b><small>Puissant. Avec ton abonnement ChatGPT, dans sa limite.</small></button>
   <button role="radio" data-cerveau="gemini"><b>Gemini</b><small>Gratuit, bon niveau, 0 Mo. Limité chaque jour.</small></button>
   <button role="radio" data-cerveau="ollama"><b>Ollama</b><small>Gratuit et privé. Prend 1,4 à 5 Go, code des choses simples.</small></button>
   <button role="radio" data-cerveau="claude"><b>Clé Claude</b><small>Même puissance, sans abonnement. Payant à chaque demande.</small></button>
@@ -286,10 +287,11 @@
   <label class="ligne"><span>Puissance<small>Tes demandes comptent dans la limite de ton abonnement</small></span><select data-cle="force"><option value="fort">Maximum : Opus pour coder</option><option value="econome">Économe : dure plus longtemps</option></select></label>
   <label class="ligne"><span>Vraies questions<small>Pourquoi, comment, ton avis… En Maximum seulement</small></span><select data-cle="questions"><option value="sonnet">Sonnet</option><option value="opus">Opus</option></select></label>
  </div>
- <div id="blocRelais"><h2>Quand Claude est à sa limite</h2>
+ <div id="blocRelais"><h2 id="titreRelais">Quand Claude est à sa limite</h2>
  <div class="groupe">
-  <label class="ligne"><span>Passer sur ChatGPT<small>Avec ton abonnement ChatGPT, et la même réserve pour l’équipe</small></span><input type="checkbox" role="switch" data-cle="relais"></label>
+  <label class="ligne" id="ligneRelais"><span>Passer sur ChatGPT<small>Avec ton abonnement ChatGPT, et la même réserve pour l’équipe</small></span><input type="checkbox" role="switch" data-cle="relais"></label>
   <div class="ligne"><span>Ton compte ChatGPT<small id="gptEtat"></small></span><div class="row"><button class="primary" id="installerGPT">Installer</button><button class="primary" id="connecterGPT">Me connecter</button><button id="verifierGPT">Vérifier</button></div></div>
+  <div class="vide" id="notePrincipal" hidden>JARVIS passe par Codex, le programme officiel d’OpenAI. Tes demandes partent chez OpenAI, avec ton prénom et ce qu’il faut pour répondre. Ta santé et tes confidences restent sur ce Mac.</div>
  </div>
  </div>
  <div id="blocPetit"><h2>Petit cerveau sur le Mac</h2>

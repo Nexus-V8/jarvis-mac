@@ -110,6 +110,7 @@ static NSString *nommer(NSString *sys,NSString *nom){return [sys stringByReplaci
 +(BOOL)pret{
     NSString *c=[Reglages lire:@"cerveau"];
     if([c isEqual:@"compte"])return [self claudeCode].length>0&&!deconnecte;
+    if([c isEqual:@"chatgpt"])return [self relaisPret];
     if([c isEqual:@"gemini"])return [Coffre lire:@"gemini"].length>0;
     if([c isEqual:@"claude"])return [Coffre lire:@"claude"].length>0;
     return [c isEqual:@"ollama"]&&[[Reglages lire:@"modele"] length]>0;
@@ -272,13 +273,15 @@ static NSDictionary *fenetre(id part,id retour,double echelle){
    Tous ses outils sont coupés : il reçoit du texte et rend du texte, il ne peut lire aucun fichier ni rien lancer.
    Pas d’Internet non plus : sa recherche exige « code_mode_host », qui exécute du code sur le Mac. Une page piégée pourrait s’en servir. */
 +(NSString *)codex{
-    for(NSString *p in @[[NSHomeDirectory() stringByAppendingPathComponent:@".local/bin/codex"],@"/opt/homebrew/bin/codex",@"/usr/local/bin/codex",@"/Applications/Codex.app/Contents/Resources/codex"])
+    for(NSString *p in @[[NSHomeDirectory() stringByAppendingPathComponent:@".local/bin/codex"],@"/opt/homebrew/bin/codex",@"/usr/local/bin/codex",@"/Applications/Codex.app/Contents/Resources/codex",@"/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"])
         if([NSFileManager.defaultManager isExecutableFileAtPath:p])return p;
     return @"";
 }
 /* La recherche sur Internet : seulement avec le compte Claude, et tant qu’il n’est pas à sa limite. */
 +(BOOL)internet{return [[Reglages lire:@"cerveau"] isEqual:@"compte"]&&NSProcessInfo.processInfo.systemUptime>=claudeRepos;}
-+(BOOL)relaisPret{return [Reglages oui:@"relais"]&&relaisConnecte&&[self codex].length>0;}
+/* ChatGPT : le relais de Claude, ou le cerveau choisi par la personne. */
+static BOOL gptPrincipal(void){return [[Reglages lire:@"cerveau"] isEqual:@"chatgpt"];}
++(BOOL)relaisPret{return ([Reglages oui:@"relais"]||gptPrincipal())&&relaisConnecte&&[self codex].length>0;}
 +(NSTask *)tacheCodex:(NSArray *)args{
     NSTask *t=[self tache:args];t.executableURL=[NSURL fileURLWithPath:[self codex]];return t;
 }
@@ -301,7 +304,7 @@ static id sansPlafond(id x){
     NSFileManager *fm=NSFileManager.defaultManager;
     [fm createDirectoryAtPath:dos withIntermediateDirectories:YES attributes:@{NSFilePosixPermissions:@0700} error:NULL];
     NSString *consigne=[dos stringByAppendingPathComponent:@"consigne.txt"],*forme=[dos stringByAppendingPathComponent:@"forme.json"];
-    [nommer(sys,@"ChatGPT, d’OpenAI, parce que Claude est à sa limite") writeToFile:consigne atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+    [nommer(sys,gptPrincipal()?@"ChatGPT, d’OpenAI":@"ChatGPT, d’OpenAI, parce que Claude est à sa limite") writeToFile:consigne atomically:YES encoding:NSUTF8StringEncoding error:NULL];
     // Les images passent par un dossier privé, effacé juste après.
     NSMutableArray *vues=[NSMutableArray new];
     for(NSData *x in imagesDe(d)){NSString *f=[dos stringByAppendingPathComponent:[NSString stringWithFormat:@"image%02lu.jpg",(unsigned long)vues.count/2+1]];if([x writeToFile:f atomically:YES])[vues addObjectsFromArray:@[@"-i",f]];}
@@ -332,7 +335,7 @@ static id sansPlafond(id x){
             if(moi.codexEnCours==t)moi.codexEnCours=nil;
             if(!moi||n!=moi.ticket){r(nil,@"Interrompu.");return;}
             if(c==0&&dit.length){r(dit,nil);return;}
-            if([mal containsString:@"usage limit"]||[mal containsString:@"rate limit"])r(nil,@"ChatGPT a atteint sa limite aussi. On reprend plus tard.");
+            if([mal containsString:@"usage limit"]||[mal containsString:@"rate limit"])r(nil,gptPrincipal()?@"ChatGPT a atteint la limite de ton abonnement. On reprend plus tard.":@"ChatGPT a atteint sa limite aussi. On reprend plus tard.");
             else if([mal containsString:@"401"]||[mal containsString:@"log in"]||[mal containsString:@"not logged"]){relaisConnecte=NO;r(nil,@"Ton compte ChatGPT n’est plus connecté. Ouvre Réglages, puis Cerveau.");}
             else if([mal containsString:@"unexpected argument"]||[mal containsString:@"unknown feature"])r(nil,@"Le programme de ChatGPT a changé. Il faut mettre JARVIS à jour.");
             else r(nil,@"ChatGPT a eu un problème. Réessaie dans un instant.");
@@ -387,6 +390,7 @@ static id sansPlafond(id x){
             r(v,e);
         }];
     }
+    else if([qui isEqual:@"chatgpt"])[self chatgpt:sys demande:q donnees:d reponse:r];
     else if([qui isEqual:@"gemini"])[self gemini:sys demande:q donnees:d leger:![d[@"code"] boolValue]&&![d[@"fort"] boolValue] reponse:r];
     else if([qui isEqual:@"claude"])[self claude:sys demande:q donnees:d reponse:r];
     else [self ollama:sys demande:q donnees:d essai:0 reponse:r];

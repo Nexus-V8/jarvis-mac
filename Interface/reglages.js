@@ -36,7 +36,7 @@ Object.assign(exemple.equipe,{ensemble:3,ensembleMax:4,libre:true,chef:{quoi:'',
  (exemple.equipe.mur||[]).forEach(p=>{p.nom=noms[p.qui==='chercheur'?0:4];p.texte=p.texte.replace('Dialoguiste','Simone').replace('Dessinatrice','Violette')});
  if(exemple.equipe.groupes.length===10)exemple.equipe.espace={sols:{robot3d:170},objets:['fontaine','lampadaire','parasol','potager','feu','tente','statue','fleurs','sapin','trampoline','bibliotheque','cabane'].map((quoi,n)=>({quoi,n,par:'Oscar'}))};
  if(exemple.equipe.groupes.length===10)exemple.equipe.sondage={t:ILYA(6),question:'Est-ce que tu t’ennuies ?',fini:true,reponses:[['Gaston','non','Pas du tout, je range mes idées par taille.'],['Violette','peu','Un peu, il manque du bleu dans ma journée.'],['Achille','non','Non, je regarde les couches monter.'],['Félix','oui','Oui ! Donne-moi un film à regarder.']].map(([nom,avis,texte])=>({nom,avis,texte}))}}
-let etat=exemple,minuterie;
+let etat=natif?{...exemple,equipe:null}:exemple,minuterie;   // dans l'application, le bureau d'exemple n'est jamais dessiné : on attend le vrai
 async function appeler(op,champs={}){
   if(natif)return natif.postMessage({...champs,op});
   if(op==='etat')return exemple;if(op==='equipeComptes')return JSON.stringify([['google','Google','oui'],['tiktok','TikTok','non'],['instagram','Instagram','non'],['facebook','Facebook (Marketplace)','non'],['leboncoin','Leboncoin','']].map(([id,nom,etat])=>({id,nom,etat})));if(['modeles','raccourcis'].includes(op))return [];
@@ -95,7 +95,8 @@ function peindre(){
   statut('compteEtat',etat.compte,'Connecté','Pas encore connecté');$('connecterClaude').hidden=etat.compte;$('connecterClaude').disabled=!etat.claudeCode;
   $('iphoneEtat').textContent=etat.iphoneTexte||(r.iphoneChat?'Relié. Écris-toi un message dans Messages : elle répond au même endroit':'Un code à quatre chiffres à t’envoyer à toi-même, une seule fois');$('relierIphone').hidden=!!r.iphoneChat;$('debrancherIphone').hidden=!r.iphoneChat;
   document.querySelector('[data-cerveau=compte]').hidden=!r.compteClaude;$('blocPetit').hidden=r.cerveau==='aucun';
-  $('blocRelais').hidden=r.cerveau!=='compte';statut('gptEtat',etat.relaisPret,'Connecté, prêt à prendre le relais',etat.codex?'Installé, pas encore connecté':'Pas encore installé');$('installerGPT').hidden=etat.codex;$('connecterGPT').hidden=!etat.codex||etat.relaisPret;
+  const gpt=r.cerveau==='chatgpt';$('blocRelais').hidden=r.cerveau!=='compte'&&!gpt;$('ligneRelais').hidden=gpt;$('notePrincipal').hidden=!gpt;$('titreRelais').textContent=gpt?'Relier ChatGPT':'Quand Claude est à sa limite';
+  statut('gptEtat',etat.relaisPret,gpt?'Connecté':'Connecté, prêt à prendre le relais',etat.codex?'Installé, pas encore connecté':'Pas encore installé');$('installerGPT').hidden=etat.codex;$('connecterGPT').hidden=!etat.codex||etat.relaisPret;
   $('petitEtat').textContent=etat.petitPret?'Prêt. Gratuit et privé, il ne sert qu’aux tâches simples':r.petit?'Installation en cours, elle se fait toute seule':'Environ 4 Go avec Ollama. Tout s’installe tout seul';
   statut('geminiEtat',etat.cleGemini,'Clé enregistrée dans le Trousseau','Pas encore de clé');
   $('blocVoix').hidden=etat.qualiteVoix>=2;$('voixTitre').textContent='Ta voix actuelle est la voix de base du Mac. Relance l’installation pour ajouter la voix IA.';
@@ -121,7 +122,7 @@ let choisi='chef',salle=null;const dits=new Set();
 const quandT=t=>{const s=(Date.now()-t)/6e4;return s<1?'à l’instant':s<60?'il y a '+Math.round(s)+' min':s<1440?'il y a '+Math.round(s/60)+' h':'il y a '+Math.round(s/1440)+' j'};
 const quandV=t=>{const d=new Date(t),h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?'à '+h:d.toLocaleDateString('fr-FR',{weekday:'long'})+' à '+h};
 const ordre=(op,champs,b)=>{if(b)b.disabled=true;return appeler(op,champs).then(s=>{if(typeof s==='string'&&s)dire(s);return true}).catch(e=>{erreur(e);return false}).finally(()=>{if(b)b.disabled=false})};
-const teinte=(n,h)=>{n.classList.add('teinte');n.style.setProperty('--h',h);return n},cerveau=c=>Bureau.CERVEAUX[c]?.[0]||'';
+const teinte=(n,h)=>{n.classList.add('teinte');n.style.setProperty('--h',h);return n},cerveau=c=>Bureau.leCerveau(c)?.[0]||'';
 function choisir(id){choisi=id;salle?.choisir(id);peindreEquipe()}
 /* Un compteur : la part déjà utilisée, et l'heure où elle repart à zéro. */
 function jauge(nom,part,retour,seuil=.8){
@@ -129,13 +130,15 @@ function jauge(nom,part,retour,seuil=.8){
   t.setAttribute('role','meter');t.setAttribute('aria-label',nom);t.setAttribute('aria-valuemin','0');t.setAttribute('aria-valuemax','100');t.setAttribute('aria-valuenow',String(n));
   if(part>=.95)d.classList.add('fini');else if(part>=seuil)d.classList.add('bientot');if(part>0&&retour)d.append(el('small','','repart '+quandV(retour)));return d;
 }
+const NOMS_IA={chatgpt:'ChatGPT',gemini:'Gemini',ollama:'Ollama'};   // le cerveau choisi, quand ce n'est pas un compte Claude
 function compteurs(q){
   const n=q.niveaux||{},carte=(nom,x,note)=>{const d=el('div','groupe compteur');d.append(el('h3','',nom));if(x)d.append(jauge('Cinq heures',x.cinq,x.cinqRetour),jauge('Semaine',x.semaine,x.semaineRetour));d.append(el('p','',note));return d};
   const c=n.claude&&Math.max(n.claude.cinq||0,n.claude.semaine||0);
+  const moi=q.principal,nomIA=NOMS_IA[moi]||'Claude';
   $('compteurs').replaceChildren(
-    carte('Claude',n.claude,!n.claude?'Je lirai son niveau à ta prochaine question.':c>=.95?(q.relais?'Presque fini : le travail passe sur ChatGPT.':'Presque fini. Relie ChatGPT pour continuer après.'):c>=.8?(q.relais?'Bientôt fini. Ensuite, ChatGPT prend le relais.':'Bientôt fini.'):'Il reste de la place.'),
-    ...(q.relais||n.chatgpt?[carte('ChatGPT',n.chatgpt,n.chatgpt?'Il prend le relais quand Claude est fini.':'Je lis son niveau, ça prend quelques secondes.')]:[]),
-    (()=>{const d=el('div','groupe compteur');d.append(el('h3','','La réserve de l’équipe'),jauge('Avec Claude',q.max?Math.min(1,q.appels/q.max):0,0,1.1));if(q.relais)d.append(jauge('Avec ChatGPT',q.relais.max?Math.min(1,q.relais.n/q.relais.max):0,0,1.1));d.append(el('p','',q.appels+' tâches sur '+q.max+' aujourd’hui avec Claude'+(q.relais?', '+q.relais.n+' sur '+q.relais.max+' avec ChatGPT':'')+'.'));return d})());
+    ...(moi?moi==='chatgpt'?[carte('ChatGPT',n.chatgpt,n.chatgpt?'C’est ton cerveau. Ces chiffres sont ceux de ton abonnement.':'Je lis son niveau, ça prend quelques secondes.')]:[]:[carte('Claude',n.claude,!n.claude?'Je lirai son niveau à ta prochaine question.':c>=.95?(q.relais?'Presque fini : le travail passe sur ChatGPT.':'Presque fini. Relie ChatGPT pour continuer après.'):c>=.8?(q.relais?'Bientôt fini. Ensuite, ChatGPT prend le relais.':'Bientôt fini.'):'Il reste de la place.')]),
+    ...(!moi&&(q.relais||n.chatgpt)?[carte('ChatGPT',n.chatgpt,n.chatgpt?'Il prend le relais quand Claude est fini.':'Je lis son niveau, ça prend quelques secondes.')]:[]),
+    (()=>{const d=el('div','groupe compteur');d.append(el('h3','','La réserve de l’équipe'),jauge('Avec '+nomIA,q.max?Math.min(1,q.appels/q.max):0,0,1.1));if(q.relais)d.append(jauge('Avec ChatGPT',q.relais.max?Math.min(1,q.relais.n/q.relais.max):0,0,1.1));d.append(el('p','',q.appels+' tâches sur '+q.max+' aujourd’hui avec '+nomIA+(q.relais?', '+q.relais.n+' sur '+q.relais.max+' avec ChatGPT':'')+'.'));return d})());
 }
 function projets(q){
   const l=(q.projets||[]).filter((p,i)=>p.etat==='plan'||p.etat==='travail'||i<2&&Date.now()-p.t<864e5),vifs=(q.projets||[]).filter(p=>p.etat==='plan'||p.etat==='travail').slice().reverse();
@@ -319,7 +322,8 @@ function peindreEquipe(){
   const attend=q.avalider.length;document.querySelector('[data-onglet=direct]').textContent='En direct'+(attend?' ('+attend+')':'');
   const n=q.ensemble||0;
   $('patronEtat').textContent=!q.actif?'Le bureau est en pause.':q.repos?'Pause : la limite est atteinte.':n?n+(n>1?' petites IA travaillent':' petite IA travaille')+(q.ensembleMax>4?' (gros projet : jusqu’à '+q.ensembleMax+')':'')+(q.projets?.some(p=>p.etat==='plan')?', et le chef prépare un plan.':'.'):q.chef?.quoi?'Le grand chef réfléchit.':q.libre?'Temps libre : chacun fait ce qu’il veut, même ne rien faire.':'Tout est calme. Le grand chef t’écoute.';
-  $('reserve').textContent=q.appels+' sur '+q.max+' avec Claude'+(q.relais?', '+q.relais.n+' sur '+q.relais.max+' avec ChatGPT':'');
+  const nomIA=NOMS_IA[q.principal]||'Claude';$('noteLegende').hidden=!!q.principal;if(q.principal)$('noteOu').textContent=q.principal==='ollama'?'Les agents travaillent avec Ollama, sur ce Mac.':'Les agents utilisent '+(q.principal==='chatgpt'?'le même abonnement que toi':'la même clé que toi')+' : plus ils travaillent, plus ta limite baisse. Le début de tes mails et de tes messages non lus, et tes dernières phrases, partent chez '+(q.principal==='chatgpt'?'OpenAI':'Google')+' pour qu’ils puissent travailler.';
+  $('reserve').textContent=q.appels+' sur '+q.max+' avec '+nomIA+(q.relais?', '+q.relais.n+' sur '+q.relais.max+' avec ChatGPT':'');
   projets(q);sondage(q);compteurs(q);peindreDires();
   $('blocAffaires').hidden=!q.affaires?.length;
   $('affaires').replaceChildren(...(q.affaires||[]).slice(0,6).map(c=>{const l=el('div','ligne'),x=el('span','',c.titre+', '+c.prix+' €'),b=el('button','','Voir');x.append(el('small','',(c.lieu?c.lieu+', ':'')+quandT(c.t)+'. Revente estimée : '+c.revente+' €. '+c.raison));b.onclick=()=>ordre('equipeAffaire',{id:c.id},b);l.append(x,b);return l}));
@@ -442,7 +446,7 @@ for(const b of tous('[data-onglet]'))b.onclick=()=>onglet(b.dataset.onglet);
 for(const c of tous('input[type=range]'))c.oninput=()=>remplir(c);
 if(natif)document.body.classList.add('mac');   // dans l'application, la fenêtre laisse passer un peu du fond d'écran
 for(const c of tous('[data-cle]'))c.onchange=()=>regler(c.dataset.cle,c.type==='checkbox'?c.checked:c.type==='range'||c.type==='number'?Number(c.value):c.value.trim());
-for(const b of tous('[data-cerveau]'))b.onclick=()=>regler('cerveau',b.dataset.cerveau).then(()=>{if(b.dataset.cerveau==='ollama')modeles()});
+for(const b of tous('[data-cerveau]'))b.onclick=()=>regler('cerveau',b.dataset.cerveau).then(()=>{if(b.dataset.cerveau==='ollama')modeles();if(b.dataset.cerveau==='chatgpt')relais()});
 for(const b of tous('[data-ouvrir]'))b.onclick=()=>ouvrir(b.dataset.ouvrir);
 for(const b of tous('[data-saisir]'))b.onclick=()=>appeler('cle',{nom:b.dataset.saisir}).then(ok=>{if(ok)dire('Clé enregistrée.')}).catch(erreur);
 for(const b of tous('[data-oublier]'))b.onclick=()=>appeler('oublier',{nom:b.dataset.oublier}).then(()=>dire('Clé effacée.')).catch(erreur);
@@ -475,7 +479,7 @@ function selonBureau(){
 }
 // Les autorisations changent dans Réglages Système : on relit en revenant sur la fenêtre.
 async function relire(){try{etat=await appeler('etat');voix(etat.voix);journal(etat.journal);peindre();peindreEquipe();if(etat.page)page(etat.page)}catch(e){erreur(e)}}
-window.onfocus=()=>{if(natif)relire().then(()=>{if(etat.reglages.cerveau==='compte'){compte();if(etat.codex&&!etat.relaisPret)relais()}})};
+window.onfocus=()=>{if(natif)relire().then(()=>{if(etat.reglages.cerveau==='compte'){compte();if(etat.codex&&!etat.relaisPret)relais()}if(etat.reglages.cerveau==='chatgpt'&&etat.codex&&!etat.relaisPret)relais()})};
 $('installerClaude').onclick=()=>appeler('installerClaude').then(()=>dire('Suis les étapes dans le Terminal, puis reviens ici.')).catch(erreur);
 $('connecterClaude').onclick=()=>appeler('connecterClaude').then(()=>dire('Connecte-toi dans ton navigateur, puis reviens ici.')).catch(erreur);
 $('installerGPT').onclick=()=>appeler('installerGPT').then(()=>dire('Suis les étapes dans le Terminal, puis reviens ici.')).catch(erreur);

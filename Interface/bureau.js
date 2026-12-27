@@ -26,6 +26,8 @@ function mesurer(n){
 }
 const TOUR=.42,SPORT=['muscle','etire','saute'],ALLURES={marche:1,court:1.9,flane:.55},GESTES={dormir:['dort',''],lire:['assis','livre'],asseoir:['assis',''],danser:['danse',''],boire:['','tasse'],regarder:['','']};
 const CERVEAUX={opus:['Opus 5.6','#ff9e6d','le plus difficile'],sonnet:['Sonnet 5.6','#c9a6ff','le travail courant'],haiku:['Haiku 5.5','#8fe388','le simple et rapide'],ollama:['Ollama','#f1f5f8','reste sur ton Mac'],chatgpt:['ChatGPT','#63d8c5','un autre regard, et le relais']};
+/* Le cerveau choisi par la personne, quand ce n'est pas un compte Claude. Le grand chef ne le propose pas : il n'y a que lui. */
+const AUTRES={gemini:['Gemini','#8fb8ff','ton cerveau']},leCerveau=c=>CERVEAUX[c]||AUTRES[c];
 const PROJETS=['#ffd873','#8fb8ff','#ff9ed2','#9be28f'];
 const COULEURS={'.':'',n:'#1b2430',b:'#ffffff',r:'#ff6b6b',o:'#ffa94d',j:'#ffd873',v:'#6fd08c',c:'#6dedda',u:'#6ea8ff',m:'#c9a6ff',p:'#ff9ed2'};
 const court=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s};
@@ -33,7 +35,7 @@ const court=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s
 /* ---------- 1. la scène ---------- */
 /* vie : celles qui n'ont pas de mission vont où elles ont décidé d'aller. */
 function creerScene({calme=false,dit=()=>{},vie=false}={}){
-  let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false,libres=[];
+  let repos=false,saute=false,espace={objets:[],sols:{}};const gens=[],salles=[],vus=new Set(),file=[];let temps=0,couleurs=new Map(),pret=false,libres=[],plan='',version=0;
   const chef={id:'chef',chef:true,k:3,nom:CHEF.nom,h:CHEF.h,salle:CHEF,su:CHEF.u+8,sv:CHEF.v+4};poser(chef);gens.push(chef);
   const qui=id=>gens.find(x=>x.id===id);
   function poser(q){Object.assign(q,{u:q.su,v:q.sv,dir:1,chemin:[],ici:q.salle,dehors:false,chez:'',bulle:'',fin:0,occupe:null,libreA:0,tient:'',pas:0,etat:'',quoi:'',cerveau:'',couleur:'',look:null,couple:'',place:null,visite:null,tour:0,pose:'',allee:null,quitte:false,nomme:'',voeu:null,cleV:'',fait:true,arrivee:false,vite:1})}
@@ -47,8 +49,10 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   /* L'état réel de l'équipe, tel que le cerveau l'envoie. */
   function recevoir(e){
     if(!e||!Array.isArray(e.groupes))return;
-    if(!salles.length&&e.rangees){mesurer(e.rangees);tracer()}if(Array.isArray(e.vides))libres=e.vides;
-    if(salles.length<e.groupes.length)installer(e.groupes);
+    // D'autres groupes, d'autres petites IA ou d'autres places : on vide tout et on refait le bureau. Jamais deux bureaux l'un sur l'autre.
+    const neuf=JSON.stringify([e.rangees||0,e.groupes.map(g=>[g.id,g.nom,g.place||0,g.membres.map(x=>x.cle)])]);
+    if(neuf!==plan){plan=neuf;version++;salles.length=0;file.length=0;gens.length=0;pret=false;if(e.rangees)mesurer(e.rangees);tracer();poser(chef);gens.push(chef);installer(e.groupes)}
+    if(Array.isArray(e.vides))libres=e.vides;
     couleurs=new Map((e.projets||[]).filter(p=>p.etat==='plan'||p.etat==='travail').slice().reverse().map((p,i)=>[p.id,PROJETS[i%PROJETS.length]]));
     for(const x of e.groupes.flatMap(g=>g.membres)){const q=qui(x.cle);if(q)Object.assign(q,{etat:x.etat,quoi:x.quoi,cerveau:x.cerveau,couleur:x.etat==='travaille'?couleurs.get(x.projet)||'#8fb8ff':x.etat==='libre'?'#f1f5f8':'',look:x.look||null,couple:x.couple||'',nomme:x.prenom||'',h:x.look&&Number.isFinite(x.look.teinte)?x.look.teinte:q.h0})}
     repos=vie&&e.libre!==false&&e.actif!==false;
@@ -160,7 +164,7 @@ function creerScene({calme=false,dit=()=>{},vie=false}={}){
   }
   /* La fenêtre était cachée : on ne rejoue pas le passé, tout le monde est à sa place. */
   function sauter(){while(file.length)dit(file.shift());for(const q of gens){if(q.occupe&&q.occupe.phase==='marche'&&q.occupe.de===q.id)dit(q.occupe);q.occupe=null;q.bulle='';debout(q);q.allee=null;q.dehors=false;q.chez='';q.chemin=[];q.quitte=false;q.u=q.su;q.v=q.sv;q.ici=q.salle}if(repos)poserToutes()}
-  return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,vides:()=>libres,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
+  return {gens,salles,qui,recevoir,tic,sauter,temps:()=>temps,espace:()=>espace,version:()=>version,vides:()=>libres,anime:()=>file.length>0||gens.some(q=>q.occupe||q.bulle||q.etat),repos:()=>repos};
 }
 
 /* ---------- 2. le dessin : tout est petit, puis agrandi sans lisser ---------- */
@@ -358,7 +362,7 @@ function creerDessin(toile,scene){
     o.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());
     c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=F<1;c.clearRect(0,0,toile.width,toile.height);c.drawImage(petit,0,0,LW*F,LH*F);
     const Z=F/P;c.setTransform(P,0,0,P,0,0);c.textAlign='left';c.textBaseline='alphabetic';for(const s of toutes())enseigne(s,Z);
-    for(const q of gens)if(q.etat&&CERVEAUX[q.cerveau]&&!q.bulle){const [nom,coul]=CERVEAUX[q.cerveau];c.font=police(700,11);const w=c.measureText(nom).width+12,x=X(q.u,q.v)*Z-w/2,y=(Y(q.u,q.v)-(q.chef?38:33))*Z-13;c.fillStyle='#0f1820';c.fillRect(x-2,y-2,w+4,20);c.fillStyle=coul;c.fillRect(x,y,w,16);c.fillStyle='#101820';c.fillText(nom,x+6,y+12)}
+    for(const q of gens)if(q.etat&&leCerveau(q.cerveau)&&!q.bulle){const [nom,coul]=leCerveau(q.cerveau);c.font=police(700,11);const w=c.measureText(nom).width+12,x=X(q.u,q.v)*Z-w/2,y=(Y(q.u,q.v)-(q.chef?38:33))*Z-13;c.fillStyle='#0f1820';c.fillRect(x-2,y-2,w+4,20);c.fillStyle=coul;c.fillRect(x,y,w,16);c.fillStyle='#101820';c.fillText(nom,x+6,y+12)}
     // Leur prénom, sous leurs pieds : pour savoir qui appeler.
     c.font=police(700,Math.max(9,Math.min(12,Z*6)));c.textAlign='center';c.lineWidth=3;c.lineJoin='round';c.strokeStyle='rgba(10,16,24,.85)';
     for(const q of gens)if(q.nomme){const x=X(q.u,q.v)*Z,y=(Y(q.u,q.v)+(q.pose==='dort'||q.pose==='assis'?9:6))*Z+6;c.strokeText(q.nomme,x,y);c.fillStyle=T(q.h,80,84);c.fillText(q.nomme,x,y)}
@@ -373,7 +377,7 @@ function creerDessin(toile,scene){
 
 /* ---------- 3. le bureau ---------- */
 function creerBureau(toile,{calme=false,choisir=()=>{},dit=()=>{},visible=()=>true}={}){
-  const scene=creerScene({calme,dit,vie:true}),dessin=creerDessin(toile,scene);let choisi='',avant=0,dernier=0;
+  const scene=creerScene({calme,dit,vie:true}),dessin=creerDessin(toile,scene);let choisi='',avant=0,dernier=0,dessine=0;
   const large=()=>toile.parentElement.clientWidth;
   toile.addEventListener('click',e=>{const r=toile.getBoundingClientRect(),s=dessin.salleA(e.clientX-r.left,e.clientY-r.top);if(s)choisir(s)});
   function image(t){
@@ -381,12 +385,12 @@ function creerBureau(toile,{calme=false,choisir=()=>{},dit=()=>{},visible=()=>tr
     if(!visible()){avant=0;return}
     // Trente images par seconde quand on travaille ou qu'on parle, seize pour la vie du jardin, huit quand tout est calme : le Mac se repose aussi.
     if(t-dernier<(scene.anime()?32:scene.repos()?60:120))return;dernier=t;
-    if(large()&&dessin.largeur()!==Math.max(560,large()))dessin.placer(large());
+    if(large()&&(dessin.largeur()!==Math.max(560,large())||dessine!==scene.version())){dessine=scene.version();dessin.placer(large())}   // un autre bureau : le sol et sa taille changent aussi
     if(!avant||t-avant>1500)scene.sauter();else scene.tic(Math.min(140,t-avant));avant=t;dessin.dessiner(choisi);
   }
   requestAnimationFrame(image);
   return {recevoir:e=>scene.recevoir(e),choisir:s=>{choisi=s},portrait:dessin.portrait,scene};
 }
-const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,ETANG,EMPLACEMENTS,GESTES,mesurer,get taille(){return {RU,RV,CO,NU,NV,FOND}}};
+const api={creerScene,creerBureau,pixels,CASES,CERVEAUX,leCerveau,PROJETS,COULEURS,OBJETS,CHAPEAUX,PLACES,JARDIN,PISTE,ETANG,EMPLACEMENTS,GESTES,mesurer,get taille(){return {RU,RV,CO,NU,NV,FOND}}};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Bureau=api;
 })(globalThis);

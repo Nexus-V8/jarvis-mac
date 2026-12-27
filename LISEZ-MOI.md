@@ -37,13 +37,16 @@ JARVIS dit bonjour et demande **« Comment tu t'appelles ? »**. Réponds à voi
 ## Choisir son cerveau
 | Cerveau | Prix | Place | Niveau |
 |---|---|---|---|
+| ChatGPT | ton abonnement ChatGPT, dans sa limite | 300 Mo environ, 0 si l'app ChatGPT est là | très bon |
 | Clé Claude | payant à chaque demande | 0 Mo | le meilleur |
 | Gemini | gratuit, quota par jour | 0 Mo | bon |
 | Ollama | gratuit | 1,4 à 5 Go | simple |
 
 **Gemini gratuit et la vie privée** : avec la version gratuite, Google se sert de ce qui est envoyé pour améliorer ses produits, et des personnes peuvent le relire. Google demande de ne rien y mettre de personnel ([ses conditions](https://ai.google.dev/gemini-api/terms)). Pas de nom d'élève, donc. Et si le Facteur lit tes mails, prends plutôt Ollama ou une clé Claude, ou coupe-le.
 
-**Mon compte Claude** : ce choix n'apparaît plus sur une nouvelle installation. Il reste seulement sur un Mac où il servait déjà. Anthropic ne permet pas à une application partagée de proposer la connexion par abonnement ([règle officielle](https://code.claude.com/docs/en/legal-and-compliance)). Une nouvelle personne choisit donc Ollama, Gemini ou une clé Claude. Dans la suite de cette page, ce qui demande « ton compte Claude » (Internet dans la conversation, relais vers ChatGPT, compteur) n'existe donc pas chez elle.
+**Mon compte Claude** : ce choix n'apparaît plus sur une nouvelle installation. Il reste seulement sur un Mac où il servait déjà. Anthropic ne permet pas à une application partagée de proposer la connexion par abonnement ([règle officielle](https://code.claude.com/docs/en/legal-and-compliance)). Une nouvelle personne choisit donc ChatGPT, Ollama, Gemini ou une clé Claude. Dans la suite de cette page, ce qui demande « ton compte Claude » (Internet dans la conversation, relais vers ChatGPT) n'existe donc pas chez elle.
+
+**ChatGPT comme cerveau** : Réglages → Cerveau → ChatGPT, puis « Me connecter ». JARVIS passe par Codex, le programme officiel d'OpenAI : tu te connectes dans ton navigateur, et JARVIS ne voit ni ton mot de passe ni ton jeton. Si l'application ChatGPT est déjà sur le Mac, il se sert du programme qu'elle contient. Ses outils sont coupés : il reçoit du texte et rend du texte. Le Chercheur garde son propre navigateur. La santé et les confidences restent avec Ollama.
 
 ## Rapidité
 JARVIS exécute une commande simple 0,7 seconde après ta dernière parole. Pour une question, Claude est gardé prêt et JARVIS commence à parler dès la première phrase. Pour aller encore plus vite : Réglages → Écoute → Silence avant de répondre, et Réglages → Cerveau → Puissance « Économe ».
@@ -417,6 +420,7 @@ Ensuite, écris-toi dans cette conversation : il répond au même endroit, et se
 - **Couper** : « déconnecte mon iPhone ».
 
 ## Claude, puis ChatGPT, et le petit cerveau
+Cette partie parle d'un Mac qui a déjà « Mon compte Claude ». Ailleurs, l'équipe a une seule réserve de 40 tâches, avec le cerveau choisi, et le bureau affiche son vrai nom.
 - L'équipe fait 40 tâches avec Claude, puis 40 avec ChatGPT (réglable). Quand Claude atteint sa limite pendant que tu parles, ChatGPT répond à sa place.
 - ChatGPT passe par Codex, le programme officiel d'OpenAI, avec ton abonnement : Réglages → Cerveau → Installer. Ses outils sont coupés : il reçoit du texte, et parfois les images d'une vidéo ou d'une création. Les recherches sur Internet restent avec Claude.
 - « Installe le petit cerveau » ajoute Ollama et Qwen 3.5 4B, environ 4 Go. Il trie les mails sur ton Mac, gratuitement.

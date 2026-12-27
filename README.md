@@ -22,7 +22,7 @@ Tout est expliqué dans [LISEZ-MOI.md](LISEZ-MOI.md).
 ## Ce qu'il te faut
 - Un Mac avec macOS 14 ou plus récent. Il est essayé sur Apple Silicon. Sur un Mac Intel, personne ne l'a encore essayé.
 - Les outils gratuits d'Apple. L'installateur te les propose s'ils manquent.
-- Un cerveau, au choix : **Ollama** (gratuit, tout reste sur ton Mac), **Gemini** (gratuit, avec une limite par jour) ou une **clé Claude** (payante à l'usage). Sans cerveau, les commandes simples marchent quand même.
+- Un cerveau, au choix : **ChatGPT** (avec ton abonnement), **Ollama** (gratuit, tout reste sur ton Mac), **Gemini** (gratuit, avec une limite par jour) ou une **clé Claude** (payante à l'usage). Sans cerveau, les commandes simples marchent quand même.
 
 ## Installer
 1. Clique sur **Code**, puis **Download ZIP**, et ouvre le zip.
@@ -34,7 +34,7 @@ L'installateur compile le code sur ton Mac et télécharge la voix (environ 140 
 
 ## Ta vie privée
 - Tes données restent dans ton dossier `Library/Application Support/JARVIS`. Il n'y a ni compte JARVIS, ni serveur, ni statistiques.
-- Avec un cerveau en ligne (Gemini, Claude), ce que tu demandes lui est envoyé, avec ton prénom et ce qu'il faut pour répondre. Avec Ollama, rien ne sort pour réfléchir.
+- Avec un cerveau en ligne (ChatGPT, Gemini, Claude), ce que tu demandes lui est envoyé, avec ton prénom et ce qu'il faut pour répondre. Avec Ollama, rien ne sort pour réfléchir.
 - La santé et le sommeil ne sont lus que par Ollama, sur ton Mac.
 - JARVIS demande des autorisations fortes (micro, contrôle du Mac, écran si tu veux). Donne seulement celles dont tu as besoin.
 
@@ -44,7 +44,7 @@ Le code est libre : prends-le, change-le, partage-le. Lis [CONTRIBUTING.md](CONT
 ## In English
 JARVIS is a French-speaking voice assistant for macOS 14+. It lives in the menu bar, runs commands on your Mac, and has a pixel-art office where thirty small AIs plan, write, code and test. Three ready-made offices (creation, maths teacher, technology teacher) can be changed by voice, and the AIs browse with their own browser, never yours. It speaks and understands **French only** for now: a translation would be a great first contribution.
 
-Choose your own model: Ollama (local and free), Gemini, or a Claude API key. No account, no server, no analytics. To install, download the ZIP and run `zsh Installer.command`: it compiles the app on your Mac and downloads the voice model (about 140 MB). Messages are always read back and need a spoken "yes" before they are sent. See [CONTRIBUTING.md](CONTRIBUTING.md) for the safety rules every change must keep.
+Choose your own model: ChatGPT (your own subscription, through Codex), Ollama (local and free), Gemini, or a Claude API key. No account, no server, no analytics. To install, download the ZIP and run `zsh Installer.command`: it compiles the app on your Mac and downloads the voice model (about 140 MB). Messages are always read back and need a spoken "yes" before they are sent. See [CONTRIBUTING.md](CONTRIBUTING.md) for the safety rules every change must keep.
 
 ## Licence
 [MIT](LICENSE). Les éléments venus d'ailleurs sont dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md).

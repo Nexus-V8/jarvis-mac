@@ -350,9 +350,10 @@ function niveau(n,la){
   const s=(b??0)>(a??0);return {part:Math.max(a??0,b??0),fenetre:s?'semaine':'cinq',retour:(s?n.semaine:n.cinq)?.retour||0};
 }
 const pc=x=>Math.round(x*100);
-function direNiveaux(l,la){
+function direNiveaux(l,la,autre){
   const un=(nom,n)=>{const a=n&&part(n.cinq,la),b=n&&part(n.semaine,la);if(!n||(a===null&&b===null))return '';
     return nom+' : '+[a!==null?pc(a)+' pour cent utilisés sur les cinq heures'+(a>0&&n.cinq.retour?', ça repart '+quand(n.cinq.retour,la):''):'',b!==null?pc(b)+' pour cent sur la semaine'+(b>0&&n.semaine.retour?', ça repart '+quand(n.semaine.retour,la):''):''].filter(Boolean).join(', et ')+'.'};
+  if(autre)return un('ChatGPT',l?.chatgpt)||'Je ne connais pas le niveau de '+autre+'.';   // sans compte Claude, on ne parle pas de Claude
   return [un('Claude',l?.claude)||'Je ne connais pas encore le niveau de Claude, je le lirai à la prochaine question.',un('ChatGPT',l?.chatgpt)].filter(Boolean).join(' ');
 }
 

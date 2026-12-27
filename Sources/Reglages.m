@@ -22,7 +22,7 @@
     if(!v||!modele)return NO;
     if([modele isKindOfClass:NSString.class]){
         if(![v isKindOfClass:NSString.class]||[v length]>300)return NO;
-        NSDictionary *choix=@{@"couper":@[@"parler",@"mot",@"non"],@"accueil":@[@"voix",@"son",@"rien"],@"claque":@[@"ecouter",@"commande",@"rien"],@"equipeBudget":@[@"doux",@"normal",@"fort"],@"rythme":@[@"rare",@"normal",@"souvent"],@"force":@[@"fort",@"econome"],@"questions":@[@"sonnet",@"opus"],@"cerveau":@[@"compte",@"gemini",@"ollama",@"claude",@"aucun"],
+        NSDictionary *choix=@{@"couper":@[@"parler",@"mot",@"non"],@"accueil":@[@"voix",@"son",@"rien"],@"claque":@[@"ecouter",@"commande",@"rien"],@"equipeBudget":@[@"doux",@"normal",@"fort"],@"rythme":@[@"rare",@"normal",@"souvent"],@"force":@[@"fort",@"econome"],@"questions":@[@"sonnet",@"opus"],@"cerveau":@[@"compte",@"chatgpt",@"gemini",@"ollama",@"claude",@"aucun"],
                               @"modeleClaude":@[@"claude-haiku-5-5",@"claude-sonnet-5-6",@"claude-opus-5-6"]};
         if(choix[cle])return [choix[cle] containsObject:v];
         if([cle isEqual:@"imprimante"])return ![v length]||[Imprimante adresse:v];
